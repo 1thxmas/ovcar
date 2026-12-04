@@ -1,0 +1,10 @@
+{
+  "campaignName": "JF Rassen",
+  "days": 21,
+  "reportedValueMismatch": {
+    "market": "CH",
+    "campaignId": "120210000000000901",
+    "reportedValueBp": 11800,
+    "note": "Ship line 2 marker: the Meta lens reports this campaign's purchase value 18% above the store's purchaseValue(). No Meta lens exists in ship line 1."
+  }
+}
