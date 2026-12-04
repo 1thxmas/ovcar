@@ -4,7 +4,7 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 
 ## Status
 - Ship line 1: shipped (see ship log); tour slipped to SL2
-- Ship line 2: not started
+- Ship line 2: in progress (contracts frozen, D/E/F fanned out)
 - Ship line 3: not started
 
 ## Phases (ship line 1)
@@ -20,6 +20,14 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 - [x] SL1 check:mobile, smoke, README v1, footer repo link
 - [ ] SL1 tour: slipped to SL2 (D24); Task 1 "Na roke" is the primary action
 - [x] SL1 gate, fresh-eyes QA, `ship(1):` commit, ship report
+
+## Phases (ship line 2)
+- [x] SL2 contracts: migration 0001 (coupons, carts, coupon_attempts, outbox, mock_vendor, insights_snapshots), onOrderPaid hook, outbox drain with per-destination senders, Fetcher (in-process mocks), seed hooks
+- [ ] SL2-D Task 2 stack: customers in the order transaction, new_customer_only coupon, outbox → Klaviyo adapter + mock, segment, conditional email, by-hand CSV arm, report
+- [ ] SL2-E Task 3 stack: it.json + JF × 25 it-IT, translation pipeline (glossary, placeholders, residue, Italian claims lint), funnels/streams/ad names, market audit gates live, by-hand clone arm; config-only commit
+- [ ] SL2-F Meta lens: simulator lens, mock Graph (Insights wire format, several pulls a day), ingest (canonical purchase type, timezone, append-only), Rentgen data, CAPI builder + mock sink + pixel stub with shared event_id
+- [ ] SL2 main: /prva-dva-tedna, channel messages 2 and 3, Task 2/3 and Rentgen screens, nav, live Anthropic provider (LLM_MODE=live + ADMIN_TOKEN), tour with Rentgen step, SL1 leftovers
+- [ ] SL2 gate, design gate, fresh-eyes QA, `ship(2):` commit, ship report
 
 ## Decisions (brief intent over letter)
 - D1 Next.js 16.5 App Router, TypeScript 6.0 (eslint-config-next caps TS <6.1; TS 7 has no JS API Next can use).
@@ -55,9 +63,13 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 - D31 One order per checkout link: the idempotency key is the link's click ID, product and pack. "Tvoj klik" finds the order through the visitor's clicks, since a second checkout origin never sees the cookie.
 - D32 SEED_VERSION sl1-2 (lander copy states the pack-1 price instead of "ab").
 
+- D33 SL2 contracts: placeOrder calls `onOrderPaid(tx, ctx)` inside the order transaction; each destination has one enqueuer and one sender module (klaviyo, meta_capi), so D and F never edit the same file. Vendor adapters take a `Fetcher`; mock mode passes the /api/mock/* handler in-process (no self-fetch, D4).
+- D34 A column named `at` trips the market-literal architecture test (Austria); timestamps get descriptive names (`attempted_at`).
+
 ## Risks
 - R1 Design gate as a Stop hook fires on `/`, whose brief-mandated first screen (hero plus start of message 1) breaks the skill's hero-alone rule. Plan: waivers with the brief as reason, max 5; stop and report if it blocks beyond rounds.
 - R2 Parallel subagents in worktrees need their own databases (ovcar_a/b/c) and merges back; contracts frozen after P1.
+- R4 SL2 merge: D and F both touch the order path. Mitigated by D33; D owns placeOrder, F owns only its enqueuer/sender and the pixel stub handler.
 - R3 Time to SL1. Order of cuts if late: tour, then traps 5–8 (brief allows).
 
 ## Ship log

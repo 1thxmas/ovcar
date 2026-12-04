@@ -360,3 +360,99 @@ export const meta = pgTable("meta", {
   key: text("key").primaryKey(),
   value: text("value").notNull(),
 });
+
+// ---------- ship line 2: customers, coupons, outbox (Task 2) ----------
+
+export const coupons = pgTable("coupons", {
+  code: text("code").primaryKey(),
+  rule: text("rule").notNull(), // new_customer_only | any
+  type: text("type").notNull(), // percent | fixed
+  valueBp: integer("value_bp"), // percent coupons, basis points of the subtotal
+  valueMinor: integer("value_minor"), // fixed coupons, in the order currency
+  validFrom: ts("valid_from").notNull(),
+  validTo: ts("valid_to"),
+});
+
+export const carts = pgTable("carts", {
+  id: id(),
+  marketCode: text("market_code").notNull(),
+  productCode: text("product_code").notNull(),
+  pack: integer("pack").notNull(),
+  emailNorm: text("email_norm"),
+  coupon: text("coupon"),
+  createdAt: ts("created_at").notNull(),
+  origin: originEnum("origin").notNull(),
+  simRunId: text("sim_run_id"),
+});
+
+export const couponAttempts = pgTable(
+  "coupon_attempts",
+  {
+    id: id(),
+    code: text("code").notNull(),
+    emailNorm: text("email_norm").notNull(),
+    customerStatus: text("customer_status").notNull(), // status at the moment of the attempt
+    accepted: boolean("accepted").notNull(),
+    reason: text("reason").notNull(), // ok | not_new_customer | unknown_code | expired
+    discountMinor: integer("discount_minor").notNull(), // granted, or what it would have cost when blocked
+    currency: text("currency").notNull(),
+    cartId: uuid("cart_id"),
+    orderId: uuid("order_id"),
+    attemptedAt: ts("attempted_at").notNull(),
+    origin: originEnum("origin").notNull(),
+    simRunId: text("sim_run_id"),
+  },
+  (t) => [index("coupon_attempts_code_attempted").on(t.code, t.attemptedAt)],
+);
+
+/** Transactional outbox: written in the order transaction, drained to vendor adapters afterwards. */
+export const outbox = pgTable(
+  "outbox",
+  {
+    id: id(),
+    destination: text("destination").notNull(), // klaviyo | meta_capi
+    kind: text("kind").notNull(), // profile_upsert | placed_order | purchase
+    payload: jsonb("payload").notNull(),
+    dedupKey: text("dedup_key").notNull().unique(),
+    status: text("status").notNull().default("pending"), // pending | sent | failed
+    attempts: integer("attempts").notNull().default(0),
+    response: jsonb("response"),
+    createdAt: ts("created_at").notNull(),
+    sentAt: ts("sent_at"),
+    origin: originEnum("origin").notNull(),
+    simRunId: text("sim_run_id"),
+  },
+  (t) => [index("outbox_status_created").on(t.status, t.createdAt)],
+);
+
+/** State behind the in-repo vendor mocks (/api/mock/*): Klaviyo profiles and segments, CAPI and pixel sinks. */
+export const mockVendor = pgTable(
+  "mock_vendor",
+  {
+    vendor: text("vendor").notNull(), // klaviyo | meta_capi | meta_pixel
+    kind: text("kind").notNull(), // profile | segment | event | ...
+    key: text("key").notNull(),
+    value: jsonb("value").notNull(),
+    updatedAt: ts("updated_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.vendor, t.kind, t.key] })],
+);
+
+// ---------- ship line 2: Meta lens (Rentgen) ----------
+
+/** Raw Graph API responses as pulled, append-only: several pulls a day make restatement visible. */
+export const insightsSnapshots = pgTable(
+  "insights_snapshots",
+  {
+    id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+    level: text("level").notNull(), // ad | adset | campaign | account
+    objectId: text("object_id").notNull(),
+    date: text("date").notNull(), // YYYY-MM-DD in the ad account's timezone
+    fetchedAt: ts("fetched_at").notNull(),
+    request: jsonb("request").notNull(), // method, path, params as sent
+    payload: jsonb("payload").notNull(), // the row exactly as returned
+    origin: originEnum("origin").notNull(),
+    simRunId: text("sim_run_id"),
+  },
+  (t) => [index("insights_snapshots_obj_date").on(t.objectId, t.date, t.fetchedAt)],
+);

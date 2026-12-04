@@ -1,0 +1,51 @@
+import { and, asc, eq, inArray, lt } from "drizzle-orm";
+import type { Db } from "@/db/client";
+import { outbox } from "@/db/schema";
+import type { Clock } from "@/domain/clock";
+import type { Fetcher } from "@/vendors/fetcher";
+import { klaviyoSend } from "@/vendors/klaviyo/send";
+import { capiSend } from "@/vendors/meta/capi-send";
+
+export type OutboxRow = typeof outbox.$inferSelect;
+
+/** Sends one outbox row to its vendor. Returns the vendor's response body; throws on a vendor error. */
+export type OutboxSender = (row: OutboxRow, f: Fetcher) => Promise<unknown>;
+
+/** Every destination's sender. D owns klaviyo/send.ts, F owns meta/capi-send.ts. */
+const senders: Record<string, OutboxSender> = { klaviyo: klaviyoSend, meta_capi: capiSend };
+
+export const MAX_ATTEMPTS = 5;
+
+/**
+ * Send pending rows oldest first. A sent row is never sent again; a failing row is retried up to
+ * MAX_ATTEMPTS. `fetchers` maps a destination to how it is reached (in-process mock or network).
+ */
+export async function drainOutbox(
+  db: Db,
+  clock: Clock,
+  fetchers: Record<string, Fetcher>,
+  opts: { ids?: string[]; limit?: number } = {},
+): Promise<{ sent: number; failed: number }> {
+  const where = and(eq(outbox.status, "pending"), lt(outbox.attempts, MAX_ATTEMPTS), opts.ids ? inArray(outbox.id, opts.ids) : undefined);
+  const rows = await db.select().from(outbox).where(where).orderBy(asc(outbox.createdAt)).limit(opts.limit ?? 50);
+  let sent = 0;
+  let failed = 0;
+  for (const row of rows) {
+    const send = senders[row.destination];
+    const f = fetchers[row.destination];
+    try {
+      if (!send || !f) throw new Error(`no sender for ${row.destination}`);
+      const response = await send(row, f);
+      await db.update(outbox).set({ status: "sent", attempts: row.attempts + 1, response: response ?? null, sentAt: clock.now() }).where(eq(outbox.id, row.id));
+      sent++;
+    } catch (e) {
+      const attempts = row.attempts + 1;
+      await db
+        .update(outbox)
+        .set({ status: attempts >= MAX_ATTEMPTS ? "failed" : "pending", attempts, response: { error: String(e instanceof Error ? e.message : e) } })
+        .where(eq(outbox.id, row.id));
+      failed++;
+    }
+  }
+  return { sent, failed };
+}

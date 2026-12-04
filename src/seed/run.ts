@@ -8,6 +8,8 @@ import { transformCopy } from "@/landers/locale";
 import { loadMarketConfigs, type MarketConfig } from "@/markets/config";
 import { simulate } from "@/sim/simulate";
 import { seedBreedLanders } from "./landers";
+import { seedTask2 } from "./task2";
+import { seedMetaLens } from "./meta";
 import { GENERIC_SLUG, insertCatalogue, insertFunnel, insertLander, readJson, SEED_EPOCH, SEED_VERSION, seedVersion, setSeedVersion, shortlinks, wipe } from "./world";
 
 export interface SeedOpts {
@@ -42,6 +44,8 @@ export async function seedAll(db: Db, opts: SeedOpts): Promise<"seeded" | "curre
   for (const m of seeded) await auditAndGoLive(db, m, opts, at);
   await seedBreedLanders(db, { ...opts, at });
   await simulate(db, { at, seed: 20261130 });
+  await seedTask2(db, at);
+  await seedMetaLens(db, at);
   await setSeedVersion(db, SEED_VERSION);
   return "seeded";
 }

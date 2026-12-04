@@ -26,6 +26,8 @@ export async function wipe(db: Db): Promise<void> {
     UPDATE clicks SET slot_version_id = NULL, lander_id = NULL WHERE origin = 'real';
     DELETE FROM flags; DELETE FROM trap_runs; DELETE FROM job_steps; DELETE FROM jobs;
     DELETE FROM ad_name_history; DELETE FROM ad_instances; DELETE FROM customers;
+    DELETE FROM coupon_attempts; DELETE FROM carts; DELETE FROM coupons; DELETE FROM outbox;
+    DELETE FROM mock_vendor; DELETE FROM insights_snapshots;
     DELETE FROM shortlinks; DELETE FROM slot_versions; DELETE FROM streams; DELETE FROM funnels;
     DELETE FROM copy_blocks; DELETE FROM landers; DELETE FROM prices; DELETE FROM breeds;
     UPDATE markets SET status = 'draft', live_audit_run_id = NULL, live_audit_passed = NULL;
