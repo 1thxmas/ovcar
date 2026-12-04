@@ -1,0 +1,18 @@
+{
+  "de": {
+    "title": "Kasse",
+    "order": "Deine Bestellung",
+    "pack": "Packung",
+    "subtotal": "Zwischensumme",
+    "shipping": "Versand",
+    "total": "Gesamt",
+    "vat": "inkl. MwSt.",
+    "pay": "Jetzt bezahlen",
+    "paying": "Zahlung läuft …",
+    "test": "Testzahlung: es wird nichts abgebucht und nichts geliefert.",
+    "paid": "Danke, deine Bestellung ist bezahlt.",
+    "number": "Bestellnummer",
+    "back": "Zurück zum Shop",
+    "invalid": "Diese Bestellung ist nicht gültig. Bitte starte vom Shop aus neu."
+  }
+}

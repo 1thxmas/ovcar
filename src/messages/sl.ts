@@ -136,6 +136,16 @@ export const sl = {
     order: "Testno naročilo",
     keeps: "Shranjeno: pot, gostitelj napotitelja in družina brskalnika. IP-ja ne shranjujemo. Vrstica se izbriše po 30 dneh.",
   },
+  checkout: {
+    strip: "Ovčar · checkout izmišljene trgovine Pfotik. Plačilo je navidezno.",
+    attribution: "Pripis naročila",
+    level: { ad: "oglas", channel: "kanal", none: "brez pripisa" } as Record<string, string>,
+    reasons: { click_token: "podpisan žeton v povezavi", visitor_cookie: "piškotek obiskovalca", none: "ni sledi klika" } as Record<string, string>,
+    reason: "Razlog",
+    clickId: "Klik",
+    myClick: "Poglej svoj klik",
+    failed: "Plačilo ni uspelo. Nič ni zaračunano, lahko ga ponoviš.",
+  },
   footer: {
     closeH: "Tine čaka na 25 landerjev",
     closeLead: "Najprej na roke, nato z ograjo. Ista revizija sodi obe izvedbi.",

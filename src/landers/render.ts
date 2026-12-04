@@ -2,6 +2,7 @@ import { checkoutUrl } from "@/tracking/urls";
 import { formatMoney } from "@/domain/money";
 import { resolvePriceTokens } from "./tokens";
 import type { LanderData } from "./load";
+import { LANDER_CSS } from "./style";
 
 export interface RenderCtx {
   shopOrigin: string;
@@ -13,8 +14,8 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 /**
  * Server-rendered lander HTML, text sales letter (TSL) structure. The audit reads exactly this output.
- * Unstyled on purpose: semantic markup plus the class hooks l-hero, l-breed, l-benefits, l-offer, l-cta,
- * l-footer. Every checkout link comes from checkoutUrl() and carries data-checkout.
+ * Semantic markup with the class hooks l-hero, l-breed, l-benefits, l-offer, l-cta, l-footer, styled by
+ * the brand stylesheet inlined in the head. Every checkout link comes from checkoutUrl() and carries data-checkout.
  */
 export function renderLander(d: LanderData, ctx: RenderCtx): string {
   const { market, lander, product } = d;
@@ -38,8 +39,10 @@ export function renderLander(d: LanderData, ctx: RenderCtx): string {
 <title>${esc(product.name)}${d.breedName ? ` · ${esc(d.breedName)}` : ""}</title>
 ${alternates.map((a) => `<link rel="alternate" hreflang="${a.locale}" href="${selfUrl(a.pathPrefix)}">`).join("\n")}
 <meta name="ovc-pixel" content="${market.metaPixelId}"><meta name="ovc-dataset" content="${market.metaDatasetId}">
+<style>${LANDER_CSS}</style>
 </head>
 <body data-lander="${lander.id}">
+<div class="l-brand">Pfotik</div>
 <header class="l-hero">
 <h1>${t("headline")}</h1>
 ${has("lede") ? `<p>${t("lede")}</p>` : ""}

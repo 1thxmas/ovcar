@@ -9,6 +9,7 @@ import { VISITOR_COOKIE } from "@/tracking/params";
 import { verify } from "@/tracking/token";
 import { readCookie } from "./cookies";
 import type { Deps, Handler } from "./deps";
+import { allow, clientKey, tooMany } from "./rate-limit";
 
 export const OrderInput = z.object({
   m: z.string().regex(/^[a-z]{2}$/),
@@ -88,6 +89,8 @@ const toResult = (o: typeof orders.$inferSelect): OrderResult => ({
 
 /** POST /api/checkout. The visitor cookie only arrives when checkout shares the lander's origin. */
 export const handleOrder: Handler = async (req, deps) => {
+  const now = deps.clock.now();
+  if (deps.origin === "real" && !allow(clientKey(req, now), now.getTime())) return tooMany();
   const parsed = OrderInput.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "invalid order" }, { status: 400 });
   const visitorId = verify(deps.secret, "visitor", readCookie(req, VISITOR_COOKIE));

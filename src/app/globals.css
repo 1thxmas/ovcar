@@ -84,3 +84,20 @@
 
 /* tool screens: under the fixed nav, a plain column; kit type, Tailwind layout */
 main.tool { padding-top: calc(var(--nav, 72px) + var(--s-7)); padding-bottom: var(--s-9); min-height: 80svh; }
+
+/* checkout: the shop's page on its own origin, with a thin Ovčar strip on top */
+.checkout { min-height: 100svh; background: var(--bg); }
+.checkout__strip { margin: 0; padding: var(--s-2) var(--s-4); font: 400 var(--t-small)/1.4 var(--font-text); background: var(--ink); color: var(--bg); text-align: center; }
+.checkout__main { max-width: 520px; margin: 0 auto; padding: var(--s-6) var(--s-4) var(--s-9); display: grid; gap: var(--s-4); }
+.checkout__brand { margin: 0; font-weight: 600; letter-spacing: .02em; }
+.checkout__main h1 { margin: 0; }
+.checkout__card, .checkout__ovcar { padding: var(--s-4); border: 1px solid var(--line-strong); background: var(--surface); display: grid; gap: var(--s-2); }
+.checkout__card h2, .checkout__ovcar h2 { font-size: var(--t-body); font-weight: 600; margin: 0; }
+.checkout__card dl { display: grid; grid-template-columns: 1fr auto; gap: var(--s-2) var(--s-4); margin: 0; }
+.checkout__card dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.checkout__total { font-weight: 600; padding-top: var(--s-2); border-top: 1px solid var(--line); }
+.checkout__total small { font-weight: 400; color: var(--muted); }
+.checkout__test { font-size: var(--t-small); color: var(--muted); margin: var(--s-2) 0 0; }
+.checkout__ovcar { border-style: dashed; }
+.checkout a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
+.checkout__total { border-top: 0; } .checkout__card dl > .checkout__total { border-top: 1px solid var(--line); margin: 0; padding-top: var(--s-2); }
