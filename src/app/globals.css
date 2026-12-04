@@ -81,3 +81,6 @@
   .trap-arms { grid-template-columns: 1fr; }
   .trap-arm + .trap-arm { border-left: 0; border-top: 1px solid var(--line); }
 }
+
+/* tool screens: under the fixed nav, a plain column; kit type, Tailwind layout */
+main.tool { padding-top: calc(var(--nav, 72px) + var(--s-7)); padding-bottom: var(--s-9); min-height: 80svh; }
