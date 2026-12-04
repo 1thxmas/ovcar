@@ -7,7 +7,6 @@ import { VirtualClock } from "@/domain/clock";
 import { transformCopy } from "@/landers/locale";
 import { loadMarketConfigs, type MarketConfig } from "@/markets/config";
 import { simulate } from "@/sim/simulate";
-import { ensureBreedFunnelsForSim } from "@/sim/ensure-breed-funnels-temp"; // SL1-C temp: delete after merge
 import { seedBreedLanders } from "./landers";
 import { GENERIC_SLUG, insertCatalogue, insertFunnel, insertLander, readJson, SEED_EPOCH, SEED_VERSION, seedVersion, setSeedVersion, shortlinks, wipe } from "./world";
 
@@ -42,7 +41,6 @@ export async function seedAll(db: Db, opts: SeedOpts): Promise<"seeded" | "curre
   await db.insert(shortlinks).values({ code: APPLICATION_FUNNEL, target: `/go/${APPLICATION_FUNNEL}`, createdAt: at });
   for (const m of seeded) await auditAndGoLive(db, m, opts, at);
   await seedBreedLanders(db, { ...opts, at });
-  await ensureBreedFunnelsForSim(db, at); // SL1-C temp: delete after merge
   await simulate(db, { at, seed: 20261130 });
   await setSeedVersion(db, SEED_VERSION);
   return "seeded";

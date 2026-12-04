@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { and, eq, isNotNull, isNull } from "drizzle-orm";
+import { and, eq, isNotNull } from "drizzle-orm";
 import { copyBlocks, funnels, landers, slotVersions, streams } from "@/db/schema";
 import { createDispatcher } from "@/http/router";
 import { readBreeds } from "@/landers/copy";
@@ -7,21 +7,25 @@ import { sourceMarketConfig } from "@/markets/config";
 import { synthDeps, testDb } from "../../tests/helpers";
 
 describe("seeded JF breed landers", () => {
-  it("25 landers in the source market, each with copy, a funnel and an open slot v1", async () => {
+  it("25 landers in the source market, each with copy, a funnel and slot v1; only the seeded swap closed v1", async () => {
     const db = await testDb();
     const m = sourceMarketConfig();
     const rows = await db.select().from(landers).where(and(eq(landers.marketCode, m.code), isNotNull(landers.breedCode)));
     expect(rows.map((r) => r.slug).sort()).toEqual(readBreeds().map((b) => `gelenk-fit-${b.slug}`).sort());
+    let closed = 0;
     for (const r of rows) {
       expect((await db.select().from(copyBlocks).where(eq(copyBlocks.landerId, r.id))).length).toBe(7);
       const [slot] = await db
-        .select({ funnel: funnels.slug, version: slotVersions.version })
+        .select({ funnel: funnels.slug, version: slotVersions.version, validTo: slotVersions.validTo })
         .from(slotVersions)
         .innerJoin(streams, eq(streams.id, slotVersions.streamId))
         .innerJoin(funnels, eq(funnels.slug, streams.funnelSlug))
-        .where(and(eq(slotVersions.landerId, r.id), isNull(slotVersions.validTo)));
-      expect(slot).toEqual({ funnel: `${m.pathPrefix.slice(1)}-jf-${r.slug.replace("gelenk-fit-", "")}`, version: 1 });
+        .where(eq(slotVersions.landerId, r.id));
+      expect(slot).toMatchObject({ funnel: `${m.pathPrefix.slice(1)}-jf-${r.slug.replace("gelenk-fit-", "")}`, version: 1 });
+      if (slot?.validTo) closed++;
     }
+    // the simulator's seeded defect: one breed slot swapped to v2 on day 12 (src/sim/world.ts)
+    expect(closed).toBe(1);
   });
 
   it("renders the TSL structure through the real handler", async () => {
