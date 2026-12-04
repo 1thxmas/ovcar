@@ -25,3 +25,8 @@ export function synthDeps(db: Deps["db"], simRunId: string, start = SEED_EPOCH, 
   const deps: Deps = { db, clock, secret: SECRET, shopOrigin: SHOP, checkoutOrigin, origin: "synthetic", simRunId };
   return { deps, clock };
 }
+
+/** A trap context on the test database, with a fresh simRunId. */
+export async function trapCtx(trapNo: number) {
+  return { db: await testDb(), simRunId: `test-t${trapNo}-${crypto.randomUUID()}`, secret: SECRET };
+}

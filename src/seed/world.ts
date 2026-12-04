@@ -9,6 +9,8 @@ import { loadProducts, type MarketConfig } from "@/markets/config";
 export const SEED_VERSION = "p1-1";
 /** Seed time anchor: the simulated world ends here. Real "now" is used only for real traffic. */
 export const SEED_EPOCH = new Date("2026-11-30T00:00:00Z");
+/** Slug of the generic lander every seeded market carries. */
+export const GENERIC_SLUG = "gelenk-fit";
 
 export const hash = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 16);
 const readJson = (p: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), p), "utf8")) as unknown;
