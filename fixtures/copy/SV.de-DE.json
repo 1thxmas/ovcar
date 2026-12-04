@@ -1,0 +1,227 @@
+{
+  "LAB": {
+    "headline": "Senior-Vital für Labradore, die ruhiger werden und nie aufhören zu wedeln",
+    "lede": "Dein Labrador ist grauer um die Schnauze, aber die Freude am Spaziergang ist geblieben. Senior-Vital begleitet ihn durch die späten Jahre. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Labradore lieben ihre Routinen: der Napf um sieben, die Runde am See, das Nickerchen danach. Ihr Appetit bleibt groß, ihr Tempo wird gemächlicher. Senior-Vital ergänzt das Futter deines Labradors mit Omega-3-Fettsäuren, B-Vitaminen und Antioxidantien, abgestimmt auf die Bedürfnisse eines älteren Hundes.",
+    "benefit_1": "Leichte Portion für Labradore, die im Alter auf ihre Linie achten sollen.",
+    "benefit_2": "Omega-3-Fettsäuren aus Fischöl für Haut, Fell und das allgemeine Wohlbefinden.",
+    "benefit_3": "B-Vitamine und Vitamin E zur Unterstützung des Energiestoffwechsels.",
+    "cta": "Senior-Vital für meinen Labrador bestellen"
+  },
+  "GOL": {
+    "headline": "Senior-Vital für Golden Retriever mit grauer Schnauze und goldenem Herzen",
+    "lede": "Dein Golden ist älter geworden und sanfter denn je. Senior-Vital unterstützt ihn, damit jeder gemeinsame Tag ein guter wird. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Senior-Goldens sind die geduldigsten Begleiter überhaupt. Sie liegen gern zu deinen Füßen und freuen sich trotzdem über jede kleine Runde. Senior-Vital versorgt deinen Golden mit Omega-3-Fettsäuren, Vitamin E und Grünlippmuschel, damit er im Alter munter und neugierig bleibt.",
+    "benefit_1": "Für ältere Goldens ab etwa acht Jahren gedacht.",
+    "benefit_2": "Omega-3 und Vitamin E für glänzendes Fell und gepflegte Haut.",
+    "benefit_3": "Grünlippmuschel für die tägliche Unterstützung der Beweglichkeit.",
+    "cta": "Senior-Vital für meinen Golden bestellen"
+  },
+  "GSD": {
+    "headline": "Senior-Vital für Deutsche Schäferhunde im wohlverdienten Ruhestand",
+    "lede": "Dein Schäferhund hat sein Leben lang gearbeitet und aufgepasst. Senior-Vital kümmert sich jetzt um ihn. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Schäferhunde bleiben wachsam und wollen weiter dabei sein, auch wenn die Hinterhand langsamer wird. Senior-Vital ergänzt ihr Futter mit Omega-3-Fettsäuren, B-Vitaminen und Grünlippmuschel, damit dein Schäferhund aufmerksam und beweglich durch seine späten Jahre geht.",
+    "benefit_1": "Für große, ehemals aktive Hunde, die heute etwas langsamer sind.",
+    "benefit_2": "B-Vitamine zur Unterstützung von Energie und Nervenfunktion.",
+    "benefit_3": "Grünlippmuschel und Omega-3 für die tägliche Beweglichkeit.",
+    "cta": "Senior-Vital für meinen Schäferhund bestellen"
+  },
+  "FBD": {
+    "headline": "Senior-Vital für Französische Bulldoggen, die mit dem Alter gemütlicher werden",
+    "lede": "Deine Frenchie schnarcht lauter und schläft länger, aber ihr Charme ist ungebrochen. Senior-Vital begleitet sie durch die späten Jahre. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Französische Bulldoggen werden ruhiger und genießen kurze, entspannte Runden. Ein kompakter Körper braucht im Alter eine durchdachte Ergänzung. Senior-Vital versorgt deine Frenchie mit Omega-3-Fettsäuren, Vitamin E und Ballaststoffen, in einer kleinen Portion, die zu ihr passt.",
+    "benefit_1": "Kleine Portion für kleine Senioren mit kurzer Schnauze.",
+    "benefit_2": "Ballaststoffe zur Unterstützung einer ausgewogenen Verdauung.",
+    "benefit_3": "Omega-3 und Vitamin E für Haut und Fell.",
+    "cta": "Senior-Vital für meine Frenchie bestellen"
+  },
+  "DAC": {
+    "headline": "Senior-Vital für Dackel, die auch im Alter ihren eigenen Kopf behalten",
+    "lede": "Dein Dackel ist älter, aber kein bisschen weniger stur. Senior-Vital hilft, dass er neugierig und gut gelaunt bleibt. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Dackel werden oft sehr alt und bleiben bis zuletzt eigensinnige Persönlichkeiten. Ihr langer Rücken und ihre kurzen Beine verdienen im Alter besondere Fürsorge. Senior-Vital ergänzt das Futter deines Dackels mit Omega-3, B-Vitaminen und Kollagen, fein dosiert für kleine Hunde.",
+    "benefit_1": "Fein dosierbar für kleine Senioren mit langem Rücken.",
+    "benefit_2": "Kollagen und Omega-3 zur Unterstützung der Beweglichkeit.",
+    "benefit_3": "B-Vitamine für Energie im Alltag, auch mit zwölf Jahren und mehr.",
+    "cta": "Senior-Vital für meinen Dackel bestellen"
+  },
+  "BOR": {
+    "headline": "Senior-Vital für Border Collies mit wachem Kopf in jedem Alter",
+    "lede": "Dein Border Collie ist älter, aber sein Kopf will immer noch arbeiten. Senior-Vital unterstützt ihn dabei. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Border Collies laufen weniger, denken aber genauso gern. Suchspiele, Tricks und ruhige Aufgaben halten sie bei Laune. Senior-Vital liefert Omega-3-Fettsäuren mit DHA, B-Vitamine und Antioxidantien, damit dein Collie geistig rege und körperlich gut versorgt bleibt.",
+    "benefit_1": "Für kluge Senioren, die weiter beschäftigt werden wollen.",
+    "benefit_2": "DHA aus Fischöl zur Unterstützung der normalen Gehirnfunktion.",
+    "benefit_3": "Antioxidantien wie Vitamin E für ein gutes Gefühl im Alltag.",
+    "cta": "Senior-Vital für meinen Border Collie bestellen"
+  },
+  "AUS": {
+    "headline": "Senior-Vital für Australian Shepherds, die ruhiger und noch treuer werden",
+    "lede": "Dein Aussie hütet heute vor allem dich. Senior-Vital begleitet ihn durch seine späten, ruhigeren Jahre. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Australian Shepherds tauschen Agility gegen lange Schnüffelrunden und bleiben dabei aufmerksam wie eh und je. Senior-Vital ergänzt das Futter deines Aussies mit Omega-3-Fettsäuren, B-Vitaminen und Grünlippmuschel, damit er munter und beweglich bleibt.",
+    "benefit_1": "Für ehemals sportliche Hunde in einem ruhigeren Lebensabschnitt.",
+    "benefit_2": "Omega-3 für dichtes, glänzendes Fell.",
+    "benefit_3": "Grünlippmuschel für die tägliche Beweglichkeit.",
+    "cta": "Senior-Vital für meinen Aussie bestellen"
+  },
+  "BEA": {
+    "headline": "Senior-Vital für Beagles, deren Nase nie in Rente geht",
+    "lede": "Dein Beagle schnüffelt mit zwölf noch genauso gern wie mit zwei. Senior-Vital unterstützt ihn auf jeder Spur. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Beagles bleiben neugierige Spürnasen mit großem Appetit. Im Alter wird eine ausgewogene, nicht zu üppige Ernährung wichtiger. Senior-Vital ergänzt das Futter deines Beagles mit Omega-3, B-Vitaminen und Ballaststoffen, ohne zusätzliche Kalorien in den Napf zu bringen.",
+    "benefit_1": "Kalorienarm, passend für Senioren mit großem Appetit.",
+    "benefit_2": "Ballaststoffe zur Unterstützung einer ausgewogenen Verdauung.",
+    "benefit_3": "B-Vitamine für Energie auf langen Schnüffelrunden.",
+    "cta": "Senior-Vital für meinen Beagle bestellen"
+  },
+  "BOX": {
+    "headline": "Senior-Vital für Boxer, die im Herzen immer Welpen bleiben",
+    "lede": "Dein Boxer ist älter geworden und bleibt ein Clown. Senior-Vital begleitet ihn durch die späten Jahre voller Unsinn. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Boxer bleiben bis ins Alter verspielt, auch wenn ihre Kraft nachlässt und die Pausen länger werden. Senior-Vital versorgt deinen Boxer mit Omega-3-Fettsäuren, Taurin, B-Vitaminen und Antioxidantien, abgestimmt auf die Bedürfnisse eines älteren, muskulösen Hundes.",
+    "benefit_1": "Für große Senioren mit viel Muskulatur und viel Herz.",
+    "benefit_2": "Taurin und B-Vitamine zur Unterstützung des Energiestoffwechsels.",
+    "benefit_3": "Omega-3 und Vitamin E für Haut und Fell.",
+    "cta": "Senior-Vital für meinen Boxer bestellen"
+  },
+  "ROT": {
+    "headline": "Senior-Vital für Rottweiler, starke Beschützer in ihren ruhigen Jahren",
+    "lede": "Dein Rottweiler ist älter, aber seine Loyalität ist so groß wie am ersten Tag. Senior-Vital unterstützt ihn jetzt. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Rottweiler tragen viel Gewicht und werden mit den Jahren bedächtiger. Eine gute Ergänzung zum Futter hilft ihnen, den Alltag kraftvoll zu meistern. Senior-Vital liefert Omega-3-Fettsäuren, Grünlippmuschel und B-Vitamine in einer Portion, die zu einem großen Hund passt.",
+    "benefit_1": "Dosierung für große Senioren ab 40 Kilo.",
+    "benefit_2": "Grünlippmuschel und Omega-3 für die tägliche Beweglichkeit.",
+    "benefit_3": "B-Vitamine für Energie bei ruhigen, langen Spaziergängen.",
+    "cta": "Senior-Vital für meinen Rottweiler bestellen"
+  },
+  "BSH": {
+    "headline": "Senior-Vital für Berner Sennenhunde, sanfte Riesen im besten Alter",
+    "lede": "Dein Berner ist schon mit sieben ein Senior und verdient besondere Fürsorge. Senior-Vital begleitet ihn liebevoll. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Berner Sennenhunde gelten früh als Senioren. Ihr großer, schwerer Körper braucht im Alter eine sorgfältige Ergänzung zum Futter. Senior-Vital versorgt deinen Berner mit Omega-3-Fettsäuren, Grünlippmuschel, Vitamin E und B-Vitaminen, damit er gemütliche Runden in den Bergen genießen kann.",
+    "benefit_1": "Für Riesenrassen gedacht, die früh ins Seniorenalter kommen.",
+    "benefit_2": "Grünlippmuschel und Omega-3 für die Beweglichkeit großer Hunde.",
+    "benefit_3": "Vitamin E und B-Vitamine für Energie und Wohlbefinden.",
+    "cta": "Senior-Vital für meinen Berner bestellen"
+  },
+  "JRT": {
+    "headline": "Senior-Vital für Jack Russell Terrier, die nie wirklich alt werden wollen",
+    "lede": "Dein Jack Russell ist vierzehn und benimmt sich wie vier. Senior-Vital hilft, dass es so bleibt. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Jack Russell Terrier werden oft sehr alt und bleiben bis zuletzt unternehmungslustig. Ihr kleiner, drahtiger Körper braucht im Alter trotzdem Unterstützung. Senior-Vital ergänzt das Futter deines Terriers mit Omega-3, B-Vitaminen und Antioxidantien, fein dosiert für kleine Hunde.",
+    "benefit_1": "Für kleine, langlebige Senioren mit viel Temperament.",
+    "benefit_2": "Antioxidantien wie Vitamin E für ein gutes Gefühl im Alltag.",
+    "benefit_3": "B-Vitamine für Energie bei jedem Abenteuer.",
+    "cta": "Senior-Vital für meinen Jack Russell bestellen"
+  },
+  "CHI": {
+    "headline": "Senior-Vital für Chihuahuas: kleine Senioren mit großer Seele",
+    "lede": "Dein Chihuahua ist alt geworden und noch anhänglicher als früher. Senior-Vital kümmert sich um ihn. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Chihuahuas werden oft fünfzehn Jahre und älter. Bei zwei, drei Kilo Körpergewicht zählt jeder Bissen, und im Alter auch jede Zutat. Senior-Vital ist fein dosierbar und ergänzt das Futter deines Chihuahuas mit Omega-3, B-Vitaminen und Antioxidantien in winzigen Mengen.",
+    "benefit_1": "Fein dosierbar für Hunde unter fünf Kilo.",
+    "benefit_2": "Omega-3 für Haut und Fell auch im hohen Alter.",
+    "benefit_3": "Mischt sich auch unter kleinste Portionen weichen Futters.",
+    "cta": "Senior-Vital für meinen Chihuahua bestellen"
+  },
+  "MOP": {
+    "headline": "Senior-Vital für Möpse, die im Alter noch ein bisschen mehr kuscheln",
+    "lede": "Dein Mops schläft mehr und kuschelt länger. Senior-Vital unterstützt ihn, damit die wachen Stunden gute Stunden sind. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Möpse lieben Wärme, Nähe und kurze, entspannte Runden. Ihr kompakter Körper und ihr guter Appetit machen eine leichte, durchdachte Ergänzung sinnvoll. Senior-Vital liefert deinem Mops Omega-3, Ballaststoffe und B-Vitamine, ohne zusätzliche Kalorien.",
+    "benefit_1": "Kalorienarm, ideal für gemütliche Senioren.",
+    "benefit_2": "Ballaststoffe zur Unterstützung einer ausgewogenen Verdauung.",
+    "benefit_3": "Leicht zu fressen, auch mit kurzer Schnauze.",
+    "cta": "Senior-Vital für meinen Mops bestellen"
+  },
+  "YOR": {
+    "headline": "Senior-Vital für Yorkshire Terrier mit silbernem Fell und wachem Blick",
+    "lede": "Dein Yorkie ist älter, aber immer noch der Chef im Haus. Senior-Vital begleitet ihn durch seine späten Jahre. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Yorkshire Terrier bleiben bis ins hohe Alter wach und selbstbewusst. Ihr feines Haar und ihr kleiner Körper verdienen im Alter eine sorgfältige Ergänzung. Senior-Vital versorgt deinen Yorkie mit Omega-3-Fettsäuren, Biotin und B-Vitaminen, fein dosiert für Zwergrassen.",
+    "benefit_1": "Für Zwergrassen gedacht, fein dosierbar.",
+    "benefit_2": "Biotin und Omega-3 für seidiges Fell und gepflegte Haut.",
+    "benefit_3": "B-Vitamine für Energie im Alltag.",
+    "cta": "Senior-Vital für meinen Yorkie bestellen"
+  },
+  "COC": {
+    "headline": "Senior-Vital für Cocker Spaniel, sanfte Senioren mit wedelnder Rute",
+    "lede": "Dein Cocker ist ruhiger geworden und verschmuster denn je. Senior-Vital unterstützt ihn in dieser Lebensphase. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Cocker Spaniel genießen gemächliche Stöberrunden und lange Pausen auf dem Sofa. Ihr langes Fell und ihre Ohren freuen sich über gute Pflege von innen. Senior-Vital ergänzt das Futter deines Cockers mit Omega-3, Biotin und Antioxidantien.",
+    "benefit_1": "Für mittelgroße Senioren mit viel Fell.",
+    "benefit_2": "Biotin und Omega-3 für Haut und Fell.",
+    "benefit_3": "Antioxidantien wie Vitamin E für das allgemeine Wohlbefinden.",
+    "cta": "Senior-Vital für meinen Cocker bestellen"
+  },
+  "HUS": {
+    "headline": "Senior-Vital für Huskys, die ihre langen Strecken gegen gemütliche Runden tauschen",
+    "lede": "Dein Husky läuft heute kürzer, aber mit der gleichen Freude. Senior-Vital begleitet ihn auf jeder Runde. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Sibirische Huskys bleiben bewegungsfreudig und gesellig, auch wenn die Kilometer weniger werden. Ihr dichtes Doppelfell und ihr Stoffwechsel profitieren von einer durchdachten Ergänzung. Senior-Vital liefert Omega-3-Fettsäuren, B-Vitamine und Grünlippmuschel für deinen Husky.",
+    "benefit_1": "Für ehemals ausdauernde Läufer im ruhigeren Alter.",
+    "benefit_2": "Omega-3 für ein dichtes, gepflegtes Doppelfell.",
+    "benefit_3": "Grünlippmuschel für die tägliche Beweglichkeit.",
+    "cta": "Senior-Vital für meinen Husky bestellen"
+  },
+  "DAL": {
+    "headline": "Senior-Vital für Dalmatiner, die auch mit grauen Punkten gern unterwegs sind",
+    "lede": "Dein Dalmatiner läuft nicht mehr neben dem Rad, aber er will weiter dabei sein. Senior-Vital unterstützt ihn dabei. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Dalmatiner bleiben bewegungsfreudig und anhänglich. Ihr athletischer Körper wird ruhiger, braucht aber weiter tägliche Bewegung und gute Versorgung. Senior-Vital ergänzt das Futter deines Dalmatiners mit Omega-3-Fettsäuren, Vitamin E und Grünlippmuschel.",
+    "benefit_1": "Für große, schlanke Senioren mit Bewegungsdrang.",
+    "benefit_2": "Grünlippmuschel und Omega-3 für die Beweglichkeit.",
+    "benefit_3": "Vitamin E für Haut, Fell und Wohlbefinden.",
+    "cta": "Senior-Vital für meinen Dalmatiner bestellen"
+  },
+  "LDO": {
+    "headline": "Senior-Vital für Labradoodles, die mit den Jahren noch weicher werden",
+    "lede": "Dein Labradoodle ist älter geworden und liebt ruhige Kuschelabende. Senior-Vital begleitet ihn durch diese Zeit. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Labradoodles behalten ihren freundlichen Charakter und ihre Neugier. Ihr Lockenfell und ihr Appetit wollen im Alter gut versorgt sein. Senior-Vital ergänzt das Futter deines Doodles mit Omega-3, Biotin, B-Vitaminen und Grünlippmuschel.",
+    "benefit_1": "Für mittelgroße Senioren mit Lockenfell.",
+    "benefit_2": "Biotin und Omega-3 für weiches, gepflegtes Fell.",
+    "benefit_3": "Grünlippmuschel für die tägliche Beweglichkeit.",
+    "cta": "Senior-Vital für meinen Labradoodle bestellen"
+  },
+  "MAL": {
+    "headline": "Senior-Vital für Malteser, zarte Begleiter in ihren goldenen Jahren",
+    "lede": "Dein Malteser ist älter und braucht dich mehr als je zuvor. Senior-Vital unterstützt ihn sanft. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Malteser werden oft sehr alt und bleiben zarte, anhängliche Begleiter. Ihr seidiges Fell und ihr kleiner Körper verdienen im Alter eine sanfte Ergänzung. Senior-Vital versorgt deinen Malteser mit Omega-3, Biotin und Antioxidantien, fein dosiert für kleine Hunde.",
+    "benefit_1": "Fein dosierbar für zierliche Senioren.",
+    "benefit_2": "Biotin und Omega-3 für seidiges, weißes Fell.",
+    "benefit_3": "Antioxidantien wie Vitamin E für das tägliche Wohlbefinden.",
+    "cta": "Senior-Vital für meinen Malteser bestellen"
+  },
+  "SHI": {
+    "headline": "Senior-Vital für Shih Tzus, gelassene Senioren mit Löwenmähne",
+    "lede": "Dein Shih Tzu nimmt das Älterwerden mit Gelassenheit. Senior-Vital begleitet ihn dabei. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Shih Tzus lieben Ruhe, Nähe und einen festen Tagesablauf. Ihr langes Fell und ihr kompakter Körper profitieren von einer durchdachten Ergänzung. Senior-Vital liefert deinem Shih Tzu Omega-3, Biotin und Ballaststoffe in einer kleinen, passenden Portion.",
+    "benefit_1": "Kleine Portion für gemütliche kleine Senioren.",
+    "benefit_2": "Biotin und Omega-3 für Fell und Haut.",
+    "benefit_3": "Ballaststoffe zur Unterstützung einer ausgewogenen Verdauung.",
+    "cta": "Senior-Vital für meinen Shih Tzu bestellen"
+  },
+  "PUD": {
+    "headline": "Senior-Vital für Pudel, kluge Köpfe in jedem Alter",
+    "lede": "Dein Pudel ist älter, aber immer noch der Klügste im Raum. Senior-Vital hilft, dass das so bleibt. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Pudel werden alt und bleiben dabei lernfreudig und aufmerksam. Neue Tricks und Suchspiele machen ihnen auch mit grauen Locken Freude. Senior-Vital ergänzt das Futter deines Pudels mit Omega-3-Fettsäuren mit DHA, B-Vitaminen und Antioxidantien.",
+    "benefit_1": "Für Pudel jeder Größe, dosiert nach Gewicht.",
+    "benefit_2": "DHA aus Fischöl zur Unterstützung der normalen Gehirnfunktion.",
+    "benefit_3": "B-Vitamine für Energie und Lernfreude im Alltag.",
+    "cta": "Senior-Vital für meinen Pudel bestellen"
+  },
+  "WEI": {
+    "headline": "Senior-Vital für Weimaraner, graue Athleten mit noch mehr Grau",
+    "lede": "Dein Weimaraner ist ruhiger geworden, sein Blick ist so treu wie immer. Senior-Vital begleitet ihn in seinen späten Jahren. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Weimaraner bleiben bewegungsfreudig und eng mit ihren Menschen verbunden. Ein großer, schlanker Körper braucht im Alter gute Versorgung. Senior-Vital liefert deinem Weimaraner Omega-3-Fettsäuren, Grünlippmuschel und B-Vitamine, damit er gemütliche Runden genießen kann.",
+    "benefit_1": "Für große, ehemals sportliche Senioren.",
+    "benefit_2": "Grünlippmuschel und Omega-3 für die tägliche Beweglichkeit.",
+    "benefit_3": "B-Vitamine für Energie auf langen, ruhigen Spaziergängen.",
+    "cta": "Senior-Vital für meinen Weimaraner bestellen"
+  },
+  "VIZ": {
+    "headline": "Senior-Vital für Magyar Vizslas, die auch im Alter an deiner Seite kleben",
+    "lede": "Dein Vizsla ist älter und noch anhänglicher geworden. Senior-Vital unterstützt ihn in dieser Zeit. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Ältere Magyar Vizslas bleiben sensibel, verschmust und gern unterwegs, nur etwas langsamer. Ihr kurzes Fell und ihr schlanker Körper freuen sich über gute Versorgung. Senior-Vital ergänzt das Futter deines Vizslas mit Omega-3, Vitamin E und Grünlippmuschel.",
+    "benefit_1": "Für schlanke, sensible Senioren.",
+    "benefit_2": "Omega-3 und Vitamin E für Haut und kurzes Fell.",
+    "benefit_3": "Grünlippmuschel für die tägliche Beweglichkeit.",
+    "cta": "Senior-Vital für meinen Vizsla bestellen"
+  },
+  "HAV": {
+    "headline": "Senior-Vital für Havaneser, fröhliche Senioren mit federndem Herz",
+    "lede": "Dein Havaneser ist älter, aber seine gute Laune ist geblieben. Senior-Vital begleitet ihn durch die späten Jahre. Ab {{price:SV:1}} pro Dose.",
+    "breed_body": "Havaneser bleiben bis ins hohe Alter gesellig und verspielt, auch wenn die Spielrunden kürzer werden. Ihr seidiges Fell und ihr kleiner Körper verdienen gute Pflege von innen. Senior-Vital versorgt deinen Havaneser mit Omega-3, Biotin und B-Vitaminen, fein dosiert.",
+    "benefit_1": "Fein dosierbar für kleine, gesellige Senioren.",
+    "benefit_2": "Biotin und Omega-3 für seidiges Fell.",
+    "benefit_3": "B-Vitamine für Energie bei jeder Spielrunde.",
+    "cta": "Senior-Vital für meinen Havaneser bestellen"
+  }
+}

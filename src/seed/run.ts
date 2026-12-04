@@ -1,13 +1,11 @@
 import { eq } from "drizzle-orm";
 import type { Db } from "@/db/client";
 import { markets } from "@/db/schema";
-import { auditLanderHtml } from "@/audit/lander";
+import { auditMarketLanders } from "@/audit/lander";
 import { recordMarketAudit } from "@/audit/golive";
-import { loadLander } from "@/landers/load";
-import { renderLander } from "@/landers/render";
+import { VirtualClock } from "@/domain/clock";
 import { transformCopy } from "@/landers/locale";
 import { loadMarketConfigs, type MarketConfig } from "@/markets/config";
-import { sign } from "@/tracking/token";
 import { simulate } from "@/sim/simulate";
 import { ensureBreedFunnelsForSim } from "@/sim/ensure-breed-funnels-temp"; // SL1-C temp: delete after merge
 import { seedBreedLanders } from "./landers";
@@ -50,14 +48,15 @@ export async function seedAll(db: Db, opts: SeedOpts): Promise<"seeded" | "curre
   return "seeded";
 }
 
-/** Run the lander audit for every lander of a market; a pass is the only way to live. */
+/** Run the full market audit for every lander of a market; a pass is the only way to live. */
 export async function auditAndGoLive(db: Db, m: MarketConfig, opts: SeedOpts, at: Date) {
-  const d = await loadLander(db, m.pathPrefix, GENERIC_SLUG, at);
-  if (!d) throw new Error(`no lander for ${m.code}`);
-  const html = renderLander(d, { shopOrigin: opts.shopOrigin, checkoutOrigin: opts.checkoutOrigin, clickToken: sign(opts.secret, "click", "00000000-0000-4000-8000-000000000000") });
-  const checks = auditLanderHtml(html, { marketPath: m.pathPrefix, locale: m.locale, currency: m.currency, checkoutOrigin: opts.checkoutOrigin, prices: d.prices });
-  const passed = checks.every((c) => c.ok);
-  await recordMarketAudit(db, m.code, passed, [{ slug: GENERIC_SLUG, checks }], at);
+  const audits = await auditMarketLanders(db, new VirtualClock(at), opts, m.code);
+  if (audits.length === 0) throw new Error(`no lander for ${m.code}`);
+  const passed = audits.every((a) => a.passed);
+  await recordMarketAudit(db, m.code, passed, audits, at);
   const [row] = await db.select({ status: markets.status }).from(markets).where(eq(markets.code, m.code));
-  if (row?.status !== "live") throw new Error(`${m.code} failed its audit: ${JSON.stringify(checks)}`);
+  if (row?.status !== "live") {
+    const failing = audits.flatMap((a) => a.checks.filter((c) => !c.ok).map((c) => `${a.slug} ${c.id}: ${c.detail}`));
+    throw new Error(`${m.code} failed its audit: ${failing.join("; ")}`);
+  }
 }
