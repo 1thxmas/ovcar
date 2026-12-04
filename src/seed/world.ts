@@ -3,7 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { sql } from "drizzle-orm";
 import type { Db } from "@/db/client";
-import { copyBlocks, funnels, landers, markets, meta, prices, products, shortlinks, slotVersions, streams } from "@/db/schema";
+import { breeds, copyBlocks, funnels, landers, markets, meta, prices, products, shortlinks, slotVersions, streams } from "@/db/schema";
 import { loadProducts, type MarketConfig } from "@/markets/config";
 
 export const SEED_VERSION = "p1-1";
@@ -33,6 +33,7 @@ export async function wipe(db: Db): Promise<void> {
 
 export async function insertCatalogue(db: Db, at: Date, cfgs: MarketConfig[]) {
   await db.insert(products).values(loadProducts());
+  await db.insert(breeds).values(readJson("fixtures/breeds.json") as (typeof breeds.$inferInsert)[]);
   for (const m of cfgs) {
     await db.insert(markets).values({
       code: m.code,

@@ -8,6 +8,8 @@ import { renderLander } from "@/landers/render";
 import { transformCopy } from "@/landers/locale";
 import { loadMarketConfigs, type MarketConfig } from "@/markets/config";
 import { sign } from "@/tracking/token";
+import { simulate } from "@/sim/simulate";
+import { seedBreedLanders } from "./landers";
 import { insertCatalogue, insertFunnel, insertLander, readJson, SEED_EPOCH, SEED_VERSION, seedVersion, setSeedVersion, shortlinks, wipe } from "./world";
 
 export interface SeedOpts {
@@ -41,6 +43,8 @@ export async function seedAll(db: Db, opts: SeedOpts): Promise<"seeded" | "curre
   await insertFunnel(db, { slug: APPLICATION_FUNNEL, marketCode: source.code, productCode: null, targetPath: "/", at });
   await db.insert(shortlinks).values({ code: APPLICATION_FUNNEL, target: `/go/${APPLICATION_FUNNEL}`, createdAt: at });
   for (const m of seeded) await auditAndGoLive(db, m, opts, at);
+  await seedBreedLanders(db, { ...opts, at });
+  await simulate(db, { at, seed: 20261130 });
   await setSeedVersion(db, SEED_VERSION);
   return "seeded";
 }

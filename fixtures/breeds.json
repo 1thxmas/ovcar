@@ -1,0 +1,227 @@
+[
+  {
+    "code": "LAB",
+    "slug": "labrador",
+    "names": {
+      "de-DE": "Labrador Retriever",
+      "it-IT": "Labrador Retriever"
+    },
+    "size": "large"
+  },
+  {
+    "code": "GOL",
+    "slug": "golden-retriever",
+    "names": {
+      "de-DE": "Golden Retriever",
+      "it-IT": "Golden Retriever"
+    },
+    "size": "large"
+  },
+  {
+    "code": "GSD",
+    "slug": "schaeferhund",
+    "names": {
+      "de-DE": "Deutscher Schäferhund",
+      "it-IT": "Pastore tedesco"
+    },
+    "size": "large"
+  },
+  {
+    "code": "FBD",
+    "slug": "franzoesische-bulldogge",
+    "names": {
+      "de-DE": "Französische Bulldogge",
+      "it-IT": "Bulldog francese"
+    },
+    "size": "small"
+  },
+  {
+    "code": "DAC",
+    "slug": "dackel",
+    "names": {
+      "de-DE": "Dackel",
+      "it-IT": "Bassotto"
+    },
+    "size": "small"
+  },
+  {
+    "code": "BOR",
+    "slug": "border-collie",
+    "names": {
+      "de-DE": "Border Collie",
+      "it-IT": "Border Collie"
+    },
+    "size": "medium"
+  },
+  {
+    "code": "AUS",
+    "slug": "australian-shepherd",
+    "names": {
+      "de-DE": "Australian Shepherd",
+      "it-IT": "Pastore australiano"
+    },
+    "size": "medium"
+  },
+  {
+    "code": "BEA",
+    "slug": "beagle",
+    "names": {
+      "de-DE": "Beagle",
+      "it-IT": "Beagle"
+    },
+    "size": "medium"
+  },
+  {
+    "code": "BOX",
+    "slug": "boxer",
+    "names": {
+      "de-DE": "Boxer",
+      "it-IT": "Boxer"
+    },
+    "size": "large"
+  },
+  {
+    "code": "ROT",
+    "slug": "rottweiler",
+    "names": {
+      "de-DE": "Rottweiler",
+      "it-IT": "Rottweiler"
+    },
+    "size": "large"
+  },
+  {
+    "code": "BSH",
+    "slug": "berner-sennenhund",
+    "names": {
+      "de-DE": "Berner Sennenhund",
+      "it-IT": "Bovaro del Bernese"
+    },
+    "size": "giant"
+  },
+  {
+    "code": "JRT",
+    "slug": "jack-russell",
+    "names": {
+      "de-DE": "Jack Russell Terrier",
+      "it-IT": "Jack Russell Terrier"
+    },
+    "size": "small"
+  },
+  {
+    "code": "CHI",
+    "slug": "chihuahua",
+    "names": {
+      "de-DE": "Chihuahua",
+      "it-IT": "Chihuahua"
+    },
+    "size": "small"
+  },
+  {
+    "code": "MOP",
+    "slug": "mops",
+    "names": {
+      "de-DE": "Mops",
+      "it-IT": "Carlino"
+    },
+    "size": "small"
+  },
+  {
+    "code": "YOR",
+    "slug": "yorkshire-terrier",
+    "names": {
+      "de-DE": "Yorkshire Terrier",
+      "it-IT": "Yorkshire Terrier"
+    },
+    "size": "small"
+  },
+  {
+    "code": "COC",
+    "slug": "cocker-spaniel",
+    "names": {
+      "de-DE": "Cocker Spaniel",
+      "it-IT": "Cocker Spaniel"
+    },
+    "size": "medium"
+  },
+  {
+    "code": "HUS",
+    "slug": "husky",
+    "names": {
+      "de-DE": "Sibirischer Husky",
+      "it-IT": "Siberian Husky"
+    },
+    "size": "medium"
+  },
+  {
+    "code": "DAL",
+    "slug": "dalmatiner",
+    "names": {
+      "de-DE": "Dalmatiner",
+      "it-IT": "Dalmata"
+    },
+    "size": "large"
+  },
+  {
+    "code": "LDO",
+    "slug": "labradoodle",
+    "names": {
+      "de-DE": "Labradoodle",
+      "it-IT": "Labradoodle"
+    },
+    "size": "medium"
+  },
+  {
+    "code": "MAL",
+    "slug": "malteser",
+    "names": {
+      "de-DE": "Malteser",
+      "it-IT": "Maltese"
+    },
+    "size": "small"
+  },
+  {
+    "code": "SHI",
+    "slug": "shih-tzu",
+    "names": {
+      "de-DE": "Shih Tzu",
+      "it-IT": "Shih Tzu"
+    },
+    "size": "small"
+  },
+  {
+    "code": "PUD",
+    "slug": "pudel",
+    "names": {
+      "de-DE": "Pudel",
+      "it-IT": "Barboncino"
+    },
+    "size": "medium"
+  },
+  {
+    "code": "WEI",
+    "slug": "weimaraner",
+    "names": {
+      "de-DE": "Weimaraner",
+      "it-IT": "Weimaraner"
+    },
+    "size": "large"
+  },
+  {
+    "code": "VIZ",
+    "slug": "vizsla",
+    "names": {
+      "de-DE": "Magyar Vizsla",
+      "it-IT": "Vizsla ungherese"
+    },
+    "size": "large"
+  },
+  {
+    "code": "HAV",
+    "slug": "havaneser",
+    "names": {
+      "de-DE": "Havaneser",
+      "it-IT": "Bichon avanese"
+    },
+    "size": "small"
+  }
+]
