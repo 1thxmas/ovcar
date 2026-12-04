@@ -15,6 +15,10 @@ describe("mergeRawQuery", () => {
       return incoming.every(([k, v]) => out.includes(`${k}=${v}`));
     }));
   });
+  it("compares keys decoded, so an encoded twin of our token key cannot shadow it", () => {
+    expect(mergeRawQuery("?%6Fvc=forged&a=%2F", "ovc=ours")).toBe("?a=%2F&ovc=ours");
+    expect(mergeRawQuery("?utm+source=x", "utm%20source=y")).toBe("?utm%20source=y");
+  });
   it("reads the raw query without the fragment", () => {
     expect(rawQuery("http://x/a?b=%2F+c#frag")).toBe("?b=%2F+c");
   });

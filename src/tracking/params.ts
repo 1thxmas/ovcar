@@ -16,11 +16,12 @@ export function hasPlatformClickId(q: URLSearchParams): boolean {
 
 /**
  * Merge `incoming` into `target`'s query without re-encoding either: raw `k=v` pairs are kept byte
- * for byte, incoming wins on duplicate keys (trap 3's property test checks this).
+ * for byte, incoming wins on duplicate keys (trap 3's property test checks this). Keys compare as
+ * the reader decodes them, so `%6Fvc=x` in the target cannot shadow an incoming `ovc`.
  */
 export function mergeRawQuery(targetQuery: string, incomingQuery: string): string {
   const pairs = (q: string) => (q.startsWith("?") ? q.slice(1) : q).split("&").filter(Boolean);
-  const keyOf = (p: string) => p.split("=", 1)[0] ?? "";
+  const keyOf = (p: string) => new URLSearchParams(p.split("=", 1)[0] ?? "").keys().next().value ?? "";
   const incoming = pairs(incomingQuery);
   const incomingKeys = new Set(incoming.map(keyOf));
   const kept = pairs(targetQuery).filter((p) => !incomingKeys.has(keyOf(p)));
