@@ -1,0 +1,20 @@
+{
+ "palettes": [
+  "stone-blueprint"
+ ],
+ "types": [
+  "host"
+ ],
+ "dealt": [
+  "host",
+  "gabarito",
+  "outfit"
+ ],
+ "moments": [
+  {
+   "id": "line-carries-colour",
+   "at": "2026-12-04T16:34:43.846Z",
+   "seed": "d81c0313"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://localhost:3000/",
+ "root": null,
+ "kind": "software",
+ "category": "internal tracking tool for marketing requests",
+ "primary": "Pokaži mi · 90 s",
+ "rounds": 3,
+ "start": "2026-12-04T16:34:22.539Z",
+ "by": "gate.mjs --start"
+}
