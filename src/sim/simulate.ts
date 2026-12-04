@@ -1,5 +1,5 @@
+import { repoPath } from "@/repo-path";
 import fs from "node:fs";
-import path from "node:path";
 import { and, asc, eq, gt, inArray, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Db } from "@/db/client";
@@ -16,7 +16,7 @@ export const SimConfig = z.object({
   /** Ship line 2 marker: a campaign whose platform-reported purchase value disagrees with the store's. */
   reportedValueMismatch: z.object({ market: z.string(), campaignId: z.string().regex(/^\d+$/), reportedValueBp: z.number().int(), note: z.string() }),
 });
-export const loadSimConfig = () => SimConfig.parse(JSON.parse(fs.readFileSync(path.join(process.cwd(), "config", "sim.json"), "utf8")));
+export const loadSimConfig = () => SimConfig.parse(JSON.parse(fs.readFileSync(repoPath("config", "sim.json"), "utf8")));
 
 const BATCH = 1000;
 async function batched<T>(rows: T[], insert: (chunk: T[]) => Promise<unknown>) {

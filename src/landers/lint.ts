@@ -1,5 +1,5 @@
+import { repoPath } from "@/repo-path";
 import fs from "node:fs";
-import path from "node:path";
 import { z } from "zod";
 import { loadProducts } from "@/markets/config";
 
@@ -12,7 +12,7 @@ export type LintConfig = z.infer<typeof LintConfig>;
 
 let cached: LintConfig | undefined;
 export const lintConfig = () =>
-  (cached ??= LintConfig.parse(JSON.parse(fs.readFileSync(path.join(process.cwd(), "config", "copy-lint.json"), "utf8"))));
+  (cached ??= LintConfig.parse(JSON.parse(fs.readFileSync(repoPath("config", "copy-lint.json"), "utf8"))));
 
 export const languageOf = (locale: string) => locale.split("-")[0] ?? locale;
 

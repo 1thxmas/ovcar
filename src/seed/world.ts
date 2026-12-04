@@ -1,5 +1,5 @@
+import { repoPath } from "@/repo-path";
 import fs from "node:fs";
-import path from "node:path";
 import { createHash } from "node:crypto";
 import { sql } from "drizzle-orm";
 import type { Db } from "@/db/client";
@@ -13,7 +13,7 @@ export const SEED_EPOCH = new Date("2026-11-30T00:00:00Z");
 export const GENERIC_SLUG = "gelenk-fit";
 
 export const hash = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 16);
-const readJson = (p: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), p), "utf8")) as unknown;
+const readJson = (p: string) => JSON.parse(fs.readFileSync(repoPath(p), "utf8")) as unknown;
 
 /** Wipe everything the seed owns. Real rows younger than 30 days survive (PLAN D12). */
 export async function wipe(db: Db): Promise<void> {

@@ -1,5 +1,5 @@
+import { repoPath } from "@/repo-path";
 import fs from "node:fs";
-import path from "node:path";
 import { z } from "zod";
 
 /** The TSL copy blocks, in page order. */
@@ -31,7 +31,7 @@ export const Breed = z.object({
 });
 export type Breed = z.infer<typeof Breed>;
 
-const read = (p: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), p), "utf8")) as unknown;
+const read = (p: string) => JSON.parse(fs.readFileSync(repoPath(p), "utf8")) as unknown;
 
 export const readBreeds = (): Breed[] => z.array(Breed).parse(read("fixtures/breeds.json"));
 

@@ -4,9 +4,8 @@ import { sl } from "@/messages/sl";
 export const NAV = [
   { href: "/kanal", label: sl.nav.kanal },
   { href: "/pasti", label: sl.nav.pasti },
-  { href: "/rentgen", label: sl.nav.rentgen },
-  { href: "/how", label: sl.nav.how },
 ] as const;
+// Rentgen, /how and /prva-dva-tedna join the nav when their ship line passes (brief §3).
 
 export const TOUR_HREF = "/kanal/1?tour=1";
 const DEFAULT_REPO = "https://github.com/1thxmas/petstile-demo";
@@ -70,11 +69,9 @@ export function SiteFooter() {
               <p className="footer__lede">{f.lede}</p>
             </div>
             <div className="span-3 footer__col"><h3>{f.groups.tool}</h3><ul>
-              {NAV.slice(0, 3).map((n) => <li key={n.href}><a href={n.href}>{n.label}</a></li>)}
+              {NAV.map((n) => <li key={n.href}><a href={n.href}>{n.label}</a></li>)}
             </ul></div>
             <div className="span-3 footer__col"><h3>{f.groups.about}</h3><ul>
-              <li><a href="/how">{sl.nav.how}</a></li>
-              <li><a href="/prva-dva-tedna">{f.firstWeeks}</a></li>
               <li><a href={repoUrl()}>{f.repo}</a></li>
             </ul></div>
           </div>

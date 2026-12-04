@@ -1,5 +1,5 @@
+import { repoPath } from "@/repo-path";
 import fs from "node:fs";
-import path from "node:path";
 import { createHash } from "node:crypto";
 import { eq } from "drizzle-orm";
 import type { Db } from "@/db/client";
@@ -28,14 +28,14 @@ const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 /** Zero-key provider: reads the copy written in this repo, fixtures/copy/{product}.{locale}.json. */
 export const fixtureCopyProvider: CopyProvider = {
   name: "fixture",
-  version: (req) => sha(fs.readFileSync(path.join(process.cwd(), copyFixturePath(req.product.code, req.locale)), "utf8")).slice(0, 16),
+  version: (req) => sha(fs.readFileSync(repoPath(copyFixturePath(req.product.code, req.locale)), "utf8")).slice(0, 16),
   async generate(_prompt, req) {
     return readCopyFixture(req.product.code, req.locale)[req.breed.code] ?? null;
   },
 };
 
 export function renderPrompt(req: CopyRequest, version = PROMPT_VERSION): string {
-  const template = fs.readFileSync(path.join(process.cwd(), "prompts", `${version}.md`), "utf8");
+  const template = fs.readFileSync(repoPath("prompts", `${version}.md`), "utf8");
   const vars: Record<string, string> = {
     product_name: req.product.name,
     product_code: req.product.code,

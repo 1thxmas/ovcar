@@ -1,3 +1,4 @@
+import { repoPath } from "@/repo-path";
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
@@ -28,16 +29,15 @@ export type MarketConfig = z.infer<typeof MarketConfig>;
 export const ProductConfig = z.array(z.object({ code: z.string().regex(/^[A-Z]{2}$/), name: z.string(), claimArea: z.string() }));
 export type ProductConfig = z.infer<typeof ProductConfig>;
 
-const root = () => process.cwd();
 
 /** Every market in config/markets/*.json. A new market is a new file, never a code change. */
-export function loadMarketConfigs(dir = path.join(root(), "config", "markets")): MarketConfig[] {
+export function loadMarketConfigs(dir = repoPath("config", "markets")): MarketConfig[] {
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".json"))
     .sort()
     .map((f) => {
-      const parsed = MarketConfig.safeParse(JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")));
+      const parsed = MarketConfig.safeParse(JSON.parse(fs.readFileSync(path.join(/* turbopackIgnore: true */ dir, f), "utf8")));
       if (!parsed.success) throw new Error(`config/markets/${f}: ${parsed.error.message}`);
       return parsed.data;
     });
@@ -51,5 +51,5 @@ export function sourceMarketConfig(cfgs = loadMarketConfigs()): MarketConfig {
 }
 
 export function loadProducts(): ProductConfig {
-  return ProductConfig.parse(JSON.parse(fs.readFileSync(path.join(root(), "config", "products.json"), "utf8")));
+  return ProductConfig.parse(JSON.parse(fs.readFileSync(repoPath("config", "products.json"), "utf8")));
 }
