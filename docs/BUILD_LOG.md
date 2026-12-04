@@ -26,3 +26,73 @@ Facts only, per phase: what was built, how it was split, what failed, how it was
   - Round 2: FAIL 6. Fixes: hero window `data-visual` (cards.md), lead contrast selector, close-word line height, "Tvoj klik" card in #kanal, #pasti two phone screens.
   - Round 3: GATE: OPEN 7 (rounds used up, non-blocking). Open: close__word "Ovčar" caron reported cut; hero window's second message ends 7px under the 1440 content line; #pasti/footer gap at 390; "Tvoj klik" card text inset 17px from the wrap line (edge-left ×3); #kanal sparse at 1440 (47%). Carried to the ship-line pass.
   - Waivers (2 of 5): container-edges on the moment's own injected stage; hero-lines on the brief's verbatim h1.
+
+## SL1 skill runs (2026-12-04)
+
+Each project skill run once against the seeded dev database.
+
+### adname-lint (one good name, the seeded en-dash name, one without the market prefix)
+```
+ok    DE: JF - TSL - LAB - S014 - H03 - AB - V2
+FAIL  DE: JF – TSL - BEA - S001 - H01 - OV - V1
+      reason: separator is U+2013 (typographic dash), not "-"
+      fix:    DE: JF - TSL - BEA - S001 - H01 - OV - V1
+FAIL  DE JF TSL LAB
+      reason: must start with "{MKT}: "
+      fix:    no automatic fix; rebuild the name with buildAdName()
+
+1/3 names pass
+exit 1
+```
+
+### tracking-audit (all live markets). The DE failures are the simulator's two planted defects (D16): the en-dash ad name on beagle and the boxer slot swapped to the generic lander on day 12. The audit finds both.
+```
+AT (live): 1/1 landers pass all 12 checks  [111 ms]
+CH (live): 1/1 landers pass all 12 checks  [35 ms]
+DE (live): 24/26 landers pass all 12 checks  [804 ms]
+  FAIL gelenk-fit-beagle  ad_names: "DE: JF – TSL - BEA - S101 - H01 - LS - V1": separator is U+2013 (typographic dash), not "-" (fix: DE: JF - TSL - BEA - S101 - H01 - LS - V1)
+  FAIL gelenk-fit-boxer  funnel_slot: funnel de-jf-boxer: slot closed
+  FAIL gelenk-fit-boxer  tracking_redirect: /go redirects to http://localhost:3000/de/gelenk-fit, not /de/gelenk-fit-boxer
+  FAIL gelenk-fit-boxer  click_to_order: click recorded for another lander
+exit 1
+```
+
+### breed-landers --reset (Task 1, SV x 25 in DE), first 8 and last 6 lines
+```
+reset: Task 1 jobs, SV landers and funnels, price edits removed
+job 7a2f4dcc-65bf-4f46-a70e-c60d010c7da2
+ok   validate_breeds     19 ms  25 breeds valid for DE (de-DE)
+ok   generate_copy       28 ms  25 breeds via fixture (landers-tsl.v1): 0 generated, 25 from cache
+ok   lint_copy           49 ms  175 blocks clean: no claim words, no price literals, only known tokens
+ok   create_landers     319 ms  25 landers with funnel and slot v1 (25 new, 0 already there)
+ok   build_tracking      11 ms  25 destinations from adDestination(), 25 ad names parse (e.g. DE: SV - TSL - LAB - S001 - H01 - OV - V1)
+ok   smoke_audit_1      239 ms  senior-vital-labrador: pass (12/12) | senior-vital-golden-retriever: pass (12/12) | senior-vital-schaeferhund: pass (12/12) | senior-vital-franzoesische-bulldogge: pass (12/12) | senior-vital-dackel: pass (12/12)
+...
+      DE: SV - TSL - VIZ - S001 - H01 - OV - V1
+      http://localhost:3000/go/de-sv-vizsla?sub1={{campaign.id}}&sub2={{adset.id}}&sub3={{ad.id}}&sub4={{ad.name}}&sub5={{placement}}
+live  http://localhost:3000/de/senior-vital-havaneser
+      DE: SV - TSL - HAV - S001 - H01 - OV - V1
+      http://localhost:3000/go/de-sv-havaneser?sub1={{campaign.id}}&sub2={{adset.id}}&sub3={{ad.id}}&sub4={{ad.name}}&sub5={{placement}}
+exit 0
+```
+
+## SL1 pnpm gate
+
+```
+▶ typecheck
+✔ typecheck (3s)
+▶ lint
+✔ lint (5s)
+▶ test
+      Tests  77 passed (77)
+✔ test (55s)
+▶ build
+✔ build (5s)
+▶ smoke
+smoke: all passed
+✔ smoke (1s)
+▶ check:mobile
+check:mobile: all passed, screenshots in docs/screens/mobile
+✔ check:mobile (20s)
+gate: PASS
+```

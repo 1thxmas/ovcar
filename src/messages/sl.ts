@@ -146,6 +146,17 @@ export const sl = {
     myClick: "Poglej svoj klik",
     failed: "Plačilo ni uspelo. Nič ni zaračunano, lahko ga ponoviš.",
   },
+  visits: {
+    title: "Obiski",
+    lead: "Pravi obiski zadnjih 30 dni. Hranjeno je le to, kar pove kartica Tvoj klik.",
+    token: "Skrbniški žeton",
+    enter: "Odpri seznam",
+    wrong: "Žeton se ne ujema.",
+    off: "Seznam obiskov je izklopljen: ta namestitev nima ADMIN_TOKEN.",
+    count: (n: number) => `Obiski: ${n}`,
+    cols: { at: "Čas", funnel: "Funnel", referrer: "Napotitelj", browser: "Brskalnik", clickId: "Click ID", order: "Naročilo" },
+    none: "—",
+  },
   footer: {
     closeH: "Tine čaka na 25 landerjev",
     closeLead: "Najprej na roke, nato z ograjo. Ista revizija sodi obe izvedbi.",

@@ -10,15 +10,15 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 ## Phases (ship line 1)
 - [x] P0 skill check, BRIEF, PLAN, CLAUDE.md, memory/, skill stubs, Postgres up
 - [x] P1 contracts + walking skeleton: schema, market config, money, ad-name grammar, Clock; ad URL → /go → lander → checkout → mock payment → attributed order
-- [ ] P2 design foundation: skill invoked, deal once, docs/DESIGN.md, tokens, shell, shared components, first screen
-- [ ] SL1-A lander engine, 25 JF + SV fixtures (de-DE), AT/CH locale transform, audit + mutants, Task 1 job
-- [ ] SL1-B vault, redirects, browser profiles, traps 1–4, 9
-- [ ] SL1-C grammar lint, minimal ingest parser, traps 6, 7, 8, 5
-- [ ] SL1 screens: channel, Task 1 both arms + price edit, Pasti, Tvoj klik, admin visits
-- [ ] SL1 resilience: loading/error states, /api/warm, /api/health, step retry, error card
-- [ ] SL1 simulator core (store lens), 21 days JF breed campaign DE, seeded defects
-- [ ] SL1 check:mobile, smoke, README v1, footer repo link
-- [ ] SL1 tour (last; may slip to SL2 per brief)
+- [x] P2 design foundation: skill invoked, deal once, docs/DESIGN.md, tokens, shell, shared components, first screen
+- [x] SL1-A lander engine, 25 JF + SV fixtures (de-DE), AT/CH locale transform, audit + mutants, Task 1 job
+- [x] SL1-B vault, redirects, browser profiles, traps 1–4, 9
+- [x] SL1-C grammar lint, minimal ingest parser, traps 6, 7, 8, 5
+- [x] SL1 screens: channel, Task 1 both arms + price edit, Pasti, Tvoj klik, admin visits
+- [x] SL1 resilience: loading/error states, /api/warm, /api/health, step retry, error card
+- [x] SL1 simulator core (store lens), 21 days JF breed campaign DE, seeded defects
+- [x] SL1 check:mobile, smoke, README v1, footer repo link
+- [ ] SL1 tour: slipped to SL2 (D24); Task 1 "Na roke" is the primary action
 - [ ] SL1 gate, fresh-eyes QA, `ship(1):` commit, ship report
 
 ## Decisions (brief intent over letter)
@@ -35,6 +35,21 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 - D11 The visitor funnel `prijava` is a stream whose slot version targets the app path `/` instead of a lander (slot_versions has exactly one of lander_id / target_path).
 - D12 Daily reset deletes synthetic rows, visitor-created jobs and price edits, restores the seed; real rows younger than 30 days survive it (the 30-day retention is the only rule for them).
 - D13 Skill's static-export rule for Next.js does not apply: this app is dynamic (brief §4).
+- D14 Attribution (B): last paid click, 7 days inclusive, signed token first. A token whose click is unpaid falls back to the cookie visitor's last paid click, then the token visitor's (reason click_token). An unfilled platform macro is stored as null. `mergeRawQuery` dedups on decoded keys and keeps incoming bytes.
+- D15 Slots change only through `swapSlot` (close the open version, insert the next); stats key on slot_version_id. Traps run per-arm virtual clocks from SEED_EPOCH under one simRunId; the by-hand world lives in src/traps/handworld.ts, never in src/http.
+- D16 Simulator (C): seed rows carry `sim_run_id = sim-{seed}` (dedup indexes treat NULL as distinct); row ids come from the seeded PRNG; ground truth is `truth` events. Seeded defects: an en dash in an ad name, a live ad renamed on day 9, an ACTIVE ad with zero spend, a breed slot swapped to the generic lander on day 12. Slot v1 is backdated to the window start; lander ids never change.
+- D17 Ingest (C): Graph's `+0000` offsets accepted; not_spending cause checked as ad set inactive, budget 0, review feedback, 0 impressions. Trap ad ids derive from simRunId.
+- D18 Audit (A): `collectAuditInput` snapshots through the real handlers, `runChecks` is pure over the snapshot, so each mutant is a pure function that flips exactly one check. Source residue = transform patterns (ß on de-CH) plus 3+ stopwords of another language.
+- D19 Copy cache in `meta` as copy:{hash} over provider, provider version, prompt version and rendered prompt; reset keeps it. Price edit: integer minor units, ±30 %, a new price version; both counts are measured (rendered HTML and row fingerprints before and after).
+- D20 Task 1 by hand: defects fixed by page position (no click token i%3==1, stale price i%4==2, price edit misses i%5==4) so every run tells the same story, graded by the same runChecks and the same chaos mutants. Computed, never persisted.
+- D21 The price edit on the Task 1 screen toggles pack 1 between list and list +3.00, so repeated visitors never walk the price out of its bound.
+- D22 Repo file reads go through `repoPath()` with a turbopackIgnore hint, so serverless tracing ships only config, fixtures and prompts.
+- D23 Navigation shows built screens only (Kanal, Pasti). Rentgen, /how and /prva-dva-tedna join when their ship line passes. /obiski is reachable by URL only.
+- D24 The tour slipped to SL2 (brief §3 allows it); the primary button is Task 1 "Na roke".
+- D25 Landers inline Pfotik's own small stylesheet (fictional client's page, offline, no price); checkout uses the tool's tokens with a Slovenian Ovčar strip, summary in the market language from fixtures/checkout.json.
+- D26 Admin: POST /api/admin/login compares the token in constant time and sets an HttpOnly SameSite=Strict cookie holding a MAC of it, never the token. Without ADMIN_TOKEN the visits list says it is off.
+- D27 `pnpm gate` runs `next start` on its own port (3100) with shop and checkout on two origins (localhost and 127.0.0.1), so smoke exercises the cross-origin hop. Smoke and check:mobile write real-origin rows like a visitor; the 30-day purge handles them.
+- D28 SEED_VERSION sl1-1; trap "Poženi vse" runs three at a time.
 
 ## Risks
 - R1 Design gate as a Stop hook fires on `/`, whose brief-mandated first screen (hero plus start of message 1) breaks the skill's hero-alone rule. Plan: waivers with the brief as reason, max 5; stop and report if it blocks beyond rounds.

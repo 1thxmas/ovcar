@@ -69,6 +69,16 @@ describe("click path", () => {
     expect((await order(href, "token")).attribution).toMatchObject({ level: "ad", reason: "click_token" });
   });
 
+  it("a double submit with the same key pays once", async () => {
+    const { f, browser, order, db } = await setup("double");
+    const { res } = await browser.navigate(`${SHOP}/go/${f.funnelSlug}?sub3=ad1`);
+    const href = checkoutHref(await res.text())!;
+    const [a, b] = await Promise.all([order(href, "double"), order(href, "double")]);
+    expect(a.orderId).toBe(b.orderId);
+    const rows = await db.select().from(orders).where(eq(orders.id, a.orderId));
+    expect(rows).toHaveLength(1);
+  });
+
   it("a return visit straight to the lander still finds the visitor's paid click when checkout is cross-origin", async () => {
     const { f, browser, clock, order } = await setup("return");
     const { res: first } = await browser.navigate(`${SHOP}/go/${f.funnelSlug}?sub3=ad2&fbclid=IwARr`);
