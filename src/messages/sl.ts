@@ -10,7 +10,8 @@ export const sl = {
     h1: "Tri prošnje iz marketinga. Dva načina, kako jih izpeljati.", // verbatim
     sub: "Na roke se sledenje tiho pokvari. Tukaj vsako tako napako ujame test.", // verbatim
     framing: "Demo ob prijavi: interno orodje za izmišljeno znamko. Vsi podatki so sintetični, razen tvojega klika.", // verbatim
-    cta: "Pokaži mi · 90 s", // verbatim
+    cta: "Pokaži mi · 90 s", // verbatim; returns with the tour (ship line 2)
+    primary: "Na roke: 25 landerjev",
     window: "Kanal #dev-marketing s prvim sporočilom",
   },
   meta: {
@@ -112,6 +113,15 @@ export const sl = {
     breedsLead: "Kampanja Gelenk-Fit, 21 dni, samo semenski podatki trgovine. Prihodek brez DDV, po popustu, brez poštnine.",
     cols: { breed: "Pasma", clicks: "Kliki", orders: "Naročila", cr: "Konverzija", revenue: "Prihodek" },
     noBreeds: "Ni semenskih podatkov.",
+    steps: {
+      validate_breeds: "Preveri podatke o pasmah",
+      generate_copy: "Ustvari besedilo za vsako pasmo (vzporedno, s predpomnilnikom)",
+      lint_copy: "Lint: trditve, cene v besedilu, žetoni",
+      create_landers: "Ustvari lander, funnel in slot v1 za vsako pasmo",
+      build_tracking: "Sestavi sledilne URL-je in imena oglasov",
+      smoke_audit: "Smoke revizija landerjev",
+      finish: "Mreža 25 živih povezav",
+    } as Record<string, string>,
   },
   myClick: {
     title: "Tvoj klik",
@@ -127,8 +137,8 @@ export const sl = {
     keeps: "Shranjeno: pot, gostitelj napotitelja in družina brskalnika. IP-ja ne shranjujemo. Vrstica se izbriše po 30 dneh.",
   },
   footer: {
-    closeH: "Celotna pot v 90 sekundah",
-    closeLead: "Avtopilot požene prave korake: Tine, 25 landerjev, sprememba cene, dve pasti.",
+    closeH: "Tine čaka na 25 landerjev",
+    closeLead: "Najprej na roke, nato z ograjo. Ista revizija sodi obe izvedbi.",
     lede: "Interno orodje, ki prošnje marketinga ogradi, da ne pokvarijo pripisovanja.",
     repo: "Koda na GitHubu",
     commit: "različica",
@@ -138,7 +148,9 @@ export const sl = {
     firstWeeks: "Prva dva tedna",
   },
   errors: {
+    title: "Ta stran se ni naložila",
     generic: "Nekaj se je zalomilo. Nič ni izgubljeno.",
+    dbHint: "Če se baza šele prebuja ali še ni napolnjena, poskusi znova čez nekaj sekund.",
     dbDown: "Baza se ne odziva. Poskusi znova čez nekaj sekund.",
     notFound: "Te strani ni.",
     home: "Na začetek",

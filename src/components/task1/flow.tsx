@@ -31,10 +31,11 @@ function Card({ id, title, lead, children }: { id: string; title: string; lead: 
   );
 }
 
-function ErrorCard({ onRetry, onManual }: { onRetry: () => void; onManual: () => void }) {
+function ErrorCard({ onRetry, onManual, log }: { onRetry: () => void; onManual: () => void; log?: string[] }) {
   return (
-    <div role="alert" className="flex flex-col gap-3 border border-bad p-4">
+    <div role="alert" className="flex flex-col gap-3 border border-bad p-4" data-tour="error-card">
       <p className="font-medium">{sl.states.stepFailed}</p>
+      {log && log.length > 0 && <pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-[13px] text-muted-foreground">{log.join("\n")}</pre>}
       <div className="flex flex-wrap gap-2">
         <Button size="sm" onClick={onRetry} data-tour="retry">{sl.states.retry}</Button>
         <Button size="sm" variant="secondary" onClick={onManual}>{sl.states.manual}</Button>
@@ -60,16 +61,21 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
     return () => { stop.current = true; };
   }, [arm]);
 
+  /** Pump steps from the client. A failed step is retried twice with backoff, then the error card shows. */
   const pump = useCallback(async (start: JobView) => {
     setPumping(true); setFailed(false); stop.current = false;
     let view = start;
-    try {
-      while (!stop.current && view.status !== "done") {
+    let retries = 0;
+    while (!stop.current && view.status !== "done") {
+      try {
         view = await post<JobView>(`/api/task1/${view.id}/step`);
         setJob(view);
-        if (view.steps.some((s) => s.status === "failed")) { setFailed(true); break; }
-      }
-    } catch { setFailed(true); }
+        if (!view.steps.some((s) => s.status === "failed")) { retries = 0; continue; }
+      } catch { /* network or 5xx: same retry rule */ }
+      if (retries === 2) { setFailed(true); break; }
+      retries++;
+      await new Promise((r) => setTimeout(r, 800 * 2 ** retries));
+    }
     setPumping(false);
   }, []);
 
@@ -130,7 +136,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
                   {s.status === "done" ? <CheckCircle2 size={18} className="text-ok" /> : s.status === "failed" ? <XCircle size={18} className="text-bad" /> : pumping ? <Loader2 size={18} className="animate-spin text-muted-foreground" /> : <Circle size={18} className="text-muted-foreground" />}
                 </span>
                 <span className="flex flex-col">
-                  <span className="text-sm font-medium">{s.title} <span className="sr-only">({s.status === "done" ? t.stepDone : s.status === "failed" ? t.stepFailedShort : t.stepPending})</span></span>
+                  <span className="text-sm font-medium">{t.steps[s.key.replace(/_\d+$/, "")] ?? s.title}{/^smoke_audit_\d$/.test(s.key) ? ` ${s.key.slice(-1)}/5` : ""} <span className="sr-only">({s.status === "done" ? t.stepDone : s.status === "failed" ? t.stepFailedShort : t.stepPending})</span></span>
                   {s.log.length > 0 && <span className="break-words font-mono text-[13px] text-muted-foreground">{s.log.at(-1)}</span>}
                   {s.attempts > 1 && <span className="text-[13px] text-muted-foreground">{t.attempts}: {s.attempts}</span>}
                 </span>
@@ -138,15 +144,15 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
             ))}
           </ol>
         )}
-        {failed && job && <ErrorCard onRetry={() => pump(job)} onManual={() => setFailed(false)} />}
+        {failed && job && <ErrorCard onRetry={() => pump(job)} onManual={() => setFailed(false)} log={job.steps.find((s) => s.status === "failed")?.log} />}
         {grid && (
           <div className="flex flex-col gap-3" data-tour="task1-grid">
             <h3 className="font-medium">{t.gridH}</h3>
-            <ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-px border border-border bg-border lg:grid-cols-3">
               {grid.map((g) => (
                 <li key={g.breed} className="flex flex-col gap-1 bg-background p-3">
                   <a className="link font-medium" href={new URL(g.url).pathname}>{g.name}</a>
-                  <span className="break-all font-mono text-[12px] text-muted-foreground">{g.adName}</span>
+                  <span className="hidden break-all font-mono text-[12px] text-muted-foreground sm:block">{g.adName}</span>
                 </li>
               ))}
             </ul>

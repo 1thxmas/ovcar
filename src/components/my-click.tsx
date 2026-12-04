@@ -7,6 +7,7 @@ import { sl } from "@/messages/sl";
 export function MyClickCard() {
   const [click, setClick] = useState<MyClick | null | undefined>(undefined);
   useEffect(() => {
+    fetch("/api/warm").catch(() => {});
     fetch("/api/my-click").then((r) => (r.ok ? r.json() : { click: null })).then((b) => setClick(b.click), () => setClick(null));
   }, []);
   const t = sl.myClick;
@@ -22,7 +23,7 @@ export function MyClickCard() {
           {click.order && (<><dt>{t.order}</dt><dd>{click.order.level === "ad" ? sl.outcomes.ad : sl.outcomes.none}</dd></>)}
         </dl>
       ) : (
-        <p className="myclick__none">{click === null ? t.none : "…"}</p>
+        <p className="myclick__none">{click === null ? t.none : sl.states.waking}</p>
       )}
       {click && <p className="myclick__note">{t.stored}</p>}
       <p className="myclick__note">{t.keeps} <b>{t.only}</b></p>

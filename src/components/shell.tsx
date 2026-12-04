@@ -7,7 +7,8 @@ export const NAV = [
 ] as const;
 // Rentgen, /how and /prva-dva-tedna join the nav when their ship line passes (brief §3).
 
-export const TOUR_HREF = "/kanal/1?tour=1";
+// The tour slips to ship line 2 (brief §3), so the main action is Task 1 by hand until it lands.
+export const PRIMARY_HREF = "/kanal/1?arm=hand";
 const DEFAULT_REPO = "https://github.com/1thxmas/petstile-demo";
 export const repoUrl = () => env().REPO_URL ?? DEFAULT_REPO;
 
@@ -33,7 +34,7 @@ export function SiteHeader({ current }: { current?: string }) {
           ))}
         </nav>
         <div className="nav__actions">
-          <a className="btn btn--primary" href={TOUR_HREF}>{sl.hero.cta}</a>
+          <a className="btn btn--primary" href={PRIMARY_HREF}>{sl.hero.primary}</a>
         </div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label={sl.menu}>
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
@@ -58,7 +59,7 @@ export function SiteFooter() {
         <div className="closing__cta close--word">
           <div className="section-head--split">
             <div><h2 id="close-h">{f.closeH}</h2><p className="t-lead">{f.closeLead}</p></div>
-            <a className="btn btn--primary" href={TOUR_HREF}>{sl.hero.cta}<Arrow /></a>
+            <a className="btn btn--primary" href={PRIMARY_HREF}>{sl.hero.primary}<Arrow /></a>
           </div>
           <p className="close__word" aria-hidden="true">{sl.brand}</p>
         </div>

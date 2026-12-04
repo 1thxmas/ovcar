@@ -2,7 +2,7 @@ import type React from "react";
 import { ChannelBar, ChannelMessage } from "@/components/channel/message";
 import { MyClickCard } from "@/components/my-click";
 import { TrapSample } from "@/components/channel/trap-sample";
-import { Arrow, SiteFooter, SiteHeader, TOUR_HREF } from "@/components/shell";
+import { Arrow, SiteFooter, SiteHeader, PRIMARY_HREF } from "@/components/shell";
 import { sl } from "@/messages/sl";
 
 // The first screen renders with no database call (brief §7).
@@ -25,7 +25,7 @@ export default function Home() {
                 <h1 id="hero-h">{sl.hero.h1}</h1>
                 <p className="hero__lead">{sl.hero.sub}</p>
                 <div className="btn-row">
-                  <a className="btn btn--primary" href={TOUR_HREF} data-tour="start">{sl.hero.cta}<Arrow /></a>
+                  <a className="btn btn--primary" href={PRIMARY_HREF}>{sl.hero.primary}<Arrow /></a>
                 </div>
                 <p className="t-small home-hero__framing">{sl.hero.framing}</p>
               </div>
