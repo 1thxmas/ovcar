@@ -9,7 +9,22 @@ import type { PriceEditResult } from "@/landers/price-edit";
 import { sl } from "@/messages/sl";
 
 const t = sl.task1;
-type Grid = { breed: string; name: string; url: string; adName: string; audited: boolean }[];
+type Grid = { breed: string; name: string; url: string; destination: string; adName: string; audited: boolean }[];
+
+/**
+ * The ad click a reader can play: the destination exactly as the ad carries it, with the platform's macros
+ * filled by sample ids (as Meta would fill them) and a sample fbclid. Relative, so it stays on this origin.
+ */
+function adClick(destination: string, adName: string, i: number): string {
+  const u = new URL(destination);
+  const filled = (u.pathname + u.search)
+    .replace("{{campaign.id}}", "120200000000000001")
+    .replace("{{adset.id}}", "120200000000000101")
+    .replace("{{ad.id}}", String(120200000000001000 + i))
+    .replace("{{ad.name}}", encodeURIComponent(adName))
+    .replace("{{placement}}", "instagram_stories");
+  return `${filled}${filled.includes("?") ? "&" : "?"}fbclid=IwAR0demo${i}`;
+}
 type Price = { fenced: PriceEditResult; hand: HandPriceEditResult; currency: string; locale: string };
 
 async function post<T>(url: string): Promise<T> {
@@ -148,10 +163,11 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
         {grid && (
           <div className="flex flex-col gap-3" data-tour="task1-grid">
             <h3 className="font-medium">{t.gridH}</h3>
+            <p className="text-sm text-muted-foreground">{t.gridLead}</p>
             <ul className="grid grid-cols-2 gap-px border border-border bg-border lg:grid-cols-3">
-              {grid.map((g) => (
+              {grid.map((g, i) => (
                 <li key={g.breed} className="flex flex-col gap-1 bg-background p-3">
-                  <a className="link font-medium" href={new URL(g.url).pathname}>{g.name}</a>
+                  <a className="link font-medium" href={g.destination ? adClick(g.destination, g.adName, i) : new URL(g.url).pathname}>{g.name}</a>
                   <span className="hidden break-all font-mono text-[12px] text-muted-foreground sm:block">{g.adName}</span>
                 </li>
               ))}

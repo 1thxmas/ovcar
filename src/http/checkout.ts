@@ -90,7 +90,7 @@ const toResult = (o: typeof orders.$inferSelect): OrderResult => ({
 /** POST /api/checkout. The visitor cookie only arrives when checkout shares the lander's origin. */
 export const handleOrder: Handler = async (req, deps) => {
   const now = deps.clock.now();
-  if (deps.origin === "real" && !allow(clientKey(req, now), now.getTime())) return tooMany();
+  if (deps.origin === "real" && !allow("checkout", clientKey(req, now), now.getTime())) return tooMany();
   const parsed = OrderInput.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "invalid order" }, { status: 400 });
   const visitorId = verify(deps.secret, "visitor", readCookie(req, VISITOR_COOKIE));

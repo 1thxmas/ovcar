@@ -1,7 +1,7 @@
 {
   "LAB": {
     "headline": "Gelenk-Fit für Labradore, die nie genug vom Apportieren bekommen",
-    "lede": "Dein Labrador springt in jeden See und bringt jeden Dummy zurück. Gelenk-Fit begleitet ihn dabei, Tag für Tag. Schon ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Labrador springt in jeden See und bringt jeden Dummy zurück. Gelenk-Fit begleitet ihn dabei, Tag für Tag. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Labradore sind kräftig gebaut, verfressen und unermüdlich. Viel Gewicht auf vier Pfoten, dazu Sprünge ins Wasser und lange Apportierrunden: Das fordert Gelenke und Bänder. Gelenk-Fit unterstützt die Beweglichkeit deines Labradors mit Grünlippmuschel, Glucosamin und Kollagen, damit er so gern läuft wie am ersten Tag.",
     "benefit_1": "Passt zum Appetit eines Labradors: ein Löffel Pulver über das gewohnte Futter, und die Schüssel ist leer.",
     "benefit_2": "Grünlippmuschel, Glucosamin und Chondroitin zur Unterstützung von Knorpel und Gelenkfunktion.",
@@ -10,7 +10,7 @@
   },
   "GOL": {
     "headline": "Gelenk-Fit für Golden Retriever mit goldenem Herzen und viel Bewegungsdrang",
-    "lede": "Lange Spaziergänge, Schwimmen, Spielen mit den Kindern: Dein Golden ist überall dabei. Gelenk-Fit hilft, dass das so bleibt. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Lange Spaziergänge, Schwimmen, Spielen mit den Kindern: Dein Golden ist überall dabei. Gelenk-Fit hilft, dass das so bleibt. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Golden Retriever sind groß, sanft und immer für ein Abenteuer zu haben. Ihr Körperbau trägt einiges an Gewicht, und ihr Eifer kennt kaum Pausen. Gelenk-Fit versorgt deinen Golden mit Grünlippmuschel, Glucosamin und Mangan, Nährstoffe, die zur normalen Funktion von Knorpel und Gelenken beitragen.",
     "benefit_1": "Ideal für aktive Familienhunde, die jeden Ausflug mitmachen wollen.",
     "benefit_2": "Mit Grünlippmuschel, Glucosamin und Kollagen für die tägliche Gelenkpflege.",
@@ -19,7 +19,7 @@
   },
   "GSD": {
     "headline": "Gelenk-Fit für Deutsche Schäferhunde, die arbeiten wollen",
-    "lede": "Fährte, Unterordnung, lange Runden im Wald: Dein Schäferhund gibt immer alles. Gelenk-Fit unterstützt ihn bei jedem Schritt. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Fährte, Unterordnung, lange Runden im Wald: Dein Schäferhund gibt immer alles. Gelenk-Fit unterstützt ihn bei jedem Schritt. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Der Deutsche Schäferhund ist ein Arbeitstier mit großem Körper und noch größerem Willen. Hüften und Hinterhand tragen beim Laufen und Springen viel. Gelenk-Fit liefert Grünlippmuschel, Glucosamin, Chondroitin und Kollagen, damit dein Schäferhund beweglich und aufmerksam bei der Sache bleibt.",
     "benefit_1": "Für Hunde mit Aufgabe: Sport, Training oder einfach viel Bewegung im Alltag.",
     "benefit_2": "Nährstoffe für Knorpel, Sehnen und Bänder in einer täglichen Portion.",
@@ -28,7 +28,7 @@
   },
   "FBD": {
     "headline": "Gelenk-Fit für Französische Bulldoggen: kleiner Hund, kompakte Kraft",
-    "lede": "Deine Frenchie ist klein, aber muskulös und voller Temperament. Gelenk-Fit gibt ihren Gelenken jeden Tag Unterstützung. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Deine Frenchie ist klein, aber muskulös und voller Temperament. Gelenk-Fit gibt ihren Gelenken jeden Tag Unterstützung. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Französische Bulldoggen tragen auf kurzen Beinen einen kräftigen, schweren Körper. Treppen, Sofasprünge und wilde Spielrunden gehen auf Knie und Rücken. Gelenk-Fit ist auf kleine Portionen abgestimmt und versorgt deine Frenchie mit Grünlippmuschel und Glucosamin, ohne den Napf zu überfüllen.",
     "benefit_1": "Kleine Dosierung für kleine Hunde: ein halber Löffel reicht.",
     "benefit_2": "Grünlippmuschel und Glucosamin zur Unterstützung der Gelenkfunktion.",
@@ -37,7 +37,7 @@
   },
   "DAC": {
     "headline": "Gelenk-Fit für Dackel mit großem Selbstbewusstsein",
-    "lede": "Dein Dackel buddelt, stöbert und hat seinen eigenen Kopf. Gelenk-Fit begleitet ihn auf allen kurzen Beinen. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Dackel buddelt, stöbert und hat seinen eigenen Kopf. Gelenk-Fit begleitet ihn auf allen kurzen Beinen. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Der Dackel trägt einen langen Rücken auf kurzen Beinen und macht trotzdem alles mit: Bau, Wiese, Sofa. Damit er beweglich bleibt, versorgt Gelenk-Fit ihn mit Grünlippmuschel, Glucosamin und Kollagen. Dazu passt ein Alltag mit wenig Treppen und gezielter, ruhiger Bewegung.",
     "benefit_1": "Abgestimmt auf kleine, lange Hunde mit viel Jagdtrieb.",
     "benefit_2": "Kollagen und Glucosamin zur Unterstützung von Bändern und Knorpel.",
@@ -46,7 +46,7 @@
   },
   "BOR": {
     "headline": "Gelenk-Fit für Border Collies, die immer einen Schritt voraus sind",
-    "lede": "Agility, Frisbee, Hüten: Dein Border Collie will jeden Tag gefordert werden. Gelenk-Fit unterstützt seine Gelenke dabei. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Agility, Frisbee, Hüten: Dein Border Collie will jeden Tag gefordert werden. Gelenk-Fit unterstützt seine Gelenke dabei. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Border Collies sind Hochleistungssportler mit wachem Kopf. Schnelle Wendungen, Sprünge und Sprints belasten Gelenke und Sehnen mehr als ein gemütlicher Spaziergang. Gelenk-Fit versorgt deinen Collie mit Grünlippmuschel, Glucosamin und Chondroitin, damit er bei jeder Aufgabe beweglich bleibt.",
     "benefit_1": "Gemacht für Hundesport und Hunde, die nie stillsitzen wollen.",
     "benefit_2": "Grünlippmuschel, Glucosamin und Chondroitin für Knorpel und Gelenkfunktion.",
@@ -55,7 +55,7 @@
   },
   "AUS": {
     "headline": "Gelenk-Fit für Australian Shepherds mit Energie für zwei",
-    "lede": "Dein Aussie ist Arbeitshund, Sportpartner und Familienmitglied zugleich. Gelenk-Fit hilft ihm, beweglich zu bleiben. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Aussie ist Arbeitshund, Sportpartner und Familienmitglied zugleich. Gelenk-Fit hilft ihm, beweglich zu bleiben. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Australian Shepherds lieben Aufgaben: Hüten, Agility, lange Touren. Ihr Bewegungsdrang ist groß, und jede Wendung geht über Hüfte, Knie und Pfoten. Gelenk-Fit liefert Grünlippmuschel, Glucosamin und Kollagen, Nährstoffe für Knorpel und Bänder, damit dein Aussie lange mit Freude dabei ist.",
     "benefit_1": "Für aktive Aussies, die Training und Abenteuer brauchen.",
     "benefit_2": "Mit Kollagen und Grünlippmuschel für Bänder, Sehnen und Knorpel.",
@@ -64,7 +64,7 @@
   },
   "BEA": {
     "headline": "Gelenk-Fit für Beagles, die jeder Spur folgen",
-    "lede": "Nase am Boden, Rute oben: Dein Beagle läuft kilometerweit, wenn es gut riecht. Gelenk-Fit begleitet ihn dabei. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Nase am Boden, Rute oben: Dein Beagle läuft kilometerweit, wenn es gut riecht. Gelenk-Fit begleitet ihn dabei. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Beagles sind ausdauernde Spurensucher mit kompaktem Körper und gutem Appetit. Ein paar Gramm zu viel und lange Schnüffeltouren fordern die Gelenke. Gelenk-Fit unterstützt deinen Beagle mit Grünlippmuschel und Glucosamin, in einer Portion, die gut in seine tägliche Futterration passt.",
     "benefit_1": "Für Spürnasen, die lieber laufen als liegen.",
     "benefit_2": "Grünlippmuschel und Glucosamin zur Unterstützung beweglicher Gelenke.",
@@ -73,7 +73,7 @@
   },
   "BOX": {
     "headline": "Gelenk-Fit für Boxer, die das Leben mit vollem Körpereinsatz spielen",
-    "lede": "Dein Boxer springt, tobt und kennt nur Vollgas. Gelenk-Fit gibt seinen Gelenken dafür jeden Tag Unterstützung. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Boxer springt, tobt und kennt nur Vollgas. Gelenk-Fit gibt seinen Gelenken dafür jeden Tag Unterstützung. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Boxer sind muskulös, verspielt und bis ins hohe Alter clownesk. Ihre Sprünge und plötzlichen Sprints gehen auf Knie und Hüften. Gelenk-Fit versorgt deinen Boxer mit Grünlippmuschel, Glucosamin, Chondroitin und Mangan, damit er beweglich bleibt und weiter herumalbern kann.",
     "benefit_1": "Für kräftige, verspielte Hunde mit viel Muskelmasse.",
     "benefit_2": "Mangan, Glucosamin und Chondroitin für die normale Funktion von Knorpel.",
@@ -82,7 +82,7 @@
   },
   "ROT": {
     "headline": "Gelenk-Fit für Rottweiler: viel Kraft, viel Gewicht, viel Herz",
-    "lede": "Dein Rottweiler ist stark und loyal, und er trägt einiges an Gewicht durch den Tag. Gelenk-Fit unterstützt ihn dabei. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Rottweiler ist stark und loyal, und er trägt einiges an Gewicht durch den Tag. Gelenk-Fit unterstützt ihn dabei. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Rottweiler gehören zu den schweren Rassen. Jeder Schritt bewegt viel Masse über Hüfte, Ellbogen und Knie. Gelenk-Fit liefert deinem Rottweiler Grünlippmuschel, Glucosamin und Kollagen in einer Portion, die zu seiner Größe passt, damit er kraftvoll und beweglich bleibt.",
     "benefit_1": "Dosierung für große, schwere Hunde ab 40 Kilo.",
     "benefit_2": "Kollagen und Glucosamin zur Unterstützung von Bändern und Knorpel.",
@@ -91,7 +91,7 @@
   },
   "BSH": {
     "headline": "Gelenk-Fit für Berner Sennenhunde, sanfte Riesen mit großen Pfoten",
-    "lede": "Dein Berner ist gemütlich, treu und richtig groß. Gelenk-Fit gibt seinen Gelenken jeden Tag Rückhalt. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Berner ist gemütlich, treu und richtig groß. Gelenk-Fit gibt seinen Gelenken jeden Tag Rückhalt. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Berner Sennenhunde wachsen schnell und werden schwer. Ihr dichter Körperbau trägt viel Gewicht auf Hüften und Ellbogen, schon in jungen Jahren. Gelenk-Fit versorgt deinen Berner mit Grünlippmuschel, Glucosamin, Chondroitin und Kollagen, damit ausgedehnte Spaziergänge in den Bergen ein Vergnügen bleiben.",
     "benefit_1": "Für Riesenrassen gedacht, mit einer Portion passend zur Größe.",
     "benefit_2": "Grünlippmuschel und Chondroitin für die tägliche Gelenkpflege.",
@@ -100,7 +100,7 @@
   },
   "JRT": {
     "headline": "Gelenk-Fit für Jack Russell Terrier, die nie stillstehen",
-    "lede": "Springen, buddeln, rennen: Dein Jack Russell ist ein Energiebündel auf kurzen Beinen. Gelenk-Fit begleitet ihn dabei. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Springen, buddeln, rennen: Dein Jack Russell ist ein Energiebündel auf kurzen Beinen. Gelenk-Fit begleitet ihn dabei. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Jack Russell Terrier sind klein, aber sprungstark wie kaum eine andere Rasse. Sie hüpfen aufs Sofa, über Zäune und mitten ins Gebüsch. Das fordert Knie und Sprunggelenke. Gelenk-Fit unterstützt deinen Terrier mit Grünlippmuschel und Glucosamin in einer kleinen, passenden Portion.",
     "benefit_1": "Für kleine Hunde mit großem Sprungtalent.",
     "benefit_2": "Glucosamin und Kollagen zur Unterstützung von Knorpel und Bändern.",
@@ -109,7 +109,7 @@
   },
   "CHI": {
     "headline": "Gelenk-Fit für Chihuahuas: winzige Pfoten, große Persönlichkeit",
-    "lede": "Dein Chihuahua ist der kleinste in jeder Runde und trotzdem der lauteste. Gelenk-Fit gibt seinen zarten Gelenken Unterstützung. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Chihuahua ist der kleinste in jeder Runde und trotzdem der lauteste. Gelenk-Fit gibt seinen zarten Gelenken Unterstützung. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Chihuahuas wiegen oft nur zwei bis drei Kilo und haben feine Knochen und zarte Kniegelenke. Sprünge vom Sofa oder Bett sind für sie eine echte Höhe. Gelenk-Fit ist fein dosierbar und versorgt deinen Chihuahua mit Grünlippmuschel und Glucosamin in winzigen Mengen.",
     "benefit_1": "Fein dosierbar für Hunde unter fünf Kilo.",
     "benefit_2": "Grünlippmuschel und Glucosamin für bewegliche kleine Gelenke.",
@@ -118,7 +118,7 @@
   },
   "MOP": {
     "headline": "Gelenk-Fit für Möpse, die gern gemütlich und trotzdem beweglich sind",
-    "lede": "Dein Mops liebt das Sofa und kurze Runden um den Block. Gelenk-Fit hilft, dass jede Runde leichtfällt. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Mops liebt das Sofa und kurze Runden um den Block. Gelenk-Fit hilft, dass jede Runde leichtfällt. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Möpse sind kompakt, gesellig und neigen zu ein paar Gramm extra. Auf kurzen Beinen trägt der Körper viel Gewicht. Gelenk-Fit unterstützt deinen Mops mit Grünlippmuschel, Glucosamin und Kollagen. Zusammen mit maßvollen Portionen und täglichen, ruhigen Spaziergängen bleibt er gern in Bewegung.",
     "benefit_1": "Kleine Portion, die zum ruhigen Alltag eines Mopses passt.",
     "benefit_2": "Kollagen und Glucosamin zur Unterstützung der Gelenkfunktion.",
@@ -127,7 +127,7 @@
   },
   "YOR": {
     "headline": "Gelenk-Fit für Yorkshire Terrier mit viel Mut auf wenig Gewicht",
-    "lede": "Dein Yorkie ist elegant, neugierig und erstaunlich sportlich. Gelenk-Fit begleitet seine kleinen Gelenke durch jeden Tag. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Yorkie ist elegant, neugierig und erstaunlich sportlich. Gelenk-Fit begleitet seine kleinen Gelenke durch jeden Tag. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Yorkshire Terrier sind Zwerge mit Terrierherz: flink, wachsam und immer in Bewegung. Ihre Kniegelenke sind klein und fein. Gelenk-Fit versorgt deinen Yorkie mit Grünlippmuschel, Glucosamin und Mangan in einer Portion, die auf seine Größe abgestimmt ist.",
     "benefit_1": "Für Zwergrassen gedacht, fein dosierbar.",
     "benefit_2": "Mangan und Glucosamin für die normale Funktion von Knorpel.",
@@ -136,7 +136,7 @@
   },
   "COC": {
     "headline": "Gelenk-Fit für Cocker Spaniel, die jede Wiese durchstöbern",
-    "lede": "Dein Cocker ist fröhlich, verschmust und draußen kaum zu bremsen. Gelenk-Fit unterstützt ihn auf jeder Runde. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Cocker ist fröhlich, verschmust und draußen kaum zu bremsen. Gelenk-Fit unterstützt ihn auf jeder Runde. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Cocker Spaniel sind Stöberhunde mit viel Ausdauer. Sie wechseln ständig die Richtung, springen durch hohes Gras und über Gräben. Gelenk-Fit liefert deinem Cocker Grünlippmuschel, Glucosamin und Chondroitin, damit seine Gelenke bei jedem Ausflug mitmachen.",
     "benefit_1": "Für fröhliche Stöberer mit viel Bewegung im Alltag.",
     "benefit_2": "Grünlippmuschel und Chondroitin für Knorpel und Gelenkfunktion.",
@@ -145,7 +145,7 @@
   },
   "HUS": {
     "headline": "Gelenk-Fit für Huskys, die für lange Strecken gemacht sind",
-    "lede": "Dein Husky läuft am liebsten, bis der Horizont endet. Gelenk-Fit unterstützt seine Gelenke auf jeder Strecke. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Husky läuft am liebsten, bis der Horizont endet. Gelenk-Fit unterstützt seine Gelenke auf jeder Strecke. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Sibirische Huskys sind Ausdauerläufer. Zughundesport, Canicross oder lange Touren gehören für viele zum Alltag. Das sind tausende Schritte über Pfoten, Knie und Hüften. Gelenk-Fit liefert deinem Husky Grünlippmuschel, Glucosamin und Kollagen für bewegliche Gelenke bei jedem Kilometer.",
     "benefit_1": "Für Ausdauerhunde und Zughundesportler.",
     "benefit_2": "Kollagen und Grünlippmuschel für Sehnen, Bänder und Knorpel.",
@@ -154,7 +154,7 @@
   },
   "DAL": {
     "headline": "Gelenk-Fit für Dalmatiner, geborene Läufer mit Punkten",
-    "lede": "Dein Dalmatiner begleitet dich beim Joggen, am Rad und überall sonst. Gelenk-Fit begleitet seine Gelenke. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Dalmatiner begleitet dich beim Joggen, am Rad und überall sonst. Gelenk-Fit begleitet seine Gelenke. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Dalmatiner wurden als Kutschenbegleiter gezüchtet und laufen bis heute gern stundenlang. Ihr athletischer Körper braucht Bewegung, und viel Bewegung braucht gute Pflege. Gelenk-Fit versorgt deinen Dalmatiner mit Grünlippmuschel, Glucosamin und Chondroitin, für Gelenke, die jedes Tempo mitgehen.",
     "benefit_1": "Für Laufpartner, die jeden Tag ihre Kilometer wollen.",
     "benefit_2": "Glucosamin und Chondroitin zur Unterstützung der Gelenkfunktion.",
@@ -163,7 +163,7 @@
   },
   "LDO": {
     "headline": "Gelenk-Fit für Labradoodles mit Lockenkopf und Laufschuhen",
-    "lede": "Dein Labradoodle ist verspielt, klug und immer bereit für den nächsten Ausflug. Gelenk-Fit unterstützt ihn dabei. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Labradoodle ist verspielt, klug und immer bereit für den nächsten Ausflug. Gelenk-Fit unterstützt ihn dabei. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Labradoodles verbinden die Lebensfreude des Labradors mit der Wendigkeit des Pudels. Sie rennen, springen und schwimmen gern. Gelenk-Fit liefert deinem Doodle Grünlippmuschel, Glucosamin und Kollagen, damit seine Gelenke bei jedem Abenteuer mithalten.",
     "benefit_1": "Für aktive Familienhunde mit viel Spieltrieb.",
     "benefit_2": "Grünlippmuschel und Kollagen für die tägliche Gelenkpflege.",
@@ -172,7 +172,7 @@
   },
   "MAL": {
     "headline": "Gelenk-Fit für Malteser, kleine Begleiter mit leichtem Schritt",
-    "lede": "Dein Malteser ist zart, anhänglich und überall an deiner Seite. Gelenk-Fit gibt seinen kleinen Gelenken Unterstützung. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Malteser ist zart, anhänglich und überall an deiner Seite. Gelenk-Fit gibt seinen kleinen Gelenken Unterstützung. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Malteser sind leichte Begleithunde mit feinen Knochen. Sie folgen dir durch die Wohnung, hüpfen aufs Sofa und tänzeln an der Leine. Gelenk-Fit ist fein dosierbar und versorgt deinen Malteser mit Grünlippmuschel und Glucosamin, passend zu seiner Größe.",
     "benefit_1": "Für zierliche Hunde, fein dosierbar.",
     "benefit_2": "Grünlippmuschel und Glucosamin für bewegliche kleine Gelenke.",
@@ -181,7 +181,7 @@
   },
   "SHI": {
     "headline": "Gelenk-Fit für Shih Tzus, kleine Löwen mit großer Gelassenheit",
-    "lede": "Dein Shih Tzu ist freundlich, gelassen und ein echter Wohnungsstar. Gelenk-Fit hilft ihm, beweglich zu bleiben. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Shih Tzu ist freundlich, gelassen und ein echter Wohnungsstar. Gelenk-Fit hilft ihm, beweglich zu bleiben. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Shih Tzus haben einen kompakten Körper auf kurzen Beinen und lieben es bequem. Ein paar Treppen oder ein Sprung aufs Bett gehören trotzdem zum Alltag. Gelenk-Fit versorgt deinen Shih Tzu mit Grünlippmuschel, Glucosamin und Kollagen in einer kleinen, passenden Portion.",
     "benefit_1": "Kleine Portion für kleine, gemütliche Hunde.",
     "benefit_2": "Kollagen und Glucosamin zur Unterstützung von Bändern und Knorpel.",
@@ -190,7 +190,7 @@
   },
   "PUD": {
     "headline": "Gelenk-Fit für Pudel, elegant, klug und erstaunlich sportlich",
-    "lede": "Dein Pudel lernt schnell, springt hoch und liebt Aufgaben. Gelenk-Fit begleitet ihn bei jeder Übung. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Pudel lernt schnell, springt hoch und liebt Aufgaben. Gelenk-Fit begleitet ihn bei jeder Übung. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Pudel sind athletischer, als ihre Frisur vermuten lässt. Ob Agility, Trickdog oder Schwimmen: Sie sind gern in Bewegung und springen mit Leichtigkeit. Gelenk-Fit liefert deinem Pudel Grünlippmuschel, Glucosamin und Chondroitin, damit jeder Sprung leicht bleibt.",
     "benefit_1": "Für sportliche Pudel jeder Größe, von Toy bis Groß.",
     "benefit_2": "Grünlippmuschel und Chondroitin für Knorpel und Gelenkfunktion.",
@@ -199,7 +199,7 @@
   },
   "WEI": {
     "headline": "Gelenk-Fit für Weimaraner, graue Athleten mit viel Ausdauer",
-    "lede": "Dein Weimaraner braucht Bewegung, Aufgaben und dich. Gelenk-Fit unterstützt seine Gelenke bei jedem Einsatz. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Weimaraner braucht Bewegung, Aufgaben und dich. Gelenk-Fit unterstützt seine Gelenke bei jedem Einsatz. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Weimaraner sind große, schnelle Jagdhunde mit enormem Bewegungsdrang. Weite Läufe, Apportieren und Sprints sind ihr Element. Gelenk-Fit liefert deinem Weimaraner Grünlippmuschel, Glucosamin und Kollagen, damit Hüfte, Knie und Sehnen jede Runde mitgehen.",
     "benefit_1": "Für große Jagdhunde mit viel Tempo.",
     "benefit_2": "Kollagen und Grünlippmuschel für Sehnen, Bänder und Knorpel.",
@@ -208,7 +208,7 @@
   },
   "VIZ": {
     "headline": "Gelenk-Fit für Magyar Vizslas, goldene Läufer mit Kuschelseite",
-    "lede": "Dein Vizsla rennt draußen wie der Wind und klebt drinnen an dir. Gelenk-Fit begleitet ihn in beiden Rollen. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Vizsla rennt draußen wie der Wind und klebt drinnen an dir. Gelenk-Fit begleitet ihn in beiden Rollen. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Magyar Vizslas sind schlanke, ausdauernde Jagdhunde mit feinem Körperbau. Sie laufen weite Strecken und wechseln blitzschnell die Richtung. Gelenk-Fit versorgt deinen Vizsla mit Grünlippmuschel, Glucosamin und Chondroitin für bewegliche Gelenke bei jedem Sprint.",
     "benefit_1": "Für schlanke, schnelle Hunde mit viel Ausdauer.",
     "benefit_2": "Glucosamin und Chondroitin zur Unterstützung der Gelenkfunktion.",
@@ -217,7 +217,7 @@
   },
   "HAV": {
     "headline": "Gelenk-Fit für Havaneser, fröhliche Kleine mit federndem Gang",
-    "lede": "Dein Havaneser ist verspielt, gesellig und immer gut gelaunt. Gelenk-Fit gibt seinen kleinen Gelenken Unterstützung. Ab {{price:JF:1}} pro Dose.",
+    "lede": "Dein Havaneser ist verspielt, gesellig und immer gut gelaunt. Gelenk-Fit gibt seinen kleinen Gelenken Unterstützung. Eine Dose kostet {{price:JF:1}}.",
     "breed_body": "Havaneser sind kleine Clowns mit federndem Schritt. Sie tanzen auf den Hinterbeinen, hüpfen und spielen stundenlang. Gelenk-Fit versorgt deinen Havaneser mit Grünlippmuschel, Glucosamin und Kollagen, fein dosiert für kleine Hunde mit großer Spielfreude.",
     "benefit_1": "Fein dosierbar für kleine, verspielte Hunde.",
     "benefit_2": "Kollagen und Glucosamin für Bänder und Knorpel.",

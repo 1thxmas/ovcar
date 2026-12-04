@@ -1,4 +1,4 @@
-import { and, desc, eq, gte, inArray } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, or } from "drizzle-orm";
 import { clicks, events, orders } from "@/db/schema";
 import { DAY } from "@/domain/clock";
 import { PLATFORM_CLICK_IDS, VISITOR_COOKIE } from "@/tracking/params";
@@ -36,12 +36,15 @@ export const handleMyClick: Handler = async (req, deps) => {
     return (h.type === "hop" ? p.from : p.path) ?? "?";
   });
   const pid = PLATFORM_CLICK_IDS.find((k) => c[k as keyof typeof c]) ?? null;
+  // Checkout on a second origin never sees the visitor cookie, so the order is found through this
+  // visitor's clicks as well as through the cookie.
+  const mineIds = (await deps.db.select({ id: clicks.id }).from(clicks).where(mine)).map((r) => r.id);
   const [o] = await deps.db
     .select({ level: orders.attributionLevel, reason: orders.attributionReason })
     .from(orders)
-    .where(and(eq(orders.visitorId, visitorId), eq(orders.origin, "real")))
+    .where(and(eq(orders.origin, "real"), or(eq(orders.visitorId, visitorId), inArray(orders.attributedClickId, mineIds))))
     .orderBy(desc(orders.createdAt))
     .limit(1);
-  const click: MyClick = { hops: [...hops, "/"], referrerHost: c.referrerHost, uaFamily: c.uaFamily, platformClickId: pid, at: c.ts.toISOString(), order: o ?? null };
+  const click: MyClick = { hops, referrerHost: c.referrerHost, uaFamily: c.uaFamily, platformClickId: pid, at: c.ts.toISOString(), order: o ?? null };
   return json({ click });
 };

@@ -9,7 +9,7 @@ import type { Deps, Handler } from "./deps";
 import { allow, clientKey, tooMany } from "./rate-limit";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
-const limited = (req: Request, deps: Deps) => !allow(clientKey(req, deps.clock.now()), deps.clock.now().getTime());
+const limited = (req: Request, deps: Deps) => !allow("task1", clientKey(req, deps.clock.now()), deps.clock.now().getTime());
 const PACK = 1;
 /** The price edit toggles between the list price and list + 3.00, so repeated runs stay in bounds. */
 const STEP_MINOR = 300;

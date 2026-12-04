@@ -12,7 +12,6 @@
     "test": "Testzahlung: es wird nichts abgebucht und nichts geliefert.",
     "paid": "Danke, deine Bestellung ist bezahlt.",
     "number": "Bestellnummer",
-    "back": "Zurück zum Shop",
     "invalid": "Diese Bestellung ist nicht gültig. Bitte starte vom Shop aus neu."
   }
 }

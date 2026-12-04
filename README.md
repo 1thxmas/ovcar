@@ -30,18 +30,21 @@ Task 3 (open Italy), the Rentgen screen, the tour and `/how` come in later versi
    landerjev: 0. Posodobljenih: 25." and checkout charges the new price. By hand: the find-and-replace
    misses pages, and the audit counts the ones still showing the old price. What it proves: copy holds no
    price literal; prices resolve at render.
-5. **Open any of the 25 links**, then the order button → checkout (on a second origin when
-   `CHECKOUT_ORIGIN` is set) → *Jetzt bezahlen*. The confirmation says how the order was attributed (ad,
-   channel or none) and why (signed token in the link or visitor cookie). What it proves: the click survives
-   the cross-origin hop to checkout.
+5. **Open any of the 25 links.** Each one is the ad's own destination URL played as an ad click: the
+   platform's macros (campaign, ad set, ad id, ad name, placement) are filled with sample ids and a sample
+   fbclid is added, as the platform would. Then the order button → checkout (on a second origin when
+   `CHECKOUT_ORIGIN` is set) → *Jetzt bezahlen*. The confirmation says the order is attributed to the ad
+   and why (the signed token in the checkout link). What it proves: the click survives the cross-origin hop
+   to checkout, where no cookie of the lander's origin arrives.
 6. **`/pasti`** → *Poženi vse*. Nine ways a click gets lost between ad and order (in-app browser jump to
    checkout, UTM without click ID, a shortener, a purchase three days later, a redirect that strips gclid,
    an unparseable ad name, a renamed live ad, an ad that never spends, a lander swapped mid-test). Each runs
    both arms against the real handlers with a modelled browser and shows its evidence: facts, timeline and
    the rows it wrote. What it proves: by hand fails the way the trap predicts, and the fence holds.
-7. **Tvoj klik** (on `/`). If you arrived through `/s/prijava`, a card shows your own click: the hops, the
-   referrer host, your browser family, whether a platform click ID was present, and, after a test order,
-   that it was attributed to you. It is the only real data in the demo.
+7. **Tvoj klik** (on `/`). Arrive through `/s/prijava` and a card shows your own click: the path, the
+   referrer host, your browser family and whether a platform click ID was present. After a test order
+   (step 5) it shows your latest click and how the order was attributed. It is the only real data in the
+   demo.
 
 ## Real vs simulated
 

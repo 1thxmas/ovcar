@@ -25,7 +25,7 @@ export function isAdmin(cookieValue: string | null | undefined): boolean {
 /** POST /api/admin/login (form field `token`). Without ADMIN_TOKEN configured there is no admin at all. */
 export const handleAdminLogin: Handler = async (req, deps) => {
   const now = deps.clock.now();
-  if (!allow(clientKey(req, now), now.getTime(), 5)) return tooMany();
+  if (!allow("admin", clientKey(req, now), now.getTime(), 5)) return tooMany();
   const { ADMIN_TOKEN } = env();
   const form = await req.formData().catch(() => null);
   const given = String(form?.get("token") ?? "");

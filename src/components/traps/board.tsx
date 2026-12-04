@@ -1,12 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { sl } from "@/messages/sl";
 import type { ArmResult, TrapResult } from "@/traps/types";
 
-type State = { status: "idle" | "running" | "error"; result?: TrapResult };
+type State = { status: "idle" | "running" | "error"; result?: TrapResult; busy?: boolean };
 const t = sl.traps;
 const CONCURRENCY = 3;
 
@@ -33,11 +33,15 @@ function ArmEvidence({ arm, label }: { arm: ArmResult; label: string }) {
       <h3 className="text-base font-medium">{label}: {t.outcome[arm.outcome]}</h3>
       <p className="text-sm text-muted-foreground">{arm.asExpected ? t.expected : t.unexpected}</p>
       <h4 className="text-sm font-medium">{t.facts}</h4>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+      {/* a plain list, not a dl: the kit styles dl/dt/dd for its own pages */}
+      <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
         {Object.entries(arm.facts).map(([k, v]) => (
-          <div key={k} className="contents"><dt className="font-mono text-muted-foreground">{k}</dt><dd className="break-all font-mono">{String(v)}</dd></div>
+          <li key={k} className="flex flex-col border-b border-border pb-2">
+            <span className="font-mono text-[12px] text-muted-foreground">{k}</span>
+            <span className="break-words font-mono">{String(v)}</span>
+          </li>
         ))}
-      </dl>
+      </ul>
       <h4 className="text-sm font-medium">{t.timeline}</h4>
       <ol className="flex flex-col gap-1 text-sm">
         {arm.timeline.map((e, i) => (
@@ -55,11 +59,20 @@ function ArmEvidence({ arm, label }: { arm: ArmResult; label: string }) {
 export function TrapBoard({ traps }: { traps: { no: number; profile: string | null }[] }) {
   const [state, setState] = useState<Record<number, State>>({});
   const [open, setOpen] = useState<number | null>(null);
+  // the latest stored run of each trap; a run started meanwhile wins
+  useEffect(() => {
+    fetch("/api/traps")
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((latest: Record<string, TrapResult>) =>
+        setState((p) => ({ ...Object.fromEntries(Object.entries(latest).map(([no, result]) => [no, { status: "idle", result }])), ...p })),
+      )
+      .catch(() => {});
+  }, []);
   const set = (no: number, s: State) => setState((p) => ({ ...p, [no]: s }));
 
   const run = async (no: number) => {
     set(no, { status: "running", result: state[no]?.result });
-    try { set(no, { status: "idle", result: await runTrap(no) }); } catch { set(no, { status: "error" }); }
+    try { set(no, { status: "idle", result: await runTrap(no) }); } catch (e) { set(no, { status: "error", busy: (e as Error).message === "429" }); }
   };
   const runAll = async () => {
     const queue = traps.filter((x) => x.profile !== null).map((x) => x.no);
@@ -78,14 +91,13 @@ export function TrapBoard({ traps }: { traps: { no: number; profile: string | nu
         {traps.map(({ no, profile }) => {
           const s = state[no];
           return (
-            <li key={no} id={`past-${no}`} className="grid gap-3 border-t border-border py-4 md:grid-cols-[2.5rem_minmax(0,1fr)_auto] md:items-center">
-              <span className="hidden font-mono text-sm text-muted-foreground md:inline">{no}</span>
+            <li key={no} id={`past-${no}`} className="grid gap-3 border-t border-border py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
               <div className="flex min-w-0 flex-col gap-2">
-                <p className="font-medium"><span className="font-mono text-sm text-muted-foreground md:hidden">{no}. </span>{t.titles[no - 1]}</p>
+                <p className="font-medium"><span className="font-mono text-sm text-muted-foreground">{no}. </span>{t.titles[no - 1]}</p>
                 {profile === null ? (
                   <p className="font-mono text-[13px] text-muted-foreground">{t.later}</p>
                 ) : s?.status === "error" ? (
-                  <p className="text-sm text-bad">{sl.states.stepFailed}</p>
+                  <p className="text-sm text-bad">{s.busy ? sl.states.busy : sl.states.stepFailed}</p>
                 ) : s?.result ? (
                   <div className="flex flex-wrap gap-4">
                     <ArmBadge arm={s.result.byHand} label={sl.arms.byHand} />

@@ -50,7 +50,7 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
                     <dd className="checkout__total">{fmt(price.minor + market.shippingMinor)}</dd>
                   </dl>
                 </div>
-                <CheckoutForm m={q.m!} p={product.code} pk={String(pack)} ovc={q.ovc ?? ""} copy={copy} shop={`${shop}${market.pathPrefix}`} myClick={`${shop}/#kanal`} />
+                <CheckoutForm m={q.m!} p={product.code} pk={String(pack)} ovc={q.ovc ?? ""} copy={copy} myClick={`${shop}/#tvoj-klik`} />
               </>
             );
           })()

@@ -6,9 +6,11 @@ import type { CheckoutCopy } from "./page";
 
 type Paid = { orderId: string; attribution: { clickId: string | null; reason: string; level: string } };
 
-export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: string; copy: CheckoutCopy; shop: string; myClick: string }) {
+export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: string; copy: CheckoutCopy; myClick: string }) {
   const { copy } = props;
-  const [key] = useState(() => crypto.randomUUID()); // one key per page: a double submit pays once
+  // One order per checkout link: the key comes from the link's click ID, product and pack, so a double
+  // submit or a reload and a second press returns the same order. A link without a token gets a page key.
+  const [key] = useState(() => (props.ovc ? `link:${props.ovc.slice(0, 36)}:${props.p}:${props.pk}` : crypto.randomUUID()));
   const [state, setState] = useState<"idle" | "paying" | "failed">("idle");
   const [paid, setPaid] = useState<Paid | null>(null);
   async function pay() {
@@ -34,7 +36,6 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
           <p>
             {copy.number}: <code>{paid.orderId.slice(0, 8)}</code>
           </p>
-          <a href={props.shop}>{copy.back}</a>
         </div>
         <div className="checkout__ovcar" lang="sl">
           <h2>{sl.checkout.attribution}: {sl.checkout.level[paid.attribution.level] ?? paid.attribution.level}</h2>

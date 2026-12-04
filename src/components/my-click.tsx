@@ -12,7 +12,7 @@ export function MyClickCard() {
   }, []);
   const t = sl.myClick;
   return (
-    <aside className="myclick" aria-live="polite">
+    <aside id="tvoj-klik" className="myclick" aria-live="polite">
       <p className="myclick__h">{t.title}</p>
       {click ? (
         <dl className="myclick__dl">
