@@ -96,3 +96,10 @@ check:mobile: all passed, screenshots in docs/screens/mobile
 ✔ check:mobile (20s)
 gate: PASS
 ```
+
+## SL1 design gate (ship line, `/` at `next start` :3000)
+- Armed: `gate.mjs --start http://localhost:3000/ --kind software --category "internal tracking tool for marketing requests" --primary "Na roke: 25 landerjev"`.
+- Round 1: FAIL 7, the seven carried from P2. Real fixes: page CSS lost to the kit on equal specificity (the kit's links load after Next's CSS), so `.closing__cta .close__word` gets its line height and the "Tvoj klik" card moves onto the wrap line (a rule above, no inset box); #pasti uses the kit's `g2m` two-screen split on phones instead of a bare `--hm: 2` that left a 359px hole; #kanal's channel at lead size fills its screen; hero messages 8px tighter.
+- Round 2: FAIL 1, hero-screen: message 2 in the hero window ran 8px past the 1440 fold. The brief puts only message 1 on the first screen and the full channel is the next section, so the hero window holds message 1 alone.
+- Round 3: GATE: PASS. Waivers unchanged (2 of 5). 15 WARN, non-blocking.
+- Looked at: `/` at 1440 (full page and #pasti scrolled into view, where the line-carries-colour moment draws the trap-3 picture) and at 390 (#pasti across its two screens). `pnpm check:mobile` re-run after the hero change: all passed.

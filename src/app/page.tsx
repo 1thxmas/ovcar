@@ -33,7 +33,6 @@ export default function Home() {
                 <div className="ly-piece chan ui ui-chan">
                   <ChannelBar />
                   <ChannelMessage msg={m1} task={1} />
-                  <ChannelMessage msg={m2} />
                 </div>
               </div>
             </div>
@@ -56,7 +55,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section ground-inverse" id="pasti" style={{ "--hm": 2 } as React.CSSProperties} data-moment="line-carries-colour" data-moment-opts='{"from":"base"}' aria-labelledby="pasti-h">
+        <section className="section ground-inverse g2m" id="pasti" data-moment="line-carries-colour" data-moment-opts='{"from":"base"}' aria-labelledby="pasti-h">
           <div className="wrap grid home-split">
             <div className="span-5 section-head">
               <h2 id="pasti-h">{sl.traps.teaserH}</h2>

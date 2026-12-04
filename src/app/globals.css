@@ -64,14 +64,20 @@
 .trap-arm__out { font-weight: 500; padding: var(--s-2) var(--s-3); color: #fff; background: var(--color-ok); }
 .trap-arm__out[data-ok="0"] { background: var(--color-bad); }
 /* the name's caron sits above the kit's .86 line box; give it room so overflow does not clip it */
-.close__word { line-height: 1.12; }
+.closing__cta .close__word { line-height: 1.12; }
 /* "Tvoj klik" */
-.myclick { margin-top: var(--s-5); padding: var(--s-4); border: 1px solid var(--line-strong); display: grid; gap: var(--s-3); max-width: 440px; }
+/* on the wrap line: a rule above, no inset box (the gate's equal-edges rule) */
+.section-head .myclick { margin-top: var(--s-5); padding: var(--s-4) 0 0; border: 0; border-top: 1px solid var(--line-strong); display: grid; gap: var(--s-3); max-width: 440px; }
 .myclick__h { font-weight: 500; }
 .myclick__dl { display: grid; grid-template-columns: auto 1fr; gap: var(--s-1) var(--s-4); font-size: var(--t-small); margin: 0; }
 .myclick__dl dt { color: var(--muted); } .myclick__dl dd { margin: 0; overflow-wrap: anywhere; }
 .myclick__dl code { font-family: var(--font-mono); }
 .myclick__none, .myclick__note { font-size: var(--t-small); }
+/* the hero window holds message 1 and the top of message 2 above the fold at 1440x900 */
+.hero.home-hero .chan__msg { padding: var(--s-3) var(--s-4); }
+/* #kanal: the channel at reading size, so the section is filled by the work it shows */
+#kanal .chan__msg { padding: var(--s-5); }
+#kanal .chan__text { font-size: var(--t-lead); }
 /* phone: the brief wants message 1 and both its buttons on the first screen at 390x664 */
 @media (max-width: 639px) {
   .hero.home-hero h1 { font-size: 34px; max-width: none; }
