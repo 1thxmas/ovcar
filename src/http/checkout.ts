@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
-import { events, orders } from "@/db/schema";
+import { clicks, events, orders } from "@/db/schema";
 import { attribute } from "@/attribution/attribute";
 import { vatFromGross, type Currency } from "@/domain/money";
 import { currentPrices, marketByPrefix } from "@/landers/load";
@@ -95,5 +95,8 @@ export const handleOrder: Handler = async (req, deps) => {
   if (!parsed.success) return Response.json({ error: "invalid order" }, { status: 400 });
   const visitorId = verify(deps.secret, "visitor", readCookie(req, VISITOR_COOKIE));
   const r = await placeOrder(deps, parsed.data, visitorId);
-  return Response.json(r, { status: "error" in r ? 422 : 200 });
+  if ("error" in r) return Response.json(r, { status: 422 });
+  // name the credited ad, as the click recorded it (sub3 ad id, sub4 ad name)
+  const [c] = r.attribution.clickId ? await deps.db.select({ adId: clicks.sub3, adName: clicks.sub4 }).from(clicks).where(eq(clicks.id, r.attribution.clickId)) : [];
+  return Response.json({ ...r, ad: c?.adId ? c : null });
 };

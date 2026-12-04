@@ -103,3 +103,26 @@ gate: PASS
 - Round 2: FAIL 1, hero-screen: message 2 in the hero window ran 8px past the 1440 fold. The brief puts only message 1 on the first screen and the full channel is the next section, so the hero window holds message 1 alone.
 - Round 3: GATE: PASS. Waivers unchanged (2 of 5). 15 WARN, non-blocking.
 - Looked at: `/` at 1440 (full page and #pasti scrolled into view, where the line-carries-colour moment draws the trap-3 picture) and at 390 (#pasti across its two screens). `pnpm check:mobile` re-run after the hero change: all passed.
+
+## SL1 QA and final gate
+- Fresh-eyes QA (docs/briefs/sl1-qa.md), round 1: 1 blocker (README order path never showed attribution), 2 major (evidence drawer unreadable, rate limit read as failure), 20 minor, 12 strings. Report docs/qa/ship-1.md.
+- Round 2: blocker and majors fixed; 1 new major (sample ad ids lost precision past MAX_SAFE_INTEGER), fixed after the round and verified by script. docs/qa/ship-1-round2.md, with the outcome and what stays open.
+
+```
+▶ typecheck
+✔ typecheck (2s)
+▶ lint
+✔ lint (4s)
+▶ test
+      Tests  77 passed (77)
+✔ test (53s)
+▶ build
+✔ build (5s)
+▶ smoke
+smoke: all passed
+✔ smoke (1s)
+▶ check:mobile
+check:mobile: all passed, screenshots in docs/screens/mobile
+✔ check:mobile (19s)
+gate: PASS
+```

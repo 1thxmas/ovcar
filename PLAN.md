@@ -3,7 +3,7 @@
 Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 
 ## Status
-- Ship line 1: in progress
+- Ship line 1: shipped (see ship log); tour slipped to SL2
 - Ship line 2: not started
 - Ship line 3: not started
 
@@ -19,7 +19,7 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 - [x] SL1 simulator core (store lens), 21 days JF breed campaign DE, seeded defects
 - [x] SL1 check:mobile, smoke, README v1, footer repo link
 - [ ] SL1 tour: slipped to SL2 (D24); Task 1 "Na roke" is the primary action
-- [ ] SL1 gate, fresh-eyes QA, `ship(1):` commit, ship report
+- [x] SL1 gate, fresh-eyes QA, `ship(1):` commit, ship report
 
 ## Decisions (brief intent over letter)
 - D1 Next.js 16.5 App Router, TypeScript 6.0 (eslint-config-next caps TS <6.1; TS 7 has no JS API Next can use).
@@ -49,7 +49,11 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 - D25 Landers inline Pfotik's own small stylesheet (fictional client's page, offline, no price); checkout uses the tool's tokens with a Slovenian Ovčar strip, summary in the market language from fixtures/checkout.json.
 - D26 Admin: POST /api/admin/login compares the token in constant time and sets an HttpOnly SameSite=Strict cookie holding a MAC of it, never the token. Without ADMIN_TOKEN the visits list says it is off.
 - D27 `pnpm gate` runs `next start` on its own port (3100) with shop and checkout on two origins (localhost and 127.0.0.1), so smoke exercises the cross-origin hop. Smoke and check:mobile write real-origin rows like a visitor; the 30-day purge handles them.
-- D28 SEED_VERSION sl1-1; trap "Poženi vse" runs three at a time.
+- D28 Trap "Poženi vse" runs three at a time.
+- D29 The Task 1 grid links play the ad's own destination with the platform macros filled by sample ids (built as strings: 18 digits exceed a JS number) and a sample fbclid, so a reader's order shows ad-level attribution across the second origin. Labelled on screen as sample ids.
+- D30 Rate limit buckets per route group (traps 45, task1 60, checkout 20, admin 20 a minute), so a Task 1 job's step calls never use up the traps' budget.
+- D31 One order per checkout link: the idempotency key is the link's click ID, product and pack. "Tvoj klik" finds the order through the visitor's clicks, since a second checkout origin never sees the cookie.
+- D32 SEED_VERSION sl1-2 (lander copy states the pack-1 price instead of "ab").
 
 ## Risks
 - R1 Design gate as a Stop hook fires on `/`, whose brief-mandated first screen (hero plus start of message 1) breaks the skill's hero-alone rule. Plan: waivers with the brief as reason, max 5; stop and report if it blocks beyond rounds.
@@ -57,3 +61,4 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 - R3 Time to SL1. Order of cuts if late: tour, then traps 5–8 (brief allows).
 
 ## Ship log
+- SL1 (2026-12-04): click path, nine traps, Task 1 both arms with price edit, Tvoj klik, visits list, resilience, mobile gate, README v1. pnpm gate PASS (77 tests), design gate PASS, QA two rounds (round 1: 1 blocker, 2 major fixed; round 2: 1 major fixed). Tour slipped to SL2.

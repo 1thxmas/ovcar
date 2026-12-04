@@ -72,7 +72,7 @@ export function TrapBoard({ traps }: { traps: { no: number; profile: string | nu
 
   const run = async (no: number) => {
     set(no, { status: "running", result: state[no]?.result });
-    try { set(no, { status: "idle", result: await runTrap(no) }); } catch (e) { set(no, { status: "error", busy: (e as Error).message === "429" }); }
+    try { set(no, { status: "idle", result: await runTrap(no) }); } catch (e) { setState((p) => ({ ...p, [no]: { status: "error", busy: (e as Error).message === "429", result: p[no]?.result } })); }
   };
   const runAll = async () => {
     const queue = traps.filter((x) => x.profile !== null).map((x) => x.no);
@@ -96,13 +96,16 @@ export function TrapBoard({ traps }: { traps: { no: number; profile: string | nu
                 <p className="font-medium"><span className="font-mono text-sm text-muted-foreground">{no}. </span>{t.titles[no - 1]}</p>
                 {profile === null ? (
                   <p className="font-mono text-[13px] text-muted-foreground">{t.later}</p>
-                ) : s?.status === "error" ? (
-                  <p className="text-sm text-bad">{s.busy ? sl.states.busy : sl.states.stepFailed}</p>
-                ) : s?.result ? (
-                  <div className="flex flex-wrap gap-4">
-                    <ArmBadge arm={s.result.byHand} label={sl.arms.byHand} />
-                    <ArmBadge arm={s.result.fenced} label={sl.arms.fenced} />
-                  </div>
+                ) : s?.status === "error" || s?.result ? (
+                  <>
+                    {s.status === "error" && <p className="text-sm text-bad">{s.busy ? sl.states.busy : sl.states.stepFailed}</p>}
+                    {s.result && (
+                      <div className="flex flex-wrap gap-4">
+                        <ArmBadge arm={s.result.byHand} label={sl.arms.byHand} />
+                        <ArmBadge arm={s.result.fenced} label={sl.arms.fenced} />
+                      </div>
+                    )}
+                  </>
                 ) : (
                   <p className="text-sm text-muted-foreground">{t.notRun}{profile !== "none" && <> · {t.profile}: <span className="font-mono">{profile}</span></>}</p>
                 )}

@@ -69,6 +69,7 @@
 /* on the wrap line: a rule above, no inset box (the gate's equal-edges rule) */
 .section-head .myclick { margin-top: var(--s-5); padding: var(--s-4) 0 0; border: 0; border-top: 1px solid var(--line-strong); display: grid; gap: var(--s-3); max-width: 440px; }
 .myclick__h { font-weight: 500; }
+#tvoj-klik { scroll-margin-top: calc(var(--nav, 72px) + var(--s-4)); }
 .myclick__dl { display: grid; grid-template-columns: auto 1fr; gap: var(--s-1) var(--s-4); font-size: var(--t-small); margin: 0; }
 .myclick__dl dt { color: var(--muted); } .myclick__dl dd { margin: 0; overflow-wrap: anywhere; }
 .myclick__dl code { font-family: var(--font-mono); }

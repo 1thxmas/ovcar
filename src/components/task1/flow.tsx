@@ -20,7 +20,7 @@ function adClick(destination: string, adName: string, i: number): string {
   const filled = (u.pathname + u.search)
     .replace("{{campaign.id}}", "120200000000000001")
     .replace("{{adset.id}}", "120200000000000101")
-    .replace("{{ad.id}}", String(120200000000001000 + i))
+    .replace("{{ad.id}}", `120200000000${String(1001 + i).padStart(6, "0")}`) // a string: 18 digits exceed a JS number
     .replace("{{ad.name}}", encodeURIComponent(adName))
     .replace("{{placement}}", "instagram_stories");
   return `${filled}${filled.includes("?") ? "&" : "?"}fbclid=IwAR0demo${i}`;

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { sl } from "@/messages/sl";
 import type { CheckoutCopy } from "./page";
 
-type Paid = { orderId: string; attribution: { clickId: string | null; reason: string; level: string } };
+type Paid = { orderId: string; attribution: { clickId: string | null; reason: string; level: string }; ad: { adId: string | null; adName: string | null } | null };
 
 export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: string; copy: CheckoutCopy; myClick: string }) {
   const { copy } = props;
@@ -43,6 +43,11 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
             {sl.checkout.reason}: {sl.checkout.reasons[paid.attribution.reason] ?? paid.attribution.reason}
             {paid.attribution.clickId ? <> · {sl.checkout.clickId}: <code>{paid.attribution.clickId.slice(0, 8)}</code></> : null}
           </p>
+          {paid.ad && (
+            <p>
+              {sl.checkout.ad}: <code>{paid.ad.adName ?? paid.ad.adId}</code>
+            </p>
+          )}
           <a href={props.myClick}>{sl.checkout.myClick}</a>
         </div>
       </>

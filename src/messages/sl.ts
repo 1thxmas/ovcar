@@ -145,6 +145,7 @@ export const sl = {
     reasons: { click_token: "podpisan žeton v povezavi", visitor_cookie: "piškotek obiskovalca", none: "ni sledi klika" } as Record<string, string>,
     reason: "Razlog",
     clickId: "Klik",
+    ad: "Oglas",
     myClick: "Poglej svoj klik",
     failed: "Plačilo ni uspelo. Nič ni zaračunano, lahko ga ponoviš.",
   },
