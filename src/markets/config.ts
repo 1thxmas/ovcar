@@ -43,6 +43,13 @@ export function loadMarketConfigs(dir = path.join(root(), "config", "markets")):
     });
 }
 
+/** The seeded market every other market derives its copy from (derivesCopyFrom null). */
+export function sourceMarketConfig(cfgs = loadMarketConfigs()): MarketConfig {
+  const m = cfgs.find((c) => c.seededLive && c.derivesCopyFrom === null);
+  if (!m) throw new Error("no source market in config/markets (seededLive with derivesCopyFrom null)");
+  return m;
+}
+
 export function loadProducts(): ProductConfig {
   return ProductConfig.parse(JSON.parse(fs.readFileSync(path.join(root(), "config", "products.json"), "utf8")));
 }
