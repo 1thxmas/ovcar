@@ -1,0 +1,4 @@
+Goal: Ad-name lint CLI, a minimal Insights-row ingest that raises wont_parse / renamed_live_ad / not_spending, the simulator core (store lens, 21 days of the JF breed campaign, seeded defects, ground truth), the breed stats query, and traps 6, 7, 8 and 5 in both arms.
+Source: docs/BRIEF.md §§9 (traps 5–8), 10 (simulator, ingest); CLAUDE.md; frozen contracts src/domain/adname.ts, src/traps/types.ts, src/traps/browser.ts, src/http/*, src/sim/simulate.ts, fixtures/breeds.json.
+Don't: touch src/app, src/messages, src/audit, src/jobs, src/landers, traps 1–4 and 9; change exported signatures outside your files; add dependencies; over-model the world.
+Proof: TEST_DATABASE_URL=…/ovcar_c_test pnpm test green with a test per trap (flag in one arm, absent in the other where the brief says so), determinism test for the simulator, `pnpm db:seed --force` under 10 s locally; scripts/adname-lint.ts output in the report.

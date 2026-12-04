@@ -1,0 +1,4 @@
+Goal: Lander engine data and checks for ship line 1: 25 JF + 25 SV breed copy fixtures (de-DE), copy lint, the full per-lander market audit with one mutant per check, the 25 seeded JF landers, the bounded price edit, Task 1's fenced job and its by-hand arm.
+Source: docs/BRIEF.md §§2, 6, 8, 10 (copy pipeline); CLAUDE.md; PLAN.md decisions; frozen contracts in src/audit/types.ts, src/jobs/runner.ts, src/landers/{load,render,tokens}.ts, src/seed/{world,run,landers}.ts, fixtures/breeds.json.
+Don't: touch src/app, src/messages, styling, src/traps/t*.ts, src/sim; add dependencies; put a price literal or a medical claim in copy; put a market code literal in src/.
+Proof: TEST_DATABASE_URL=…/ovcar_a_test pnpm test green including a kill test per audit check and a "every check has a mutant" test; pnpm typecheck and lint clean; scripts/breed-landers.ts and scripts/tracking-audit.ts run with their output in the report.
