@@ -30,16 +30,24 @@ interface Cookie {
 export interface Hop {
   url: string;
   status: number;
+  /** Virtual time of the request, ms since epoch. */
+  t: number;
 }
 
 export class Browser {
   private jars = new Map<string, Map<string, Cookie>>();
+  private handedOff = false;
   readonly hops: Hop[] = [];
   constructor(
     readonly profile: Profile,
     readonly clock: Clock,
     private dispatch: (req: Request) => Promise<Response>,
   ) {}
+
+  /** The profile whose rules apply now: after an in-app handoff, the system browser's (iOS: Safari). */
+  get activeProfile(): Profile {
+    return this.handedOff ? PROFILES["safari-itp"] : this.profile;
+  }
 
   private jar(host: string) {
     let j = this.jars.get(host);
@@ -57,16 +65,24 @@ export class Browser {
     return c && c.expiresAt > this.clock.now().getTime() ? c.value : null;
   }
 
-  /** document.cookie = ... from a page's script. Safari ITP caps its lifetime (brief §9). */
+  /**
+   * document.cookie = ... from a page's script. Safari ITP caps its lifetime (brief §9): 24 h when the
+   * landing URL carried a click ID, else 7 days. Server-set HttpOnly cookies are not capped.
+   */
   setScriptCookie(host: string, name: string, value: string, landingUrlHadClickId: boolean, maxAgeMs = 90 * 86_400_000): void {
     let life = maxAgeMs;
-    if (this.profile.name === "safari-itp") life = Math.min(life, (landingUrlHadClickId ? 1 : 7) * 86_400_000);
+    if (this.activeProfile.name === "safari-itp") life = Math.min(life, (landingUrlHadClickId ? 1 : 7) * 86_400_000);
     this.jar(host).set(name, { value, expiresAt: this.clock.now().getTime() + life, setBy: "script" });
   }
 
-  /** In-app browser hands the page to the system browser: every cookie is gone. */
+  /**
+   * The in-app browser hands the page to the system browser. Their cookie jars are not shared, so
+   * every cookie is gone; later requests carry the system browser's user agent and rules.
+   */
   handoffToSystemBrowser(): void {
+    if (this.profile.name !== "ig-inapp-ios") throw new Error(`${this.profile.name} has no system-browser handoff`);
     this.jars.clear();
+    this.handedOff = true;
   }
 
   private storeSetCookie(host: string, header: string | null) {
@@ -82,7 +98,8 @@ export class Browser {
 
   async request(url: string, init: { method?: "GET" | "POST"; body?: unknown; referer?: string } = {}): Promise<Response> {
     const u = new URL(url);
-    const headers = new Headers({ "user-agent": this.profile.userAgent });
+    const t = this.clock.now().getTime();
+    const headers = new Headers({ "user-agent": this.activeProfile.userAgent });
     const cookie = this.cookieHeader(u.host);
     if (cookie) headers.set("cookie", cookie);
     if (init.referer) headers.set("referer", init.referer);
@@ -91,7 +108,7 @@ export class Browser {
       new Request(url, { method: init.method ?? "GET", headers, body: init.body === undefined ? undefined : JSON.stringify(init.body) }),
     );
     this.storeSetCookie(u.host, res.headers.get("set-cookie"));
-    this.hops.push({ url, status: res.status });
+    this.hops.push({ url, status: res.status, t });
     return res;
   }
 

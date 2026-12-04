@@ -10,7 +10,7 @@ import { loadMarketConfigs, type MarketConfig } from "@/markets/config";
 import { sign } from "@/tracking/token";
 import { simulate } from "@/sim/simulate";
 import { seedBreedLanders } from "./landers";
-import { insertCatalogue, insertFunnel, insertLander, readJson, SEED_EPOCH, SEED_VERSION, seedVersion, setSeedVersion, shortlinks, wipe } from "./world";
+import { GENERIC_SLUG, insertCatalogue, insertFunnel, insertLander, readJson, SEED_EPOCH, SEED_VERSION, seedVersion, setSeedVersion, shortlinks, wipe } from "./world";
 
 export interface SeedOpts {
   force?: boolean;
@@ -19,7 +19,6 @@ export interface SeedOpts {
   checkoutOrigin: string;
 }
 
-const GENERIC_SLUG = "gelenk-fit";
 /** The visitor's own click enters here (brief §7): /s/prijava → /go/prijava → /. */
 export const APPLICATION_FUNNEL = "prijava";
 

@@ -39,15 +39,18 @@ export async function resolveVisitor(req: Request, deps: Deps): Promise<{ visito
 const cookieFor = (deps: Deps, visitorId: string) =>
   visitorCookie(VISITOR_COOKIE, sign(deps.secret, "visitor", visitorId), deps.shopOrigin.startsWith("https:"));
 
+const UNFILLED_MACRO = /^\{\{.*\}\}$/;
+
 /** Record a click server-side and mint our own click ID, whether or not the platform sent one. */
 export async function captureClick(req: Request, deps: Deps, target: CaptureTarget): Promise<Captured> {
   const url = new URL(req.url);
   const q = url.searchParams;
   const now = deps.clock.now();
   const { visitorId, setCookie } = await resolveVisitor(req, deps);
+  // An empty value or a macro the platform never filled ("{{ad.id}}") is no value at all.
   const get = (k: string) => {
     const v = q.get(k);
-    return v === null || v === "" ? null : v;
+    return v === null || v === "" || UNFILLED_MACRO.test(v) ? null : v;
   };
   const fbclid = get("fbclid");
   const [row] = await deps.db
@@ -112,7 +115,11 @@ export async function latestPaidClick(deps: Deps, visitorId: string) {
       and(
         eq(clicks.visitorId, visitorId),
         gte(clicks.ts, since),
-        or(isNotNull(clicks.sub3), isNotNull(clicks.fbclid), isNotNull(clicks.gclid), isNotNull(clicks.gbraid), isNotNull(clicks.wbraid), isNotNull(clicks.utmSource)),
+        or(
+          isNotNull(clicks.sub3),
+          isNotNull(clicks.utmSource),
+          ...PLATFORM_CLICK_IDS.map((k) => isNotNull(clicks[k])),
+        ),
       ),
     )
     .orderBy(desc(clicks.ts))
