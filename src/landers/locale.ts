@@ -12,3 +12,10 @@ export function transformCopy(text: string, transform: string): string {
   if (!r) throw new Error(`unknown locale transform ${transform}`);
   return r.reduce((t, [from, to]) => t.replace(new RegExp(from, "gu"), to), text);
 }
+
+/** The `from` patterns of a transform: what must be gone from derived copy (the audit's residue rules). */
+export function transformRules(transform: string): [string, string][] {
+  const r = rules()[transform];
+  if (!r) throw new Error(`unknown locale transform ${transform}`);
+  return r;
+}
