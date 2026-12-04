@@ -8,8 +8,8 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 - Ship line 3: not started
 
 ## Phases (ship line 1)
-- [ ] P0 skill check, BRIEF, PLAN, CLAUDE.md, memory/, skill stubs, Postgres up
-- [ ] P1 contracts + walking skeleton: schema, market config, money, ad-name grammar, Clock; ad URL → /go → lander → checkout → mock payment → attributed order
+- [x] P0 skill check, BRIEF, PLAN, CLAUDE.md, memory/, skill stubs, Postgres up
+- [x] P1 contracts + walking skeleton: schema, market config, money, ad-name grammar, Clock; ad URL → /go → lander → checkout → mock payment → attributed order
 - [ ] P2 design foundation: skill invoked, deal once, docs/DESIGN.md, tokens, shell, shared components, first screen
 - [ ] SL1-A lander engine, 25 JF + SV fixtures (de-DE), AT/CH locale transform, audit + mutants, Task 1 job
 - [ ] SL1-B vault, redirects, browser profiles, traps 1–4, 9

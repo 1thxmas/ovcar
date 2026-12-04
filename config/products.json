@@ -1,0 +1,5 @@
+[
+  { "code": "JF", "name": "Gelenk-Fit", "claimArea": "joints" },
+  { "code": "RU", "name": "Ruhe-Zeit", "claimArea": "calm" },
+  { "code": "SV", "name": "Senior-Vital", "claimArea": "senior" }
+]

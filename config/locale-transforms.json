@@ -1,0 +1,4 @@
+{
+  "de-CH": [["ß", "ss"]],
+  "de-AT": [["\\bJanuar\\b", "Jänner"]]
+}

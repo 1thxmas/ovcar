@@ -1,0 +1,55 @@
+{
+  "code": "DE",
+  "seededLive": true,
+  "locale": "de-DE",
+  "currency": "EUR",
+  "hosts": [
+    "pfotik.example"
+  ],
+  "pathPrefix": "/de",
+  "vatRateBp": 1900,
+  "shippingMinor": 490,
+  "metaPixelId": "910000000000001",
+  "metaDatasetId": "920000000000001",
+  "klaviyoListId": "KL-DE-01",
+  "accountTimezone": "Europe/Berlin",
+  "legal": {
+    "impressum": {
+      "title": "Impressum",
+      "body": "Pfotik ist eine erfundene Marke. Diese Seite ist Teil einer Demo und kein Angebot."
+    },
+    "datenschutz": {
+      "title": "Datenschutz",
+      "body": "Diese Demo speichert keine personenbezogenen Daten ausser einer Besucher-ID im Cookie."
+    },
+    "agb": {
+      "title": "AGB",
+      "body": "Bestellungen in dieser Demo sind Testbestellungen ohne Zahlung und ohne Lieferung."
+    }
+  },
+  "derivesCopyFrom": null,
+  "launchScope": {
+    "products": [
+      "JF",
+      "RU",
+      "SV"
+    ],
+    "landerTypes": [
+      "TSL"
+    ]
+  },
+  "prices": {
+    "JF": {
+      "1": 3490,
+      "3": 8990
+    },
+    "RU": {
+      "1": 2990,
+      "3": 7690
+    },
+    "SV": {
+      "1": 3990,
+      "3": 9990
+    }
+  }
+}
