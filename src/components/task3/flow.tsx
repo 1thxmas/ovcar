@@ -71,13 +71,14 @@ export function Task3Flow({ arm }: { arm: "hand" | "fence" | null }) {
 
   return (
     <div className="flex flex-col gap-8">
-      {m && (
-        <p className="flex flex-wrap items-center gap-2 text-sm" data-tour="task3-market">
+      {/* the line keeps its height before the market loads, so the cards below (scrolled to via ?arm=) do not jump */}
+      <p className="flex min-h-7 flex-wrap items-center gap-2 text-sm" data-tour="task3-market">
+        {m && (<>
           {t.market}: <b title={`${m.locale} · ${m.pathPrefix}`}>{m.code}</b> · {m.currency}
           <Badge tone={m.status === "live" ? "ok" : "outline"}>{t.marketStatus[m.status]}</Badge>
           <span className="text-muted-foreground">{t.landers}: {m.landers}</span>
-        </p>
-      )}
+        </>)}
+      </p>
       <div className="[display:grid] items-start gap-8 lg:grid-cols-2">
         <Card id="na-roke" title={t.handH} lead={t.handLead}>
           <div><Button variant="secondary" onClick={runHand} disabled={handBusy || !!hand} data-tour="task3-hand-run">{handBusy ? sl.traps.running : t.handRun}</Button></div>

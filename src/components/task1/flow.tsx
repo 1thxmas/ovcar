@@ -126,7 +126,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
           {job && !pumping && !done && !failed && <Button variant="secondary" onClick={() => pump(job)}>{sl.states.retry}</Button>}
         </div>
         {done && !pumping && !mine && <p className="text-sm text-muted-foreground" data-tour="shared-done">{sl.states.sharedDone}</p>}
-        {job && <Steps job={job} pumping={pumping} titles={t.steps} of={5} />}
+        {job && <Steps job={job} pumping={pumping} titles={t.steps} />}
         {failed && job && <ErrorCard onRetry={() => pump(job)} onManual={() => setFailed(false)} log={job.steps.find((s) => s.status === "failed")?.log} />}
         {grid && (
           <div ref={gridRef} className="flex scroll-mt-20 flex-col gap-3" data-tour="task1-grid">

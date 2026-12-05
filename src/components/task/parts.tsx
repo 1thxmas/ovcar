@@ -78,11 +78,12 @@ const base = (key: string) => key.replace(/_\d+$/, "");
 
 /**
  * A job's steps: the plain-language title and a status icon stay visible; the server's log lines and
- * retry counts sit in one closed "Podrobnosti" below. `of` numbers repeated steps ("1/5").
+ * retry counts sit in one closed "Podrobnosti" below. Repeated steps are numbered "1/5".
  */
-export function Steps({ job, pumping, titles, of }: { job: JobView; pumping: boolean; titles: Record<string, string>; of?: number }) {
+export function Steps({ job, pumping, titles }: { job: JobView; pumping: boolean; titles: Record<string, string> }) {
   const t = sl.task1;
-  const label = (key: string, title: string) => `${titles[base(key)] ?? title}${/_\d+$/.test(key) ? ` ${key.split("_").at(-1)}${of ? `/${of}` : ""}` : ""}`;
+  const of = (key: string) => job.steps.filter((s) => base(s.key) === base(key)).length;
+  const label = (key: string, title: string) => `${titles[base(key)] ?? title}${/_\d+$/.test(key) ? ` ${key.split("_").at(-1)}/${of(key)}` : ""}`;
   const logged = job.steps.filter((s) => s.log.length > 0 || s.attempts > 1);
   const current = job.steps.findIndex((s) => s.status !== "done");
   return (

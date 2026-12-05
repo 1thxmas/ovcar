@@ -35,11 +35,8 @@ function Tokens({ ad }: { ad: AdRaw }) {
     <span className="flex flex-col gap-1">
       <span className="break-all font-mono text-[13px]">{ad.adName}</span>
       {ad.names.length > 1 && <span className="text-[13px] text-muted-foreground">{t.renamed}: {ad.names.slice(0, -1).join(" → ")}</span>}
-      {p.ok ? (
-        <span className="flex flex-wrap gap-1">
-          {Object.entries(p.parts).map(([k, v]) => <Badge key={k} tone="outline" title={k}>{String(v)}</Badge>)}
-        </span>
-      ) : (
+      {/* the name's parsed parts are grammar detail; only a name that won't parse is news (voice.md rule 8) */}
+      {p.ok ? null : (
         <span className="flex flex-wrap items-center gap-1"><Badge tone="bad">{t.wontParse}</Badge><span className="text-[13px] text-muted-foreground">{p.reason}</span></span>
       )}
     </span>
@@ -188,7 +185,7 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
                   <dl className="facts text-sm">
                     <dt>{t.adCols.value}</dt><dd className="text-right">{money(a.purchaseValueMinor.total)} / {money(a.storeValueMinor)}</dd>
                     <dt>{t.adCols.purchases}</dt><dd className="text-right">{a.purchases.click7d} / {a.purchases.view1d}</dd>
-                    <dt>{t.adCols.spend}</dt><dd className="text-right font-mono text-[13px]">{(a.spendMinor / 100).toFixed(2)}</dd>
+                    <dt>{t.adCols.spend}</dt><dd className="text-right">{money(a.spendMinor)}</dd>
                     <dt>{t.adCols.restated}</dt><dd className="text-right">{a.restatedMinor ? money(a.restatedMinor) : "0"}</dd>
                     <dt>{t.adCols.clicks}</dt><dd className="text-right">{a.clicks.clicks} / {a.clicks.inlineLinkClicks} / {a.clicks.landingPageViews} / <b>{a.clicks.recorded}</b></dd>
                     <dt>{t.adCols.immature}</dt><dd className="text-right">{a.immatureDays}</dd>
@@ -203,7 +200,7 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
                   {o.ads.map((a) => (
                     <tr key={a.adId} className="border-t border-border align-top">
                       <td><a className="link" href={adHref(a.adId)}><Tokens ad={a} /></a></td>
-                      <td className="text-right font-mono text-[13px]">{(a.spendMinor / 100).toFixed(2)}</td>
+                      <td className="text-right">{money(a.spendMinor)}</td>
                       <td className="text-right">{a.restatedMinor ? money(a.restatedMinor) : "0"}</td>
                       <td className="text-right">{a.clicks.clicks} / {a.clicks.inlineLinkClicks} / {a.clicks.landingPageViews} / <b>{a.clicks.recorded}</b></td>
                       <td className="text-right">{a.purchases.click7d} / {a.purchases.view1d}</td>

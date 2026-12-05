@@ -83,7 +83,17 @@ async function runStep(i: number, ctx: Ctx): Promise<void> {
     setState({ i, status: "running", caption: captionFor(step) });
     const before = step.doneWhen.kind === "trap" ? await trapState(step.doneWhen.no) : null;
     if (step.action === "click" && !skip) ready()?.click();
-    await until(doneTest(step.doneWhen, before), alive, deadline);
+    // A click can land on server-rendered HTML whose island has not hydrated yet (seen on /rentgen in dev):
+    // nothing happens and the step times out. For steps that wait on the page, click again every 2 s while
+    // the target is still enabled; a busy or finished button is disabled, so nothing runs twice.
+    let clickedAt = Date.now();
+    const test = doneTest(step.doneWhen, before);
+    const retryClick = step.action === "click" && !skip && step.doneWhen.kind === "dom";
+    await until(async () => {
+      if (await test()) return true;
+      if (retryClick && Date.now() - clickedAt > 2_000) { clickedAt = Date.now(); ready()?.click(); }
+      return false;
+    }, alive, deadline);
     if (step.doneWhen.kind === "dom") sel(step.doneWhen.tour)?.scrollIntoView({ block: "start" });
     await until(() => Date.now() - shownAt >= MIN_DWELL_MS, alive, Infinity);
     inFlight.current = false;
