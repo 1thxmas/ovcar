@@ -9,6 +9,8 @@ import { CHECKOUT, synthDeps, testDb } from "../../tests/helpers";
 import { demoBuyers } from "./buyers";
 import { evaluateCoupon, statusFor } from "./coupon";
 import { normEmail } from "./email";
+import { KlaviyoClient } from "@/vendors/klaviyo/client";
+import { klaviyoFetcher } from "@/vendors/klaviyo/mock";
 import { onOrderPaid } from "./paid";
 import { placeOrder } from "./place";
 import { refundOrder } from "./refund";
@@ -146,5 +148,11 @@ describe("placeOrder with a new-customer coupon", () => {
     expect(await unknown.json()).toMatchObject({ coupon: { reason: "unknown_code" } });
     const [att] = await db.select().from(couponAttempts).where(and(eq(couponAttempts.simRunId, simRunId), eq(couponAttempts.reason, "unknown_code")));
     expect(att?.code).toBe("?"); // the typed text is not kept
+    // the seeded prospect redeems through checkout, and the profile update reaches Klaviyo right after
+    const prospect = demoBuyers().find((b) => b.role === "prospect")!;
+    const ok = await post({ ...base, key: `${simRunId}:k5`, buyer: prospect.id, coupon: "WILLKOMMEN15" });
+    expect(await ok.json()).toMatchObject({ coupon: { accepted: true }, customerStatus: "first_time" });
+    const [profile] = await new KlaviyoClient(klaviyoFetcher(deps)).profiles([normEmail(prospect.email)]);
+    expect(profile?.properties).toMatchObject({ customer_status: "first_time", paid_orders_count: 1 });
   });
 });
