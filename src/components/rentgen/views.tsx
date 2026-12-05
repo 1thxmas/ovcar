@@ -215,7 +215,7 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
           <Section id="zahteva" title={t.requestH} lead={t.requestLead}>
             {/* the raw Graph request is for whoever checks the numbers; closed by default (voice.md rule 8) */}
             <details className="more">
-              <summary>{"Podrobnosti" /* TODO sl: common.details */}</summary>
+              <summary>{sl.states.details}</summary>
               <pre className="whitespace-pre-wrap break-all border border-border bg-surface p-3 font-mono text-[13px] leading-6">
                 {`GET ${o.pulls.at(-1)?.request.path ?? ""}\n`}
                 {Object.entries(o.pulls.at(-1)?.request.params ?? {}).map(([k, v]) => `  ${k}=${v}\n`)}

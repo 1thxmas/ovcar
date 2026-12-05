@@ -18,7 +18,7 @@ export function MyClickCard() {
         <>
           <p className="myclick__none">{click.order ? (click.order.level === "ad" ? sl.outcomes.ad : sl.outcomes.none) : t.stored}</p>
           <details className="more">
-            <summary>{"Podrobnosti" /* TODO sl: common.details */}</summary>
+            <summary>{sl.states.details}</summary>
             <dl className="myclick__dl">
               <dt>{t.hops}</dt><dd><code>{click.hops.join(" → ")}</code></dd>
               <dt>{t.referrer}</dt><dd>{click.referrerHost ?? "—"}</dd>

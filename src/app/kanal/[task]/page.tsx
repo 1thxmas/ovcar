@@ -27,15 +27,16 @@ async function BreedTable() {
   const names = new Map(readBreeds().map((b) => [b.code, (b.names as Record<string, string>)[m.locale] ?? b.code]));
   const money = (minor: number) => new Intl.NumberFormat(m.locale, { style: "currency", currency: m.currency, maximumFractionDigits: 0 }).format(minor / 100);
   const pct = (x: number) => `${(x * 100).toFixed(1).replace(".", ",")} %`;
+  // on a phone the table shows breed, orders and revenue (the answer); clicks and conversion from 640 px up, so nothing hides off-screen
   if (!stats.length) return <p className="text-muted-foreground">{t.noBreeds}</p>;
   return (
     <div className="overflow-x-auto border border-border">
-      <table className="w-full min-w-[520px] text-left text-sm [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2">
-        <thead className="bg-surface"><tr><th>{t.cols.breed}</th><th className="text-right">{t.cols.clicks}</th><th className="text-right">{t.cols.orders}</th><th className="text-right">{t.cols.cr}</th><th className="text-right">{t.cols.revenue}</th></tr></thead>
+      <table className="w-full text-left text-sm [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2">
+        <thead className="bg-surface"><tr><th>{t.cols.breed}</th><th className="hidden text-right sm:table-cell">{t.cols.clicks}</th><th className="text-right">{t.cols.orders}</th><th className="hidden text-right sm:table-cell">{t.cols.cr}</th><th className="text-right">{t.cols.revenue}</th></tr></thead>
         <tbody className="tabular-nums">
           {stats.map((s) => (
             <tr key={s.breedCode} className="border-t border-border">
-              <td>{names.get(s.breedCode) ?? s.breedCode}</td><td className="text-right">{s.clicks}</td><td className="text-right">{s.orders}</td><td className="text-right">{pct(s.conversionRate)}</td><td className="text-right">{money(s.revenueMinor)}</td>
+              <td>{names.get(s.breedCode) ?? s.breedCode}</td><td className="hidden text-right sm:table-cell">{s.clicks}</td><td className="text-right">{s.orders}</td><td className="hidden text-right sm:table-cell">{pct(s.conversionRate)}</td><td className="text-right">{money(s.revenueMinor)}</td>
             </tr>
           ))}
         </tbody>

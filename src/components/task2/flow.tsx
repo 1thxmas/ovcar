@@ -11,7 +11,7 @@ import type { Task2View } from "@/task2/scenario";
 const t = sl.task2;
 const TABLE = "w-full text-left text-sm [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2 [&_th]:font-medium";
 const time = (iso: string) => `${Number(iso.slice(8, 10))}. ${Number(iso.slice(5, 7))}. ${iso.slice(11, 16)}`;
-const DETAILS_PREFIX = "Podrobnosti: "; // TODO sl: states.detailsOf
+const DETAILS_PREFIX = sl.states.detailsOf;
 const st = (s: string) => t.statuses[s] ?? s;
 
 function Email({ e, locale, label }: { e: RenderedEmail; locale: string; label: string }) {

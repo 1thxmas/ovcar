@@ -86,7 +86,7 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
           {paid.replayed && <p role="note"><strong>{sl.checkout.replayed}</strong></p>}
           {/* the answer is the heading; why, which click and which ad stay closed (voice.md rule 8) */}
           <details className="more">
-            <summary>{"Podrobnosti" /* TODO sl: common.details */}</summary>
+            <summary>{sl.states.details}</summary>
             <p>
               {sl.checkout.reason}: {sl.checkout.reasons[paid.attribution.reason] ?? paid.attribution.reason}
               {paid.attribution.clickId ? <> · {sl.checkout.clickId}: <code>{paid.attribution.clickId.slice(0, 8)}</code></> : null}

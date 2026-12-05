@@ -7,8 +7,8 @@ import { sl } from "@/messages/sl";
 import type { ArmResult, TrapResult } from "@/traps/types";
 
 type State = { status: "idle" | "running" | "error"; result?: TrapResult; busy?: boolean; fresh?: boolean };
-const DETAILS = "Podrobnosti"; // TODO sl: common.details
-const JUST_RAN = "Pognano pravkar."; // TODO sl: traps.justRan
+const DETAILS = sl.states.details;
+const JUST_RAN = sl.traps.justRan;
 const t = sl.traps;
 const CONCURRENCY = 3;
 

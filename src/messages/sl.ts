@@ -6,8 +6,8 @@ export const sl = {
   menu: "Meni",
   nav: { kanal: "Prošnje", pasti: "Napake", rentgen: "Rentgen", how: "Kako je nastalo" },
   hero: {
-    h1: "Tri prošnje iz marketinga. Na roke pokvarijo sledenje, z Ovčarjem ne.",
-    sub: "Na roke se nakup ne šteje pravemu oglasu, popust dobi stalna stranka, nova država gre v živo s pokvarjenimi stranmi. Tukaj vidiš obe poti, z rezultati.",
+    h1: "Tri prošnje marketinga. Na roke se pokvarijo, z Ovčarjem ne.",
+    sub: "Nakup se ne šteje oglasu, popust dobi stalna stranka, nova država se pokvari.",
     framing: "Demo ob prijavi na delo. Znamka in podatki so izmišljeni, pravi je samo tvoj klik.",
     primary: "Pokaži mi v 90 s", // starts the tour
     window: "Kanal #dev-marketing: prva prošnja",
@@ -44,6 +44,8 @@ export const sl = {
     ad_names: "imena oglasov",
   } as Record<string, string>,
   states: {
+    details: "Podrobnosti",
+    detailsOf: "Podrobnosti: ",
     retry: "Poskusi znova",
     manual: "Nadaljuj sam",
     reset: "Ponastavi in začni znova",
@@ -74,6 +76,7 @@ export const sl = {
     close: "Zapri",
   },
   traps: {
+    justRan: "Pognano pravkar.",
     title: "Kje se nakup izgubi",
     lead: "Devet mest, kjer se povezava med oglasom in nakupom pretrga. Vsako poženeš na roke in z Ovčarjem ter vidiš razliko.",
     later: "pride v naslednji različici",
@@ -122,6 +125,7 @@ export const sl = {
     sample: { no: "Napaka 3", lost: "povezava z oglasom izgubljena", kept: "povezava z oglasom ohranjena", hops: "Preusmeritve" },
   },
   task1: {
+    adNamesH: "Imena oglasov",
     title: "Prošnja 1: 25 landing strani, ena za vsako pasmo",
     lead: "Izdelek Senior-Vital, 25 pasem, nemški trg. Obe različici gresta skozi isto preverjanje.",
     handH: "Na roke",

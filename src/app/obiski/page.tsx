@@ -51,7 +51,7 @@ export default async function Obiski({ searchParams }: { searchParams: Promise<{
                 ))}
               </ul>
               <details className="more">
-                <summary>{"Podrobnosti" /* TODO sl: common.details */}</summary>
+                <summary>{sl.states.details}</summary>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[640px] text-left text-sm">
                     <thead>

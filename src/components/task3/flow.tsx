@@ -123,7 +123,7 @@ export function Task3Flow({ arm }: { arm: "hand" | "fence" | null }) {
                 ))}
               </ul>
               <Details>
-                <p className="text-[13px] font-medium">{"Imena oglasov" /* TODO sl: task1.adNamesH */}</p>
+                <p className="text-[13px] font-medium">{sl.task1.adNamesH}</p>
                 <ul className="flex flex-col gap-1 font-mono text-[12px] text-muted-foreground">
                   {view.grid.map((g) => <li key={g.url} className="break-words">{g.adName}</li>)}
                 </ul>

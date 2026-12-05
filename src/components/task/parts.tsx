@@ -14,7 +14,7 @@ export async function post<T>(url: string): Promise<T> {
 export const money = (minor: number, currency: string, locale: string) => new Intl.NumberFormat(locale, { style: "currency", currency }).format(minor / 100);
 
 /** Label of every closed technical disclosure (docs/copy/new-strings-b.md: states.details). */
-export const DETAILS = "Podrobnosti"; // TODO sl: states.details
+export const DETAILS = sl.states.details;
 
 /** Technical detail (log lines, IDs, check names, raw data) stays closed by default (voice rule 8). */
 export function Details({ children, label = DETAILS }: { children: React.ReactNode; label?: string }) {

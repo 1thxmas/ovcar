@@ -84,11 +84,11 @@
 @media (max-width: 639px) {
   .hero.home-hero h1 { font-size: 34px; max-width: none; }
   .hero.home-hero .hero__c { gap: var(--s-3); }
-  .hero.home-hero .hero__window { margin-top: var(--s-4); }
+  .hero.home-hero .hero__window { margin-top: var(--s-3); }
   .home-hero .chan__bar { display: none; }
   /* the window hugs its message: no empty sand under the buttons (glitch-c #2) */
   .hero.home-hero .hero__window { flex: none; min-height: 0; }
-  .hero.home-hero .hero__window > .ly-piece { position: relative; top: auto; left: auto; width: auto; margin: var(--s-4); }
+  .hero.home-hero .hero__window > .ly-piece { position: relative; top: auto; left: auto; width: auto; margin: var(--s-3); }
   .trap-arms { grid-template-columns: 1fr; }
   .trap-arm + .trap-arm { border-left: 0; border-top: 1px solid var(--line); }
 }
