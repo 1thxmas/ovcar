@@ -13,5 +13,20 @@
     "paid": "Danke, deine Bestellung ist bezahlt.",
     "number": "Bestellnummer",
     "invalid": "Diese Bestellung ist nicht gültig. Bitte starte vom Shop aus neu."
+  },
+  "it": {
+    "title": "Cassa",
+    "order": "Il tuo ordine",
+    "pack": "Confezione",
+    "subtotal": "Subtotale",
+    "shipping": "Spedizione",
+    "total": "Totale",
+    "vat": "IVA inclusa",
+    "pay": "Paga ora",
+    "paying": "Pagamento in corso …",
+    "test": "Pagamento di prova: non viene addebitato nulla e non viene spedito nulla.",
+    "paid": "Grazie, il tuo ordine è pagato.",
+    "number": "Numero d'ordine",
+    "invalid": "Questo ordine non è valido. Ricomincia dal negozio."
   }
 }

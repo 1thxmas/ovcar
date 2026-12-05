@@ -1,0 +1,227 @@
+{
+  "LAB": {
+    "headline": "Gelenk-Fit per i Labrador che non si stancano mai di riportare",
+    "lede": "Il tuo Labrador si tuffa in ogni lago e riporta ogni dummy. Gelenk-Fit lo accompagna, giorno dopo giorno. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Labrador sono robusti, golosi e instancabili. Tanto peso su quattro zampe, tuffi in acqua e lunghe sessioni di riporto mettono alla prova articolazioni e legamenti. Gelenk-Fit sostiene la mobilità del tuo Labrador con cozza verde, glucosamina e collagene, perché corra volentieri come il primo giorno.",
+    "benefit_1": "Fatto per l'appetito di un Labrador: un cucchiaio di polvere sul solito pasto e la ciotola è vuota.",
+    "benefit_2": "Cozza verde, glucosamina e condroitina a sostegno della cartilagine e della funzione articolare.",
+    "benefit_3": "Pensato per ogni giorno, dal giovane Labrador che adora l'acqua al riportatore esperto.",
+    "cta": "Ordina Gelenk-Fit per il mio Labrador"
+  },
+  "GOL": {
+    "headline": "Gelenk-Fit per i Golden Retriever, cuore d'oro e tanta voglia di muoversi",
+    "lede": "Lunghe passeggiate, nuotate, giochi con i bambini: il tuo Golden c'è sempre. Gelenk-Fit aiuta a far sì che resti così. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Golden Retriever sono grandi, dolci e sempre pronti all'avventura. La loro struttura porta parecchio peso e il loro entusiasmo non conosce pause. Gelenk-Fit fornisce al tuo Golden cozza verde, glucosamina e manganese, nutrienti che contribuiscono alla normale funzione di cartilagine e articolazioni.",
+    "benefit_1": "Ideale per cani di famiglia attivi che non vogliono perdersi nessuna gita.",
+    "benefit_2": "Con cozza verde, glucosamina e collagene per la cura quotidiana delle articolazioni.",
+    "benefit_3": "Un gusto che piace anche ai Golden più schizzinosi: basta spolverare la polvere sul cibo.",
+    "cta": "Ordina Gelenk-Fit per il mio Golden"
+  },
+  "GSD": {
+    "headline": "Gelenk-Fit per i Pastori tedeschi che vogliono lavorare",
+    "lede": "Pista, obbedienza, lunghi giri nel bosco: il tuo Pastore tedesco dà sempre il massimo. Gelenk-Fit lo sostiene a ogni passo. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "Il Pastore tedesco è un cane da lavoro con un corpo grande e una volontà ancora più grande. Le anche e il treno posteriore reggono molto nella corsa e nei salti. Gelenk-Fit fornisce cozza verde, glucosamina, condroitina e collagene, perché il tuo Pastore resti agile e concentrato sul suo compito.",
+    "benefit_1": "Per cani con un compito: sport, addestramento o semplicemente tanto movimento ogni giorno.",
+    "benefit_2": "Nutrienti per cartilagine, tendini e legamenti in una porzione quotidiana.",
+    "benefit_3": "Senza zuccheri né coloranti artificiali, ben tollerato anche dagli stomaci delicati.",
+    "cta": "Ordina Gelenk-Fit per il mio Pastore tedesco"
+  },
+  "FBD": {
+    "headline": "Gelenk-Fit per i Bulldog francesi: cane piccolo, forza compatta",
+    "lede": "Il tuo Frenchie è piccolo ma muscoloso e pieno di carattere. Gelenk-Fit dà sostegno alle sue articolazioni ogni giorno. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Bulldog francesi portano un corpo robusto e pesante su zampe corte. Scale, salti dal divano e giochi scatenati pesano su ginocchia e schiena. Gelenk-Fit è pensato per porzioni piccole e fornisce al tuo Frenchie cozza verde e glucosamina, senza riempire troppo la ciotola.",
+    "benefit_1": "Dose piccola per cani piccoli: basta mezzo cucchiaio.",
+    "benefit_2": "Cozza verde e glucosamina a sostegno della funzione articolare.",
+    "benefit_3": "Facile da spolverare sul cibo, comodo da mangiare anche per i cani dal muso corto.",
+    "cta": "Ordina Gelenk-Fit per il mio Frenchie"
+  },
+  "DAC": {
+    "headline": "Gelenk-Fit per i Bassotti con tanta autostima",
+    "lede": "Il tuo Bassotto scava, fiuta e ha sempre la sua idea. Gelenk-Fit lo accompagna su tutte e quattro le zampette corte. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "Il Bassotto porta una schiena lunga su zampe corte e non si tira mai indietro: tana, prato, divano. Per restare agile, Gelenk-Fit gli fornisce cozza verde, glucosamina e collagene. Gli fa bene anche una routine con poche scale e un movimento tranquillo e mirato.",
+    "benefit_1": "Pensato per cani piccoli e lunghi con un forte istinto di caccia.",
+    "benefit_2": "Collagene e glucosamina a sostegno di legamenti e cartilagine.",
+    "benefit_3": "Porzioni piccole che anche un Bassotto schizzinoso mangia senza discutere.",
+    "cta": "Ordina Gelenk-Fit per il mio Bassotto"
+  },
+  "BOR": {
+    "headline": "Gelenk-Fit per i Border Collie, sempre un passo avanti",
+    "lede": "Agility, frisbee, conduzione del gregge: il tuo Border Collie vuole una sfida ogni giorno. Gelenk-Fit sostiene le sue articolazioni. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Border Collie sono atleti di alto livello con una mente sveglia. Cambi di direzione rapidi, salti e scatti sollecitano articolazioni e tendini più di una passeggiata tranquilla. Gelenk-Fit fornisce al tuo Collie cozza verde, glucosamina e condroitina, perché resti agile in ogni compito.",
+    "benefit_1": "Fatto per la cinofilia sportiva e per i cani che non stanno mai fermi.",
+    "benefit_2": "Cozza verde, glucosamina e condroitina per cartilagine e funzione articolare.",
+    "benefit_3": "Da usare ogni giorno, nei periodi di allenamento come nelle settimane più tranquille.",
+    "cta": "Ordina Gelenk-Fit per il mio Border Collie"
+  },
+  "AUS": {
+    "headline": "Gelenk-Fit per i Pastori australiani con energia per due",
+    "lede": "Il tuo Aussie è cane da lavoro, compagno di sport e membro della famiglia allo stesso tempo. Gelenk-Fit lo aiuta a restare agile. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Pastori australiani amano avere un compito: gregge, agility, lunghe escursioni. Hanno una gran voglia di muoversi e ogni cambio di direzione passa per anche, ginocchia e zampe. Gelenk-Fit fornisce cozza verde, glucosamina e collagene, nutrienti per cartilagine e legamenti, perché il tuo Aussie si diverta a lungo.",
+    "benefit_1": "Per Aussie attivi che hanno bisogno di allenamento e avventura.",
+    "benefit_2": "Con collagene e cozza verde per legamenti, tendini e cartilagine.",
+    "benefit_3": "Un cucchiaio al giorno, semplicemente sul cibo secco o umido.",
+    "cta": "Ordina Gelenk-Fit per il mio Aussie"
+  },
+  "BEA": {
+    "headline": "Gelenk-Fit per i Beagle che seguono ogni traccia",
+    "lede": "Naso a terra, coda alta: il tuo Beagle macina chilometri quando sente un buon odore. Gelenk-Fit lo accompagna. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Beagle sono segugi instancabili, dal corpo compatto e dal buon appetito. Qualche grammo di troppo e lunghe esplorazioni a naso basso mettono alla prova le articolazioni. Gelenk-Fit sostiene il tuo Beagle con cozza verde e glucosamina, in una porzione che entra bene nella sua razione quotidiana.",
+    "benefit_1": "Per i nasi da segugio che preferiscono correre piuttosto che stare sdraiati.",
+    "benefit_2": "Cozza verde e glucosamina a sostegno di articolazioni agili.",
+    "benefit_3": "Così buono che il tuo Beagle non se lo lascerà di certo sfuggire.",
+    "cta": "Ordina Gelenk-Fit per il mio Beagle"
+  },
+  "BOX": {
+    "headline": "Gelenk-Fit per i Boxer che giocano la vita con tutto il corpo",
+    "lede": "Il tuo Boxer salta, si scatena e va sempre a tutto gas. Gelenk-Fit dà sostegno alle sue articolazioni ogni giorno. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Boxer sono muscolosi, giocherelloni e restano dei clown anche da anziani. Salti e scatti improvvisi pesano su ginocchia e anche. Gelenk-Fit fornisce al tuo Boxer cozza verde, glucosamina, condroitina e manganese, perché resti agile e possa continuare a fare il buffone.",
+    "benefit_1": "Per cani robusti e giocherelloni con tanta massa muscolare.",
+    "benefit_2": "Manganese, glucosamina e condroitina per la normale funzione della cartilagine.",
+    "benefit_3": "Senza zuccheri né additivi artificiali, semplicemente sul cibo.",
+    "cta": "Ordina Gelenk-Fit per il mio Boxer"
+  },
+  "ROT": {
+    "headline": "Gelenk-Fit per i Rottweiler: tanta forza, tanto peso, tanto cuore",
+    "lede": "Il tuo Rottweiler è forte e leale e porta parecchio peso durante la giornata. Gelenk-Fit lo sostiene. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Rottweiler sono tra le razze pesanti. Ogni passo muove tanta massa su anche, gomiti e ginocchia. Gelenk-Fit fornisce al tuo Rottweiler cozza verde, glucosamina e collagene in una porzione adatta alla sua taglia, perché resti forte e agile.",
+    "benefit_1": "Dosaggio per cani grandi e pesanti, dai 40 chili in su.",
+    "benefit_2": "Collagene e glucosamina a sostegno di legamenti e cartilagine.",
+    "benefit_3": "Ben tollerato, anche con porzioni di cibo abbondanti.",
+    "cta": "Ordina Gelenk-Fit per il mio Rottweiler"
+  },
+  "BSH": {
+    "headline": "Gelenk-Fit per i Bovari del Bernese, giganti buoni dalle zampe grandi",
+    "lede": "Il tuo Bovaro è tranquillo, fedele e davvero grande. Gelenk-Fit dà sostegno alle sue articolazioni ogni giorno. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Bovari del Bernese crescono in fretta e diventano pesanti. La loro struttura massiccia porta molto peso su anche e gomiti, già da giovani. Gelenk-Fit fornisce al tuo Bovaro cozza verde, glucosamina, condroitina e collagene, perché le lunghe passeggiate in montagna restino un piacere.",
+    "benefit_1": "Pensato per le razze giganti, con una porzione adatta alla taglia.",
+    "benefit_2": "Cozza verde e condroitina per la cura quotidiana delle articolazioni.",
+    "benefit_3": "Basta spolverarlo sul cibo, senza snack extra.",
+    "cta": "Ordina Gelenk-Fit per il mio Bovaro"
+  },
+  "JRT": {
+    "headline": "Gelenk-Fit per i Jack Russell Terrier che non stanno mai fermi",
+    "lede": "Saltare, scavare, correre: il tuo Jack Russell è un concentrato di energia su zampe corte. Gelenk-Fit lo accompagna. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Jack Russell Terrier sono piccoli ma saltano come poche altre razze. Balzano sul divano, oltre le recinzioni e dritti nei cespugli. Questo mette alla prova ginocchia e garretti. Gelenk-Fit sostiene il tuo Terrier con cozza verde e glucosamina in una porzione piccola e su misura.",
+    "benefit_1": "Per cani piccoli con un grande talento nel salto.",
+    "benefit_2": "Glucosamina e collagene a sostegno di cartilagine e legamenti.",
+    "benefit_3": "Una dose piccola che anche un Terrier impaziente divora in pochi secondi.",
+    "cta": "Ordina Gelenk-Fit per il mio Jack Russell"
+  },
+  "CHI": {
+    "headline": "Gelenk-Fit per i Chihuahua: zampe minuscole, grande personalità",
+    "lede": "Il tuo Chihuahua è il più piccolo di ogni gruppo e comunque il più rumoroso. Gelenk-Fit dà sostegno alle sue articolazioni delicate. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Chihuahua spesso pesano solo due o tre chili e hanno ossa sottili e ginocchia delicate. Un salto dal divano o dal letto per loro è una vera altezza. Gelenk-Fit si dosa con precisione e fornisce al tuo Chihuahua cozza verde e glucosamina in quantità minime.",
+    "benefit_1": "Facile da dosare per cani sotto i cinque chili.",
+    "benefit_2": "Cozza verde e glucosamina per piccole articolazioni agili.",
+    "benefit_3": "Polvere fine che si mescola anche alle porzioni più piccole.",
+    "cta": "Ordina Gelenk-Fit per il mio Chihuahua"
+  },
+  "MOP": {
+    "headline": "Gelenk-Fit per i Carlini, pigri quanto basta e comunque agili",
+    "lede": "Il tuo Carlino ama il divano e i brevi giri dell'isolato. Gelenk-Fit aiuta a rendere leggero ogni giro. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Carlini sono compatti, socievoli e tendono a mettere su qualche grammo in più. Su zampe corte il corpo porta molto peso. Gelenk-Fit sostiene il tuo Carlino con cozza verde, glucosamina e collagene. Con porzioni misurate e passeggiate tranquille ogni giorno, resta volentieri in movimento.",
+    "benefit_1": "Porzione piccola, adatta alla vita tranquilla di un Carlino.",
+    "benefit_2": "Collagene e glucosamina a sostegno della funzione articolare.",
+    "benefit_3": "Senza zuccheri e senza calorie inutili.",
+    "cta": "Ordina Gelenk-Fit per il mio Carlino"
+  },
+  "YOR": {
+    "headline": "Gelenk-Fit per gli Yorkshire Terrier, tanto coraggio in pochi chili",
+    "lede": "Il tuo Yorkie è elegante, curioso e sorprendentemente sportivo. Gelenk-Fit accompagna le sue piccole articolazioni ogni giorno. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "Gli Yorkshire Terrier sono piccolissimi con un cuore da terrier: svelti, attenti e sempre in movimento. Le loro ginocchia sono piccole e delicate. Gelenk-Fit fornisce al tuo Yorkie cozza verde, glucosamina e manganese in una porzione calibrata sulla sua taglia.",
+    "benefit_1": "Pensato per le razze toy, facile da dosare.",
+    "benefit_2": "Manganese e glucosamina per la normale funzione della cartilagine.",
+    "benefit_3": "Si mescola senza farsi notare al cibo umido e secco.",
+    "cta": "Ordina Gelenk-Fit per il mio Yorkie"
+  },
+  "COC": {
+    "headline": "Gelenk-Fit per i Cocker Spaniel che esplorano ogni prato",
+    "lede": "Il tuo Cocker è allegro, coccolone e all'aperto quasi impossibile da fermare. Gelenk-Fit lo sostiene a ogni giro. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Cocker Spaniel sono cani da cerca con tanta resistenza. Cambiano direzione di continuo, saltano tra l'erba alta e oltre i fossi. Gelenk-Fit fornisce al tuo Cocker cozza verde, glucosamina e condroitina, perché le sue articolazioni stiano al passo in ogni uscita.",
+    "benefit_1": "Per allegri esploratori con tanto movimento ogni giorno.",
+    "benefit_2": "Cozza verde e condroitina per cartilagine e funzione articolare.",
+    "benefit_3": "Piace anche ai Cocker che davanti alla ciotola fanno i difficili.",
+    "cta": "Ordina Gelenk-Fit per il mio Cocker"
+  },
+  "HUS": {
+    "headline": "Gelenk-Fit per gli Husky, fatti per le lunghe distanze",
+    "lede": "Il tuo Husky correrebbe fino alla fine dell'orizzonte. Gelenk-Fit sostiene le sue articolazioni su ogni tragitto. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Siberian Husky sono corridori di resistenza. Sleddog, canicross o lunghe escursioni fanno parte della vita di molti di loro. Sono migliaia di passi su zampe, ginocchia e anche. Gelenk-Fit fornisce al tuo Husky cozza verde, glucosamina e collagene per articolazioni agili a ogni chilometro.",
+    "benefit_1": "Per cani di resistenza e appassionati di sleddog.",
+    "benefit_2": "Collagene e cozza verde per tendini, legamenti e cartilagine.",
+    "benefit_3": "Da usare ogni giorno, d'inverno con tanto allenamento come nell'estate più tranquilla.",
+    "cta": "Ordina Gelenk-Fit per il mio Husky"
+  },
+  "DAL": {
+    "headline": "Gelenk-Fit per i Dalmata, corridori nati a pois",
+    "lede": "Il tuo Dalmata ti accompagna nella corsa, in bici e ovunque. Gelenk-Fit accompagna le sue articolazioni. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Dalmata sono stati selezionati per accompagnare le carrozze e ancora oggi corrono volentieri per ore. Il loro corpo atletico ha bisogno di movimento, e tanto movimento ha bisogno di attenzioni. Gelenk-Fit fornisce al tuo Dalmata cozza verde, glucosamina e condroitina, per articolazioni che tengono ogni ritmo.",
+    "benefit_1": "Per compagni di corsa che vogliono i loro chilometri ogni giorno.",
+    "benefit_2": "Glucosamina e condroitina a sostegno della funzione articolare.",
+    "benefit_3": "Un cucchiaio al giorno, che sia giorno di corsa o di riposo.",
+    "cta": "Ordina Gelenk-Fit per il mio Dalmata"
+  },
+  "LDO": {
+    "headline": "Gelenk-Fit per i Labradoodle, testa riccia e scarpe da corsa",
+    "lede": "Il tuo Labradoodle è giocherellone, sveglio e sempre pronto per la prossima gita. Gelenk-Fit lo sostiene. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Labradoodle uniscono la gioia di vivere del Labrador all'agilità del Barboncino. Amano correre, saltare e nuotare. Gelenk-Fit fornisce al tuo Doodle cozza verde, glucosamina e collagene, perché le sue articolazioni tengano il passo in ogni avventura.",
+    "benefit_1": "Per cani di famiglia attivi con tanta voglia di giocare.",
+    "benefit_2": "Cozza verde e collagene per la cura quotidiana delle articolazioni.",
+    "benefit_3": "Dosaggio semplice: un cucchiaio sul solito cibo.",
+    "cta": "Ordina Gelenk-Fit per il mio Labradoodle"
+  },
+  "MAL": {
+    "headline": "Gelenk-Fit per i Maltesi, piccoli compagni dal passo leggero",
+    "lede": "Il tuo Maltese è delicato, affettuoso e sempre al tuo fianco. Gelenk-Fit dà sostegno alle sue piccole articolazioni. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Maltesi sono cani da compagnia leggeri, dalle ossa sottili. Ti seguono per casa, saltano sul divano e trotterellano al guinzaglio. Gelenk-Fit si dosa con precisione e fornisce al tuo Maltese cozza verde e glucosamina, su misura per la sua taglia.",
+    "benefit_1": "Per cani minuti, facile da dosare.",
+    "benefit_2": "Cozza verde e glucosamina per piccole articolazioni agili.",
+    "benefit_3": "Polvere fine senza coloranti artificiali.",
+    "cta": "Ordina Gelenk-Fit per il mio Maltese"
+  },
+  "SHI": {
+    "headline": "Gelenk-Fit per gli Shih Tzu, piccoli leoni dalla grande calma",
+    "lede": "Il tuo Shih Tzu è socievole, tranquillo e una vera star di casa. Gelenk-Fit lo aiuta a restare agile. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "Gli Shih Tzu hanno un corpo compatto su zampe corte e amano la comodità. Qualche scala o un salto sul letto fanno comunque parte della giornata. Gelenk-Fit fornisce al tuo Shih Tzu cozza verde, glucosamina e collagene in una porzione piccola e su misura.",
+    "benefit_1": "Porzione piccola per cani piccoli e pigri.",
+    "benefit_2": "Collagene e glucosamina a sostegno di legamenti e cartilagine.",
+    "benefit_3": "Facile da mangiare, anche per i cani dal muso corto.",
+    "cta": "Ordina Gelenk-Fit per il mio Shih Tzu"
+  },
+  "PUD": {
+    "headline": "Gelenk-Fit per i Barboncini, eleganti, intelligenti e sorprendentemente sportivi",
+    "lede": "Il tuo Barboncino impara in fretta, salta in alto e ama avere un compito. Gelenk-Fit lo accompagna in ogni esercizio. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Barboncini sono più atletici di quanto la loro toelettatura lasci pensare. Agility, trick dog o nuoto: amano muoversi e saltano con leggerezza. Gelenk-Fit fornisce al tuo Barboncino cozza verde, glucosamina e condroitina, perché ogni salto resti leggero.",
+    "benefit_1": "Per Barboncini sportivi di ogni taglia, dal toy al gigante.",
+    "benefit_2": "Cozza verde e condroitina per cartilagine e funzione articolare.",
+    "benefit_3": "Dosaggio in base al peso, semplicemente sul cibo.",
+    "cta": "Ordina Gelenk-Fit per il mio Barboncino"
+  },
+  "WEI": {
+    "headline": "Gelenk-Fit per i Weimaraner, atleti grigi con tanta resistenza",
+    "lede": "Il tuo Weimaraner ha bisogno di movimento, di un compito e di te. Gelenk-Fit sostiene le sue articolazioni in ogni uscita. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Weimaraner sono cani da caccia grandi e veloci, con un enorme bisogno di muoversi. Lunghe corse, riporto e scatti sono il loro elemento. Gelenk-Fit fornisce al tuo Weimaraner cozza verde, glucosamina e collagene, perché anche, ginocchia e tendini tengano il passo a ogni giro.",
+    "benefit_1": "Per grandi cani da caccia che vanno veloci.",
+    "benefit_2": "Collagene e cozza verde per tendini, legamenti e cartilagine.",
+    "benefit_3": "Porzione adatta ai cani grandi, senza zuccheri.",
+    "cta": "Ordina Gelenk-Fit per il mio Weimaraner"
+  },
+  "VIZ": {
+    "headline": "Gelenk-Fit per i Vizsla ungheresi, corridori dorati con un lato coccolone",
+    "lede": "Il tuo Vizsla fuori corre come il vento e in casa non si stacca da te. Gelenk-Fit lo accompagna in entrambi i ruoli. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Vizsla ungheresi sono cani da caccia snelli e resistenti, dalla struttura fine. Percorrono grandi distanze e cambiano direzione in un lampo. Gelenk-Fit fornisce al tuo Vizsla cozza verde, glucosamina e condroitina per articolazioni agili a ogni scatto.",
+    "benefit_1": "Per cani snelli e veloci con tanta resistenza.",
+    "benefit_2": "Glucosamina e condroitina a sostegno della funzione articolare.",
+    "benefit_3": "Ben tollerato, anche dagli stomaci sensibili dei Vizsla.",
+    "cta": "Ordina Gelenk-Fit per il mio Vizsla"
+  },
+  "HAV": {
+    "headline": "Gelenk-Fit per i Bichon avanesi, piccoli allegri dal passo molleggiato",
+    "lede": "Il tuo Avanese è giocherellone, socievole e sempre di buon umore. Gelenk-Fit dà sostegno alle sue piccole articolazioni. Un barattolo costa {{price:JF:1}}.",
+    "breed_body": "I Bichon avanesi sono piccoli clown dal passo molleggiato. Ballano sulle zampe posteriori, saltellano e giocano per ore. Gelenk-Fit fornisce al tuo Avanese cozza verde, glucosamina e collagene, dosati con precisione per cani piccoli con una gran voglia di giocare.",
+    "benefit_1": "Facile da dosare per cani piccoli e giocherelloni.",
+    "benefit_2": "Collagene e glucosamina per legamenti e cartilagine.",
+    "benefit_3": "Si mescola facilmente a qualsiasi cibo.",
+    "cta": "Ordina Gelenk-Fit per il mio Avanese"
+  }
+}
