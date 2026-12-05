@@ -19,7 +19,8 @@
     "smoke": "tsx scripts/smoke.ts",
     "check:mobile": "tsx scripts/check-mobile.ts",
     "gate": "tsx scripts/gate.ts",
-    "vercel-build": "tsx scripts/migrate.ts && tsx scripts/seed.ts && next build"
+    "vercel-build": "tsx scripts/migrate.ts && tsx scripts/seed.ts && next build",
+    "tour": "tsx scripts/tour-run.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

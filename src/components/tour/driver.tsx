@@ -75,13 +75,13 @@ async function runStep(i: number, ctx: Ctx): Promise<void> {
     if (step.target) {
       await until(() => !!ready(), alive, deadline);
       const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-      ready()?.scrollIntoView({ block: "center", behavior: smooth ? "smooth" : "auto" });
+      ready()?.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
     }
     setState({ i, status: "running", caption: captionFor(step) });
     const before = step.doneWhen.kind === "trap" ? await trapState(step.doneWhen.no) : null;
     if (step.action === "click") ready()?.click();
     await until(doneTest(step.doneWhen, before), alive, deadline);
-    if (step.doneWhen.kind === "dom") sel(step.doneWhen.tour)?.scrollIntoView({ block: "center" });
+    if (step.doneWhen.kind === "dom") sel(step.doneWhen.tour)?.scrollIntoView({ block: "start" });
     await until(() => Date.now() - shownAt >= MIN_DWELL_MS, alive, Infinity);
     inFlight.current = false;
     // paused mid-step: the step finishes, then the tour waits at the next one
