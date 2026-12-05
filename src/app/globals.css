@@ -17,7 +17,7 @@
   --color-border: var(--line);
   --color-border-strong: var(--line-strong);
   --color-ring: var(--accent);
-  --color-ok: #2f7a4b;
+  --color-ok: #1f5e37; /* 5.7:1 on the page ground (a11y review: #2f7a4b was 3.9:1) */
   --color-bad: #b3261e;
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);

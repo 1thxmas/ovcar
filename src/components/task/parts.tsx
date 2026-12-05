@@ -41,7 +41,7 @@ export function ErrorCard({ onRetry, onManual, log }: { onRetry: () => void; onM
 export function Steps({ job, pumping, titles }: { job: JobView; pumping: boolean; titles: Record<string, string> }) {
   const t = sl.task1;
   return (
-    <ol className="flex flex-col">
+    <ol className="flex flex-col" aria-live="polite" aria-relevant="additions text">
       {job.steps.map((s) => (
         <li key={s.key} className="[display:grid] grid-cols-[1.5rem_minmax(0,1fr)] gap-x-2 border-t border-border py-2">
           <span className="pt-0.5" aria-hidden="true">

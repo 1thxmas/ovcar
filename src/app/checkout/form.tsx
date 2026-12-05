@@ -62,7 +62,7 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
   if (paid)
     return (
       <>
-        <div className="checkout__card" role="status">
+        <div className="checkout__card" role="status" tabIndex={-1} ref={(el) => el?.focus()}>
           <h2>{copy.paid}</h2>
           <p>
             {copy.number}: <code>{paid.orderId.slice(0, 8)}</code>
