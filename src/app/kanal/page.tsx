@@ -19,8 +19,8 @@ export default function KanalPage() {
           <div className="chan ui ui-chan max-w-3xl">
             <ChannelBar />
             <ChannelMessage msg={m1} task={1} />
-            <ChannelMessage msg={m2} />
-            <ChannelMessage msg={m3} />
+            <ChannelMessage msg={m2} task={2} />
+            <ChannelMessage msg={m3} task={3} />
           </div>
         </div>
       </main>

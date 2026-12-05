@@ -1,6 +1,7 @@
 "use client";
 import { CheckCircle2, Circle, Loader2, XCircle } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Card, ErrorCard, money, post } from "@/components/task/parts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { JobView } from "@/jobs/runner";
@@ -26,38 +27,6 @@ function adClick(destination: string, adName: string, i: number): string {
   return `${filled}${filled.includes("?") ? "&" : "?"}fbclid=IwAR0demo${i}`;
 }
 type Price = { fenced: PriceEditResult; hand: HandPriceEditResult; currency: string; locale: string };
-
-async function post<T>(url: string): Promise<T> {
-  const r = await fetch(url, { method: "POST" });
-  if (!r.ok) throw new Error(String(r.status));
-  return r.json();
-}
-const money = (minor: number, currency: string, locale: string) => new Intl.NumberFormat(locale, { style: "currency", currency }).format(minor / 100);
-
-function Card({ id, title, lead, children }: { id: string; title: string; lead: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="flex flex-col gap-4 border border-border-strong p-4 md:p-6" aria-labelledby={`${id}-h`}>
-      <div className="flex flex-col gap-1">
-        <h2 id={`${id}-h`} className="t-h3">{title}</h2>
-        <p className="max-w-[60ch] text-muted-foreground">{lead}</p>
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function ErrorCard({ onRetry, onManual, log }: { onRetry: () => void; onManual: () => void; log?: string[] }) {
-  return (
-    <div role="alert" className="flex flex-col gap-3 border border-bad p-4" data-tour="error-card">
-      <p className="font-medium">{sl.states.stepFailed}</p>
-      {log && log.length > 0 && <pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-[13px] text-muted-foreground">{log.join("\n")}</pre>}
-      <div className="flex flex-wrap gap-2">
-        <Button size="sm" onClick={onRetry} data-tour="retry">{sl.states.retry}</Button>
-        <Button size="sm" variant="secondary" onClick={onManual}>{sl.states.manual}</Button>
-      </div>
-    </div>
-  );
-}
 
 export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
   const [hand, setHand] = useState<HandResult | null>(null);
@@ -119,7 +88,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="grid items-start gap-8 lg:grid-cols-2">
+      <div className="[display:grid] items-start gap-8 lg:grid-cols-2">
       <Card id="na-roke" title={t.handH} lead={t.handLead}>
         <div><Button variant="secondary" onClick={runHand} disabled={handBusy} data-tour="task1-hand-run">{handBusy ? sl.traps.running : t.handRun}</Button></div>
         {err === "hand" && <ErrorCard onRetry={runHand} onManual={() => setErr(null)} />}
@@ -147,7 +116,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
         {job && (
           <ol className="flex flex-col">
             {job.steps.map((s) => (
-              <li key={s.key} className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-2 border-t border-border py-2">
+              <li key={s.key} className="[display:grid] grid-cols-[1.5rem_minmax(0,1fr)] gap-x-2 border-t border-border py-2">
                 <span className="pt-0.5" aria-hidden="true">
                   {s.status === "done" ? <CheckCircle2 size={18} className="text-ok" /> : s.status === "failed" ? <XCircle size={18} className="text-bad" /> : pumping ? <Loader2 size={18} className="animate-spin text-muted-foreground" /> : <Circle size={18} className="text-muted-foreground" />}
                 </span>
@@ -165,7 +134,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
           <div className="flex flex-col gap-3" data-tour="task1-grid">
             <h3 className="font-medium">{t.gridH}</h3>
             <p className="text-sm text-muted-foreground">{t.gridLead}</p>
-            <ul className="grid grid-cols-2 gap-px border border-border bg-border lg:grid-cols-3">
+            <ul className="[display:grid] grid-cols-2 gap-px border border-border bg-border lg:grid-cols-3">
               {grid.map((g, i) => (
                 <li key={g.breed} className="flex flex-col gap-1 bg-background p-3">
                   <a className="link font-medium" href={g.destination ? adClick(g.destination, g.adName, i) : new URL(g.url).pathname}>{g.name}</a>

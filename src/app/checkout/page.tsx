@@ -8,6 +8,8 @@ import { currentPrices, marketByPrefix } from "@/landers/load";
 import checkoutCopy from "../../../fixtures/checkout.json";
 import { sl } from "@/messages/sl";
 import { sourceMarketConfig } from "@/markets/config";
+import { demoBuyers } from "@/orders/buyers";
+import coupons from "../../../fixtures/task2/coupons.json";
 import { CheckoutForm } from "./form";
 
 export const dynamic = "force-dynamic";
@@ -50,7 +52,7 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
                     <dd className="checkout__total">{fmt(price.minor + market.shippingMinor)}</dd>
                   </dl>
                 </div>
-                <CheckoutForm m={q.m!} p={product.code} pk={String(pack)} ovc={q.ovc ?? ""} copy={copy} myClick={`${shop}/#tvoj-klik`} />
+                <CheckoutForm m={q.m!} p={product.code} pk={String(pack)} ovc={q.ovc ?? ""} copy={copy} myClick={`${shop}/#tvoj-klik`} locale={market.locale} buyers={demoBuyers().map((b) => ({ id: b.id, firstName: b.firstName, role: b.role }))} coupons={coupons.map((c) => c.code)} />
               </>
             );
           })()

@@ -76,6 +76,27 @@ try {
     await shot(page, "task1", h);
     await page.close();
 
+    page = await open(browser, h, "/rentgen");
+    await page.evaluate(`document.querySelector("[data-tour=rentgen-toggle]").click()`);
+    await page.waitForSelector("[data-tour=rentgen-raw]");
+    await audit(page, "rentgen", h);
+    await shot(page, "rentgen", h, false);
+    await page.close();
+
+    page = await open(browser, h, "/kanal/2");
+    await page.evaluate(`document.querySelector("[data-tour=task2-fence-run]").click()`);
+    await page.waitForSelector("[data-tour=task2-fence-result]", { timeout: 60_000 });
+    await audit(page, "task2", h);
+    await shot(page, "task2", h);
+    await page.close();
+
+    page = await open(browser, h, "/kanal/3");
+    await page.evaluate(`document.querySelector("[data-tour=task3-hand-run]").click()`);
+    await page.waitForSelector("[data-tour=task3-hand-result]", { timeout: 60_000 });
+    await audit(page, "task3", h);
+    await shot(page, "task3", h);
+    await page.close();
+
     page = await open(browser, h, `/go/${prefix}-jf-labrador?fbclid=mobile-check`);
     await audit(page, "lander", h);
     await shot(page, "lander", h);

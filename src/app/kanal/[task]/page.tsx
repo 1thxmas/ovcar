@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { ChannelBar, ChannelMessage } from "@/components/channel/message";
 import { SiteHeader, ToolFooter } from "@/components/shell";
 import { Task1Flow } from "@/components/task1/flow";
+import { Task2Flow } from "@/components/task2/flow";
+import { Task3Flow } from "@/components/task3/flow";
 import { getDb } from "@/db/client";
 import { sourceMarketConfig } from "@/markets/config";
 import { sl } from "@/messages/sl";
@@ -10,7 +12,12 @@ import { breedStats } from "@/sim/breed-stats";
 import { readBreeds } from "@/landers/copy";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: `${sl.task1.title} · ${sl.brand}` };
+export async function generateMetadata({ params }: { params: Promise<{ task: string }> }): Promise<Metadata> {
+  const { task } = await params;
+  if (!["1", "2", "3"].includes(task)) notFound();
+  const title = task === "2" ? sl.task2.title : task === "3" ? sl.task3.title : sl.task1.title;
+  return { title: `${title} · ${sl.brand}` };
+}
 
 const t = sl.task1;
 
@@ -39,8 +46,28 @@ async function BreedTable() {
 
 export default async function TaskPage({ params, searchParams }: { params: Promise<{ task: string }>; searchParams: Promise<{ arm?: string }> }) {
   const { task } = await params;
-  if (task !== "1") notFound();
-  const { arm } = await searchParams;
+  if (!["1", "2", "3"].includes(task)) notFound();
+  const { arm: a } = await searchParams;
+  const arm = a === "hand" || a === "fence" ? a : null;
+  if (task !== "1") {
+    const tt = task === "2" ? sl.task2 : sl.task3;
+    return (
+      <>
+        <SiteHeader current="/kanal" />
+        <main id="top" className="tool">
+          <div className="wrap flex flex-col gap-8">
+            <div className="flex flex-col gap-4">
+              <h1 className="t-h2">{tt.title}</h1>
+              <p className="t-lead max-w-[60ch]">{tt.lead}</p>
+              <div className="chan ui ui-chan max-w-3xl"><ChannelBar /><ChannelMessage msg={sl.channel.messages[Number(task) - 1]!} later={false} /></div>
+            </div>
+            {task === "2" ? <Task2Flow arm={arm} /> : <Task3Flow arm={arm} />}
+          </div>
+        </main>
+        <ToolFooter />
+      </>
+    );
+  }
   return (
     <>
       <SiteHeader current="/kanal" />
@@ -51,7 +78,7 @@ export default async function TaskPage({ params, searchParams }: { params: Promi
             <p className="t-lead max-w-[60ch]">{t.lead}</p>
             <div className="chan ui ui-chan max-w-3xl"><ChannelBar /><ChannelMessage msg={sl.channel.messages[0]} later={false} /></div>
           </div>
-          <Task1Flow arm={arm === "hand" || arm === "fence" ? arm : null} />
+          <Task1Flow arm={arm} />
           <section className="flex flex-col gap-3" aria-labelledby="pasme-h">
             <h2 id="pasme-h" className="t-h3">{t.breedsH}</h2>
             <p className="max-w-[60ch] text-muted-foreground">{t.breedsLead}</p>

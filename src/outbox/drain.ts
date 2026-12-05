@@ -49,3 +49,29 @@ export async function drainOutbox(
   }
   return { sent, failed };
 }
+
+/** Drain one destination's pending rows (optionally one sim run's, or exact dedup keys), so a destination this caller has no fetcher for is never touched. */
+export async function drainDestination(
+  db: Db,
+  clock: Clock,
+  destination: string,
+  f: Fetcher,
+  opts: { simRunId?: string; dedupKeys?: string[]; limit?: number } = {},
+): Promise<{ sent: number; failed: number }> {
+  const rows = await db
+    .select({ id: outbox.id })
+    .from(outbox)
+    .where(
+      and(
+        eq(outbox.destination, destination),
+        eq(outbox.status, "pending"),
+        lt(outbox.attempts, MAX_ATTEMPTS),
+        opts.simRunId ? eq(outbox.simRunId, opts.simRunId) : undefined,
+        opts.dedupKeys ? inArray(outbox.dedupKey, opts.dedupKeys) : undefined,
+      ),
+    )
+    .orderBy(asc(outbox.createdAt))
+    .limit(opts.limit ?? 50);
+  if (!rows.length) return { sent: 0, failed: 0 };
+  return drainOutbox(db, clock, { [destination]: f }, { ids: rows.map((r) => r.id), limit: rows.length });
+}

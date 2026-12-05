@@ -49,8 +49,8 @@ export default function Home() {
             <div className="span-7 start-6 chan ui ui-chan">
               <ChannelBar />
               <ChannelMessage msg={m1} task={1} />
-              <ChannelMessage msg={m2} />
-              <ChannelMessage msg={m3} />
+              <ChannelMessage msg={m2} task={2} />
+              <ChannelMessage msg={m3} task={3} />
             </div>
           </div>
         </section>

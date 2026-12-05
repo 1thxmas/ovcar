@@ -91,7 +91,7 @@ export function TrapBoard({ traps }: { traps: { no: number; profile: string | nu
         {traps.map(({ no, profile }) => {
           const s = state[no];
           return (
-            <li key={no} id={`past-${no}`} className="grid gap-3 border-t border-border py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+            <li key={no} id={`past-${no}`} className="[display:grid] gap-3 border-t border-border py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
               <div className="flex min-w-0 flex-col gap-2">
                 <p className="font-medium"><span className="font-mono text-sm text-muted-foreground">{no}. </span>{t.titles[no - 1]}</p>
                 {profile === null ? (
