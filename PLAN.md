@@ -27,7 +27,7 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 - [x] SL2-E Task 3 stack: it.json + JF × 25 it-IT, translation pipeline (glossary, placeholders, residue, Italian claims lint), funnels/streams/ad names, market audit gates live, by-hand clone arm; config-only commit
 - [x] SL2-F Meta lens: simulator lens, mock Graph (Insights wire format, several pulls a day), ingest (canonical purchase type, timezone, append-only), Rentgen data, CAPI builder + mock sink + pixel stub with shared event_id
 - [x] SL2 main: /prva-dva-tedna, channel messages 2 and 3, Task 2/3 and Rentgen screens, nav, live Anthropic provider (LLM_MODE=live + ADMIN_TOKEN), tour with Rentgen step, SL1 leftovers
-- [ ] SL2 gate, design gate, fresh-eyes QA, `ship(2):` commit, ship report
+- [x] SL2 gate, design gate, fresh-eyes QA, `ship(2):` commit, ship report
 
 ## Decisions (brief intent over letter)
 - D1 Next.js 16.5 App Router, TypeScript 6.0 (eslint-config-next caps TS <6.1; TS 7 has no JS API Next can use).
@@ -119,3 +119,4 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 
 ## Ship log
 - SL1 (2026-12-04): click path, nine traps, Task 1 both arms with price edit, Tvoj klik, visits list, resilience, mobile gate, README v1. pnpm gate PASS (77 tests), design gate PASS, QA two rounds (round 1: 1 blocker, 2 major fixed; round 2: 1 major fixed). Tour slipped to SL2.
+- SL2 (2026-12-05): Task 2 (coupon fence, Klaviyo status and segment, outbox claim), Task 3 (Italy from config, audit-gated go-live, by-hand leaks), checkout demo buyers and codes, pixel+CAPI dedup, Rentgen, tour. pnpm gate PASS (120 tests), design gate PASS (round 3), QA two rounds (round 1: 1 blocker, 5 major; round 2: blocker and 3 majors fixed, shared state and phone tables partly fixed, 5 minors open). Open: tour resets Task 1 for everyone; a second Lena try returns the paid order silently; campaign ratio base differs from row totals; outbox rows stuck in sending after a crash; /kanal/4 answers 200.

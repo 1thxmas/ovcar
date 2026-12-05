@@ -89,3 +89,41 @@ uses "ti" consistently. Lander copy is German (de-DE) and Italian, as intended. 
 My runs changed shared state: Task 1 was reset and re-run (price is now 42,90 €), Task 2 was re-run, Pasti was
 run (traps 1–9 have results), and test orders were placed as Mia and with no buyer. **Italy (Task 3) is now
 draft and its fenced job fails** (issue 1); *Ponastavi in ponovi* and *Poskusi znova* did not restore it.
+
+## Round 2
+
+Reader: QA, README.md and http://localhost:3000 only (production build). Headless Chrome via puppeteer-core at
+390×664 (`-m`) and 1440×900 (`-d`). Date: 2026-12-05. Screenshots: `docs/qa/ship-2/r2-*.png`.
+
+### Round-1 blockers and majors
+
+| # | Round-1 issue | Status | What I saw | Screenshot |
+|---|---|---|---|---|
+| 1 | After *Poženi vse*, Italy fails its audit and stays draft | **Fixed** | *Poženi vse* on `/pasti` (all nine results back in ~1 s), then Task 3 *Ponastavi in ponovi* → *Prevzamem*: 14 steps in ~1.5 s, "audit run 5ed8889d passed: 26/26 landers × 12 checks green, IT is live", "Živi landerji: 26". Hand arm now says "26 od 26" with eleven kinds of leak, as the README says. Trap 9's landers no longer leak into Italy. | `r2-10-pasti-after-d.png`, `r2-11-kanal3-after-reset-d.png`, `r2-12-kanal3-after-prevzamem-d.png`, `r2-13-kanal3-hand-m.png` |
+| 2 | Demo buyers used up by other visitors; Lena refused, Mia accepted | **Fixed** | Mia is gone; the buyers are Lena / Jonas / Paul and the form says "Vsak obisk blagajne dobi svojo kopijo kupcev". Lena + WILLKOMMEN15 is accepted on the first try (Popust 5,99 €, Gesamt 38,81 €). In one checkout, Jonas + code is refused ("koda je samo za nove stranke"), then switching to Lena in the same checkout is accepted. The confirmation now says "povzetek zgoraj je pred popustom" (helps round-1 #13). | `r2-06-lena-post1-m.png`, `r2-08-jonas-refused-m.png`, `r2-08-lena-after-jonas-m.png` |
+| 3 | Tour takes ~28 s; steps differ from README | **Fixed** (slightly short) | 10 steps at ~7.2 s each: Zapri appears at 72.8 s on desktop and 73.2 s on phone, a little under the 75–90 s target and under the "90 s" label. README now describes the tour's real content (Task 1, traps 3 and 4, Rentgen). *Premor* now freezes both caption and counter (12 s paused: no change); on a phone, step 4 scrolls to the price result. Captions 3 and 4 still use the round-1 wording ("prek infrastrukture", "prevzame samo"). | `r2-00-tour-m-step04.png`, `r2-00-tour-m-paused.png`, `r2-00-tour-m-step09.png`, `r2-00-tour-m-step10.png` |
+| 4 | Shared state: Task 1 and Italy already done, *Prevzamem* greyed out with no reason | **Partly fixed** | A done task now explains itself: "Že izpeljano: stanje demo je skupno vsem obiskovalcem. Da vidiš korake še enkrat, spodaj izberi Ponastavi in ponovi.", and the finished steps are listed. Still: a first visitor can only watch the job run by resetting it for everyone. Starting the tour resets Task 1 for everyone, and *Izhod* in the middle leaves it reset ("Najprej izpelji nalogo z ograjo."); a lander link someone else had open (`/go/de-sv-pudel`) then answers 404. Two tours running at once left Task 1 done but with the price unchanged (39,90 €), although one of them had just shown "Checkout zdaj zaračuna: 42,90 €". The state also loads in a moment after first paint (~0.2 s with *Prevzamem* enabled and no steps). | `r2-03-fence-done-d.png`, `r2-09-kanal3-start-m.png` |
+| 5 | Rentgen opens on DE marketer view; point is two clicks away | **Fixed** | Rentgen opens on CH · CHF with a flagged box at the top: "Meta šteje 13 nakupov, trgovina 14. Trgovina jih našteje 1 več. Vrednost nakupov se ne ujema s trgovino: JF Rassen (CH)." and a *Pokaži, od kod razlika* button. Content is in ~0.6 s (a "Budim bazo …" line flashes first). Round-1 #7 is also fixed: the gap now reads "Trgovina našteje več kot Meta: 1". | `r2-14-rentgen-0s-d.png`, `r2-14-rentgen-3s-d.png`, `r2-14-rentgen-3s-m.png`, `r2-16-rentgen-gap-m.png` |
+| 6 | Phone: key Rentgen numbers off screen, no scroll hint | **Partly fixed** | Each wide table now has "Tabela se pomika vstran →", and the "Ne ujema se" flag sits under the campaign name in the first column, so you can see it. The ratio that justifies the flag ("Meta / trgovina 118,0 %") is still off screen (table is 640 px wide in a 340 px box), and the raw-ad table (900 px) shows only name and spend. The marketer table on a phone shows Oglas + Poraba + part of Kliki. | `r2-16-rentgen-campaign-table-m.png`, `r2-14-rentgen-3s-m.png` |
+
+### New issues
+
+| # | Sev | Step | Expected | Seen | Screenshot |
+|---|---|---|---|---|---|
+| R2-1 | minor | 8 (checkout, second try) | A second try as Lena + WILLKOMMEN15 in the same checkout either shows that Lena is now a customer (code refused) or says this is the order already paid. | After paying as Lena, the form is gone and there is no way to try again. Reloading the same checkout URL and paying again as Lena + code silently returns the **same** order (Bestellnummer cc2fff90, "Popust: 5,99 € (koda velja)") with a second pixel hit deduplicated. Correct and idempotent, but nothing on screen says "already paid, same order". A reader trying to see Lena become a customer reads it as the fence accepting the code twice. | `r2-07-lena-second-try-m.png` |
+| R2-2 | minor | 10 | *Pokaži, od kod razlika* takes you to the split of the gap. | On a phone, the button switches to the Rentgen view and scrolls only ~165 px: the screen shows the view toggle and the start of the *Zahteva* GET block. The split ("Meta proti trgovini") is about a screen and a half below, under the request. | `r2-15-rentgen-xray-first-m.png` |
+| R2-3 | minor | 10 | Numbers on one row agree, or the row says why not. | The flagged campaign row shows Meta 708,07 CHF (13) vs store 697,13 CHF (14), then "Meta / trgovina 118,0 %". The heading explains that only comparable days count (12), but the row puts full-period totals next to a ratio of a different base, so 118 % looks wrong next to 708 vs 697. | `r2-16-rentgen-campaign-table-m.png` |
+| R2-4 | minor | T | The tour lasts about what the button says, and the last step offers only what still makes sense. | 73 s against "90 s". Step 10 still shows *Premor / Preskoči / Izhod* for ~7 s before only *Zapri* is left (round-1 #8, last point). | `r2-00-tour-m-step10.png` |
+| R2-5 | minor | 10 | One word for one thing. | Rentgen still mixes "Prenosi: 10" / "Vsak prenos" with "Izberi oglas za dneve, povlečenja in JSON" and the column "Popravek med povlečenji". | `r2-16-rentgen-campaign-table-m.png` |
+
+Also re-checked and fine: Task 1 hand arm ("25 kopij. Brez click ID-ja: 8. Stara cena: 6.", 12 failing pages) and
+fenced job (11 steps, 25 live links); lander → checkout on 127.0.0.1 → attribution "oglas · podpisan žeton v
+povezavi"; *Tvoj klik* after an order ("Nakup pripisan oglasu"); no horizontal page overflow at either size; no
+console errors besides the expected 422 on a refused code (and a 404 on a lander removed by a tour reset, R2-4/#4).
+Round-1 minors I did not re-check unless noted above.
+
+### State left behind
+
+Task 1 is done (price unchanged at 39,90 €), Pasti has been run, test orders were placed as Lena and Jonas (refused)
+in per-visit buyer copies. **Italy is live**: audit run 5ed8889d passed, 26 live landers, `/it/gelenk-fit-beagle` answers 200.
+No run left Italy as a draft.

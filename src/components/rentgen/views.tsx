@@ -12,7 +12,7 @@ const ratioFmt = (x: number | null) => (x === null ? "—" : x.toFixed(2).replac
 
 function Section({ id, title, lead, children }: { id: string; title: string; lead?: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-3" aria-labelledby={`${id}-h`}>
+    <section id={id} className="flex scroll-mt-20 flex-col gap-3" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`} className="t-h3">{title}</h2>
       {lead && <p className="max-w-[60ch] text-muted-foreground">{lead}</p>}
       {children}
@@ -59,7 +59,7 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
       <div className="flex flex-col gap-2 border-l-2 border-bad pl-4" data-tour="rentgen-verdict">
         <p className="text-lg font-medium tabular-nums">{t.verdict(num(s.platformPurchases), num(s.storeOrders), s.gap)}</p>
         {flagged.length > 0 && <p className="text-bad">{t.verdictValue(flagged.map((c) => c.campaignName).join(", "))}</p>}
-        {!raw && <div><Button size="sm" onClick={() => setRaw(true)}>{t.openRentgen}</Button></div>}
+        {!raw && <div><Button size="sm" onClick={() => { setRaw(true); requestAnimationFrame(() => document.getElementById("vrzel")?.scrollIntoView({ block: "start" })); }}>{t.openRentgen}</Button></div>}
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <div role="group" aria-label={t.title} className="flex gap-2">
