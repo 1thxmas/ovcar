@@ -33,5 +33,5 @@ export const TOUR: TourStep[] = [
 ];
 
 /** Brief §7: no fixed timers except a minimum caption dwell and a per-step timeout. */
-export const MIN_DWELL_MS = 2_500;
+export const MIN_DWELL_MS = 7_000; // ten steps in about 90 s, time to read a caption and look (QA, ship 2: 2.5 s was too fast)
 export const STEP_TIMEOUT_MS = 20_000;

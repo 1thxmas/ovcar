@@ -65,7 +65,7 @@ async function handPages(db: Db, clock: Clock): Promise<{ breed: string; input: 
   const baseSlug = breedLanderSlug(product.name, base.slug);
   const data: LanderData = {
     market: market as LanderData["market"],
-    lander: { id: HAND_LANDER_ID, marketCode: market.code, productCode: product.code, type: TASK1_TYPE, breedCode: base.code, slug: baseSlug, sourceLanderId: null, jobId: null, createdAt: now, updatedAt: now },
+    lander: { id: HAND_LANDER_ID, marketCode: market.code, productCode: product.code, type: TASK1_TYPE, breedCode: base.code, slug: baseSlug, sourceLanderId: null, jobId: null, origin: "synthetic", createdAt: now, updatedAt: now },
     product,
     breedName: baseName,
     copy,

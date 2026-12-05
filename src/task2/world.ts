@@ -50,7 +50,7 @@ export async function order(deps: Deps, market: { pathPrefix: string }, email: s
  * between `from` and `until`, the last `refunded` of them refunded. A buyer with no history gets a
  * prospect row. Then their profile is queued for Klaviyo as of `until`.
  */
-export async function replayBuyer(deps: Deps, market: typeof markets.$inferSelect, b: DemoBuyer, email: string, from: Date, until: Date) {
+export async function replayBuyer(deps: Deps, market: typeof markets.$inferSelect, b: DemoBuyer, email: string, from: Date, until: Date, keyPrefix: string = String(deps.simRunId)) {
   const clock = new VirtualClock(from);
   const d = { ...deps, clock };
   const n = b.history.paidOrders;
@@ -58,7 +58,7 @@ export async function replayBuyer(deps: Deps, market: typeof markets.$inferSelec
   const ids: string[] = [];
   for (let i = 0; i < n; i++) {
     clock.advance(step);
-    const r = await order(d, market, email, { key: `${deps.simRunId}:${b.id}:h${i}` });
+    const r = await order(d, market, email, { key: `${keyPrefix}:${b.id}:h${i}` });
     if (!("orderId" in r)) throw new Error(`history order for ${b.id} failed: ${r.error}`);
     ids.push(r.orderId);
   }

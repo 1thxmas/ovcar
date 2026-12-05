@@ -112,6 +112,7 @@ main.tool { padding-top: calc(var(--nav, 72px) + var(--s-7)); padding-bottom: va
 .checkout__demo label { display: grid; gap: var(--s-1); }
 .checkout__demo select { min-height: 44px; padding: 0 var(--s-2); border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
 .checkout__demo p { margin: 0; color: var(--bad, #b42318); }
+.checkout__demo p.checkout__note { color: var(--muted); }
 .checkout a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
 .checkout__total { border-top: 0; } .checkout__card dl > .checkout__total { border-top: 1px solid var(--line); margin: 0; padding-top: var(--s-2); }
 
@@ -142,3 +143,7 @@ main.tool { padding-top: calc(var(--nav, 72px) + var(--s-7)); padding-bottom: va
 /* fact lists on tool screens: the kit's dl styles are unlayered, so this needs its own class */
 .tool dl.facts { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-6); margin: 0; }
 .tool dl.facts dt, .tool dl.facts dd { margin: 0; }
+
+/* The kit's placeholder guard outlines "[...]" and ".example" text; on tool screens that text is real data
+   (a Graph request's fields=[...], a fixture buyer's address), so the outline is off there. */
+.tool :is(pre, code, td, figure, figure *)[data-placeholder] { outline: none; }

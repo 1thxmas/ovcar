@@ -35,7 +35,7 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
       const r = await fetch("/api/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ m: props.m, p: props.p, pk: props.pk, ovc: props.ovc, key: `${key}:${buyer}:${coupon}`.slice(0, 80), buyer, coupon }),
+        body: JSON.stringify({ m: props.m, p: props.p, pk: props.pk, ovc: props.ovc, key: `${key}:${buyer}:${coupon}`.slice(0, 80), visit: key.slice(0, 80), buyer, coupon }),
       });
       if (r.status === 422) {
         const j = (await r.json()) as { error: string; coupon?: Coupon };
@@ -66,7 +66,7 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
             {sl.checkout.reason}: {sl.checkout.reasons[paid.attribution.reason] ?? paid.attribution.reason}
             {paid.attribution.clickId ? <> · {sl.checkout.clickId}: <code>{paid.attribution.clickId.slice(0, 8)}</code></> : null}
           </p>
-          {paid.coupon?.accepted && <p>{sl.checkout.discount}: {fmt(paid.coupon.discountMinor, paid.currency)} ({sl.checkout.couponReasons.ok})</p>}
+          {paid.coupon?.accepted && <p>{sl.checkout.discount}: {fmt(paid.coupon.discountMinor, paid.currency)} ({sl.checkout.couponReasons.ok}) · {sl.checkout.beforeDiscount}</p>}
           {paid.pixel && <p>{sl.checkout.pixel}</p>}
           {paid.ad && (
             <p>
@@ -95,6 +95,7 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
             {props.coupons.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </label>
+        <p className="checkout__note">{sl.checkout.demoNote}</p>
         {rejected && <p role="alert">{sl.checkout.rejected}: {sl.checkout.couponReasons[rejected.reason] ?? rejected.reason}</p>}
       </fieldset>
       <Button onClick={pay} disabled={state === "paying"} className="w-full">

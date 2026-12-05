@@ -52,7 +52,7 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
                     <dd className="checkout__total">{fmt(price.minor + market.shippingMinor)}</dd>
                   </dl>
                 </div>
-                <CheckoutForm m={q.m!} p={product.code} pk={String(pack)} ovc={q.ovc ?? ""} copy={copy} myClick={`${shop}/#tvoj-klik`} locale={market.locale} buyers={demoBuyers().map((b) => ({ id: b.id, firstName: b.firstName, role: b.role }))} coupons={coupons.map((c) => c.code)} />
+                <CheckoutForm m={q.m!} p={product.code} pk={String(pack)} ovc={q.ovc ?? ""} copy={copy} myClick={`${shop}/#tvoj-klik`} locale={market.locale} buyers={demoBuyers().filter((b) => b.role !== "t1_buyer").map((b) => ({ id: b.id, firstName: b.firstName, role: b.role }))} coupons={coupons.map((c) => c.code)} />
               </>
             );
           })()

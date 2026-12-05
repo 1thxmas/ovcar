@@ -106,6 +106,10 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 - D72 Task 2 runs both arms in one POST; each arm's button reveals its half of the same run.
 - D73 /rentgen: marketer vs Rentgen is client state; ?m= picks the account, ?ad= opens the ad's days. AT has no Meta rows by design (D39 covers CH only) and says so.
 - D74 Landers carry origin (seed | synthetic | real). Trap 9 writes its throwaway landers as synthetic; the Task 3 scope (fenced and by hand) reads seed only. Found by ship-2 QA: after "Poženi vse" the trap landers leaked into the Italy launch and its audit failed.
+- D75 A demo buyer at checkout is a copy per checkout visit, replayed to its fixture state through the real order path on first use. Mia (bought after the list export) only exists inside the Task 2 story and is not offered at checkout. Found by ship-2 QA: buyers were global and got used up.
+- D76 Rentgen leads with a verdict line (Meta vs store, any campaign whose value disagrees) in both views and, with no ?m=, opens on the first account that disagrees. A negative remainder reads "the store counts more".
+- D77 Tour caption dwell is 7 s (about 75 s for the ten steps, under the 100 s acceptance); pausing keeps the counter on the step whose caption is shown.
+- D78 A fenced job already done by someone else says so (shared demo state) and points at Ponastavi in ponovi.
 
 ## Risks
 - R1 Design gate as a Stop hook fires on `/`, whose brief-mandated first screen (hero plus start of message 1) breaks the skill's hero-alone rule. Plan: waivers with the brief as reason, max 5; stop and report if it blocks beyond rounds.

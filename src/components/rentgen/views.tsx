@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { AdRaw, RentgenAdDetail, RentgenOverview } from "@/rentgen/view";
@@ -21,7 +21,10 @@ function Section({ id, title, lead, children }: { id: string; title: string; lea
 }
 
 const Scroll = ({ children, min = 560 }: { children: React.ReactNode; min?: number }) => (
-  <div className="overflow-x-auto border border-border"><div style={{ minWidth: min }}>{children}</div></div>
+  <div className="flex flex-col gap-1">
+    <p className="text-[13px] text-muted-foreground md:hidden" aria-hidden="true">{t.scrollHint}</p>
+    <div className="overflow-x-auto border border-border"><div style={{ minWidth: min }}>{children}</div></div>
+  </div>
 );
 
 function Tokens({ ad }: { ad: AdRaw }) {
@@ -48,9 +51,16 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
   const whole = (units: number) => new Intl.NumberFormat("sl-SI", { style: "currency", currency: o.account.currency, maximumFractionDigits: 0 }).format(units);
   const adHref = (adId: string) => `/rentgen?m=${o.account.m}&ad=${adId}#oglas`;
   const s = o.store;
+  const flagged = o.campaigns.filter((c) => c.mismatch);
+  useEffect(() => { if (detail) document.getElementById("oglas")?.scrollIntoView({ block: "start" }); }, [detail]);
 
   return (
     <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-2 border-l-2 border-bad pl-4" data-tour="rentgen-verdict">
+        <p className="text-lg font-medium tabular-nums">{t.verdict(num(s.platformPurchases), num(s.storeOrders), s.gap)}</p>
+        {flagged.length > 0 && <p className="text-bad">{t.verdictValue(flagged.map((c) => c.campaignName).join(", "))}</p>}
+        {!raw && <div><Button size="sm" onClick={() => setRaw(true)}>{t.openRentgen}</Button></div>}
+      </div>
       <div className="flex flex-wrap items-center gap-3">
         <div role="group" aria-label={t.title} className="flex gap-2">
           <Button variant={raw ? "secondary" : "primary"} size="sm" aria-pressed={!raw} onClick={() => setRaw(false)}>{t.view.marketer}</Button>
@@ -92,7 +102,11 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
               <dt className="border-t border-border-strong pt-2 font-medium">{t.gap.gap}</dt><dd className="border-t border-border-strong pt-2 text-right font-medium">{num(s.gap)}</dd>
               <dt className="pl-4">{t.gap.view}</dt><dd className="text-right">{num(s.viewThrough)}</dd>
               <dt className="pl-4">{t.gap.evidence}</dt><dd className="text-right">{num(s.evidenceWithoutClickId)}</dd>
-              <dt className="pl-4">{t.gap.unobservable}</dt><dd className="text-right">{num(s.unobservable)}</dd>
+              {s.unobservable >= 0 ? (
+                <><dt className="pl-4">{t.gap.unobservable}</dt><dd className="text-right">{num(s.unobservable)}</dd></>
+              ) : (
+                <><dt className="pl-4">{t.gap.storeMore}</dt><dd className="text-right">{num(-s.unobservable)}</dd></>
+              )}
             </dl>
             <p className="max-w-[60ch] text-sm text-muted-foreground">{t.unobservableNote}</p>
           </Section>
@@ -104,12 +118,12 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
                 <tbody className="tabular-nums">
                   {o.campaigns.map((c) => (
                     <tr key={c.campaignId} className="border-t border-border">
-                      <td>{c.campaignName}<span className="block font-mono text-[12px] text-muted-foreground">{c.campaignId}</span></td>
+                      <td>{c.campaignName} <Badge tone={c.mismatch ? "bad" : "ok"}>{c.mismatch ? t.value.flag : t.value.ok}</Badge><span className="block font-mono text-[12px] text-muted-foreground">{c.campaignId}</span></td>
                       <td className="text-right">{money(c.spendMinor)}</td>
                       <td className="text-right">{money(c.reportedValueMinor)} <span className="text-muted-foreground">({num(c.reportedPurchases)})</span></td>
                       <td className="text-right">{money(c.storeValueMinor)} <span className="text-muted-foreground">({num(c.storeOrders)})</span></td>
                       <td className="text-right">{num(c.matched.days)}</td>
-                      <td className="text-right">{c.ratioBp === null ? "—" : `${(c.ratioBp / 100).toFixed(1).replace(".", ",")} %`} <Badge tone={c.mismatch ? "bad" : "ok"}>{c.mismatch ? t.value.flag : t.value.ok}</Badge></td>
+                      <td className="text-right">{c.ratioBp === null ? "—" : `${(c.ratioBp / 100).toFixed(1).replace(".", ",")} %`}</td>
                     </tr>
                   ))}
                 </tbody>

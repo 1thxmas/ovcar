@@ -23,6 +23,8 @@ export const OrderInput = z.object({
   /** A fixed demo buyer by id (fixtures/task2/buyers.json); never a typed email (PLAN D6). */
   buyer: z.preprocess(emptyToUndefined, z.string().regex(/^[a-z]{1,24}$/).optional()),
   coupon: z.preprocess(emptyToUndefined, z.string().trim().toUpperCase().regex(/^[A-Z0-9]{1,24}$/).optional()),
+  /** The checkout visit: a demo buyer is a fresh copy per visit, so one visitor never uses up another's buyer. */
+  visit: z.string().regex(/^[A-Za-z0-9:-]{8,80}$/).optional(),
 });
 export type OrderInput = z.input<typeof OrderInput>;
 

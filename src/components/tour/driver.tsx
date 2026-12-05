@@ -85,7 +85,7 @@ async function runStep(i: number, ctx: Ctx): Promise<void> {
     await until(() => Date.now() - shownAt >= MIN_DWELL_MS, alive, Infinity);
     inFlight.current = false;
     // paused mid-step: the step finishes, then the tour waits at the next one
-    if (load()?.paused) { save({ i: i + 1, paused: true }); setState((s) => s && { ...s, i: Math.min(i + 1, TOUR.length - 1), status: "paused" }); return; }
+    if (load()?.paused) { save({ i: i + 1, paused: true }); setState((s) => s && { ...s, status: "paused" }); return; } // counter and caption stay on this step; resume starts the next
     void go(i + 1);
   } catch (e) {
     inFlight.current = false;

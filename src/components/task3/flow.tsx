@@ -14,6 +14,7 @@ export function Task3Flow({ arm }: { arm: "hand" | "fence" | null }) {
   const [hand, setHand] = useState<Task3HandResult | null>(null);
   const [handBusy, setHandBusy] = useState(false);
   const [pumping, setPumping] = useState(false);
+  const [mine, setMine] = useState(false); // this visitor ran the fence here; otherwise a done job came from someone else
   const [failed, setFailed] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const stop = useRef(false);
@@ -48,6 +49,7 @@ export function Task3Flow({ arm }: { arm: "hand" | "fence" | null }) {
     setHandBusy(false);
   };
   const runFence = async () => {
+    setMine(true);
     setErr(null);
     try { await pump(await post<Task3View>("/api/task3")); } catch { setFailed(true); }
   };
@@ -96,6 +98,7 @@ export function Task3Flow({ arm }: { arm: "hand" | "fence" | null }) {
             <Button onClick={runFence} disabled={pumping || done} data-tour="task3-fence-run">{pumping ? sl.traps.running : t.fenceRun}</Button>
             {job && !pumping && !done && !failed && <Button variant="secondary" onClick={() => view && pump(view)}>{sl.states.retry}</Button>}
           </div>
+        {done && !pumping && !mine && <p className="text-sm text-muted-foreground" data-tour="shared-done">{sl.states.sharedDone}</p>}
           {job && <Steps job={job} pumping={pumping} titles={t.steps} />}
           {failed && view && <ErrorCard onRetry={() => pump(view)} onManual={() => setFailed(false)} log={job?.steps.find((s) => s.status === "failed")?.log} />}
           {view?.grid && (

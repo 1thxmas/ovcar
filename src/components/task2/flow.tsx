@@ -10,7 +10,8 @@ import type { Task2View } from "@/task2/scenario";
 
 const t = sl.task2;
 const TABLE = "w-full text-left text-sm [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2 [&_th]:font-medium";
-const time = (iso: string) => iso.slice(5, 16).replace("T", " ");
+const time = (iso: string) => `${Number(iso.slice(8, 10))}. ${Number(iso.slice(5, 7))}. ${iso.slice(11, 16)}`;
+const st = (s: string) => t.statuses[s] ?? s;
 
 function Email({ e, locale, label }: { e: RenderedEmail; locale: string; label: string }) {
   return (
@@ -103,7 +104,7 @@ export function Task2Flow({ arm }: { arm: "hand" | "fence" | null }) {
               </div>
               <div className="flex flex-col gap-1 text-sm" data-tour="task2-flip">
                 <p className="font-medium">{t.flipH}</p>
-                <p className="text-ok">{t.flip(view.prospectFlip.statusBefore, view.prospectFlip.statusAfter)} · {t.inSegment(view.prospectFlip.inSegmentBefore, view.prospectFlip.inSegmentAfter)}</p>
+                <p className="text-ok">{t.flip(st(view.prospectFlip.statusBefore), st(view.prospectFlip.statusAfter))} · {t.inSegment(view.prospectFlip.inSegmentBefore, view.prospectFlip.inSegmentAfter)}</p>
                 <p className="text-muted-foreground">{role(view.prospectFlip.buyerId)?.firstName}: {money(view.prospectFlip.totalMinor, cur, loc)} ({sl.checkout.discount} {money(view.prospectFlip.discountMinor, cur, loc)})</p>
               </div>
             </div>
@@ -131,7 +132,7 @@ export function Task2Flow({ arm }: { arm: "hand" | "fence" | null }) {
                     <tr key={i} className="border-t border-border align-top">
                       <td className="font-mono text-[13px]">{a.t} · {time(a.at)}</td>
                       <td>{role(a.buyerId)?.firstName ?? a.buyerId}<span className="block text-[13px] text-muted-foreground">{sl.checkout.roles[a.role] ?? a.role}</span></td>
-                      <td><code>{a.statusBefore}</code></td>
+                      <td>{st(a.statusBefore)}<code className="block text-[12px] text-muted-foreground">{a.statusBefore}</code></td>
                       <td><Decision d={a.fenced} cur={cur} locale={loc} /></td>
                       <td><Decision d={a.hand} cur={cur} locale={loc} /></td>
                     </tr>

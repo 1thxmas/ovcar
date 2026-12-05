@@ -33,6 +33,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
   const [handBusy, setHandBusy] = useState(false);
   const [job, setJob] = useState<JobView | null>(null);
   const [pumping, setPumping] = useState(false);
+  const [mine, setMine] = useState(false); // this visitor ran the fence here; otherwise a done job came from someone else
   const [failed, setFailed] = useState(false);
   const [price, setPrice] = useState<Price | null>(null);
   const [priceBusy, setPriceBusy] = useState(false);
@@ -69,6 +70,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
     setHandBusy(false);
   };
   const runFence = async () => {
+    setMine(true);
     setErr(null);
     try { await pump(await post<JobView>("/api/task1")); } catch { setFailed(true); }
   };
@@ -113,6 +115,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
           <Button onClick={runFence} disabled={pumping || done} data-tour="task1-fence-run">{pumping ? sl.traps.running : t.fenceRun}</Button>
           {job && !pumping && !done && !failed && <Button variant="secondary" onClick={() => pump(job)}>{sl.states.retry}</Button>}
         </div>
+        {done && !pumping && !mine && <p className="text-sm text-muted-foreground" data-tour="shared-done">{sl.states.sharedDone}</p>}
         {job && (
           <ol className="flex flex-col">
             {job.steps.map((s) => (

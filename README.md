@@ -15,10 +15,11 @@ This is version 2 (ship line 2): the click path, nine traps, all three tasks, th
 
 ## Two-minute walkthrough
 
-1. **`/`**. The first screen is the team's channel: a media buyer asks for 25 landers, one per breed.
-   Message 1 has two buttons, *Na roke* (by hand) and *Prevzamem* (take it, fenced). What it proves: the
-   request is real work with a real way to get it wrong. *Pokaži mi · 90 s* plays the ten-step tour below
-   on its own, with pause, skip and exit.
+1. **`/`**. The first screen states the job and shows message 1 of the team's channel: a media buyer asks
+   for 25 landers, one per breed, with two buttons, *Na roke* (by hand) and *Prevzamem* (take it, fenced).
+   What it proves: the request is real work with a real way to get it wrong. *Pokaži mi · 90 s* plays a
+   ten-caption tour on its own (Task 1, traps 3 and 4, Rentgen), with pause, skip and exit. State is shared
+   by every visitor: a task someone already ran shows as done, and *Ponastavi in ponovi* runs it again.
 2. **Na roke** (`/kanal/1?arm=hand`) → *Naredi na roke*. One page is copied 25 times with the breed name
    swapped, then run through the same audit the fenced job uses. Result: "25 kopij. Brez click ID-ja: 8. Stara
    cena: 6." and the list of failing pages with the check that failed. What it proves: copy-paste loses click

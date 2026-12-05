@@ -150,9 +150,14 @@ describe("placeOrder with a new-customer coupon", () => {
     expect(att?.code).toBe("?"); // the typed text is not kept
     // the seeded prospect redeems through checkout, and the profile update reaches Klaviyo right after
     const prospect = demoBuyers().find((b) => b.role === "prospect")!;
-    const ok = await post({ ...base, key: `${simRunId}:k5`, buyer: prospect.id, coupon: "WILLKOMMEN15" });
+    const visit = `${simRunId}:visit-a`;
+    const ok = await post({ ...base, key: `${simRunId}:k5`, visit, buyer: prospect.id, coupon: "WILLKOMMEN15" });
     expect(await ok.json()).toMatchObject({ coupon: { accepted: true }, customerStatus: "first_time" });
-    const [profile] = await new KlaviyoClient(klaviyoFetcher(deps)).profiles([normEmail(prospect.email)]);
+    const [o] = await db.select({ email: customers.emailNorm }).from(orders).innerJoin(customers, eq(customers.id, orders.customerId)).where(eq(orders.idempotencyKey, `${simRunId}:k5`));
+    const [profile] = await new KlaviyoClient(klaviyoFetcher(deps)).profiles([o!.email!]);
     expect(profile?.properties).toMatchObject({ customer_status: "first_time", paid_orders_count: 1 });
+    // The buyer is a copy per checkout visit (QA, ship 2): within the visit the code is spent, another visit starts fresh.
+    expect((await post({ ...base, key: `${simRunId}:k6`, visit, buyer: prospect.id, coupon: "WILLKOMMEN15" })).status).toBe(422);
+    expect(await (await post({ ...base, key: `${simRunId}:k7`, visit: `${simRunId}:visit-b`, buyer: prospect.id, coupon: "WILLKOMMEN15" })).json()).toMatchObject({ coupon: { accepted: true } });
   });
 });
