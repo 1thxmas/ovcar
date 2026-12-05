@@ -71,7 +71,7 @@ export function Task2Flow({ arm }: { arm: "hand" | "fence" | null }) {
   };
 
   const cur = view?.market.currency ?? overview?.market.currency ?? "EUR";
-  const loc = view?.market.locale ?? overview?.market.locale ?? "de-DE";
+  const loc = view?.market.locale ?? overview?.market.locale ?? "sl-SI"; // the UI locale until the market arrives
   const role = (id: string) => view?.buyers.find((b) => b.id === id);
   const r = overview?.report;
 

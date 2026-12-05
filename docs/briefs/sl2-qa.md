@@ -1,0 +1,4 @@
+Goal: act as the reader on a phone and on a laptop. Using only README.md and the URL, walk the walkthrough (all ten steps, the tour button included, and a checkout with a demo buyer and the code) and report what is broken, confusing, slow or overclaiming. Say what you think Rentgen shows after ten seconds on it.
+Source: README.md and http://localhost:3000 (the local production build; QA_URL is not set), in headless Chrome (/usr/bin/google-chrome via puppeteer-core) at 390×664 and 1440×900.
+Don't: read src/, PLAN.md, the build log or tests; fix anything; guess at intent; skip a step because it looks fine.
+Proof: docs/qa/ship-2.md listing each issue with severity (blocker, major, minor), step, expected, seen and a screenshot path, plus one screenshot per step in docs/qa/ship-2/ and any Slovenian string that reads wrong.
