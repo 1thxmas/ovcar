@@ -119,6 +119,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
 
   return (
     <div className="flex flex-col gap-8">
+      <div className="grid items-start gap-8 lg:grid-cols-2">
       <Card id="na-roke" title={t.handH} lead={t.handLead}>
         <div><Button variant="secondary" onClick={runHand} disabled={handBusy} data-tour="task1-hand-run">{handBusy ? sl.traps.running : t.handRun}</Button></div>
         {err === "hand" && <ErrorCard onRetry={runHand} onManual={() => setErr(null)} />}
@@ -175,6 +176,8 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
           </div>
         )}
       </Card>
+
+      </div>
 
       <Card id="cena" title={t.priceH} lead={t.priceLead}>
         <div><Button variant="secondary" onClick={runPrice} disabled={!done || priceBusy} data-tour="task1-price">{priceBusy ? sl.traps.running : t.priceRun}</Button></div>
