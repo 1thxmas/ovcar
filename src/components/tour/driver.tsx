@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { sl } from "@/messages/sl";
-import { MIN_DWELL_MS, STEP_TIMEOUT_MS, TOUR, type DoneWhen, type TourStep } from "@/tour/steps";
+import { MIN_DWELL_MS, STEP_TIMEOUT_MS, TOUR, alreadyDone, isEndStep, type DoneWhen, type TourStep } from "@/tour/steps";
 
 const KEY = "ovc-tour";
 type Saved = { i: number; paused: boolean };
@@ -62,15 +62,18 @@ async function runStep(i: number, ctx: Ctx): Promise<void> {
   save({ i, paused: false });
   if (location.pathname !== step.route) { location.assign(step.route); return; }
   document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); // close an open drawer
+  // the end card offers only Zapri at once (QA R2-4)
+  if (isEndStep(i)) { save(null); setState({ i, status: "done", caption: captionFor(step) }); return; }
   const shownAt = Date.now();
   const deadline = shownAt + STEP_TIMEOUT_MS;
   setState({ i, status: "running", caption: step.caption === "b" ? "" : t.captions[step.caption] });
   inFlight.current = true;
   try {
-    if (i === 0) await fetch("/api/task1/reset", { method: "POST" });
+    // never reset Task 1: the state is shared (QA #4). A fenced job someone already finished is shown as is.
+    const skip = step.doneWhen.kind === "job" && alreadyDone(step, (await json("/api/task1").catch(() => null))?.status);
     const ready = () => {
       const el = step.target ? sel(step.target) : null;
-      return el && !(el as HTMLButtonElement).disabled ? el : null;
+      return el && (skip || !(el as HTMLButtonElement).disabled) ? el : null;
     };
     if (step.target) {
       await until(() => !!ready(), alive, deadline);
@@ -79,7 +82,7 @@ async function runStep(i: number, ctx: Ctx): Promise<void> {
     }
     setState({ i, status: "running", caption: captionFor(step) });
     const before = step.doneWhen.kind === "trap" ? await trapState(step.doneWhen.no) : null;
-    if (step.action === "click") ready()?.click();
+    if (step.action === "click" && !skip) ready()?.click();
     await until(doneTest(step.doneWhen, before), alive, deadline);
     if (step.doneWhen.kind === "dom") sel(step.doneWhen.tour)?.scrollIntoView({ block: "start" });
     await until(() => Date.now() - shownAt >= MIN_DWELL_MS, alive, Infinity);
@@ -153,7 +156,7 @@ export function TourDriver() {
               <button type="button" className="btn btn--primary btn--sm" onClick={() => void go(state.i)}>{sl.states.retry}</button>
               <button type="button" className="btn btn--secondary btn--sm" onClick={exit}>{sl.states.manual}</button>
             </>
-          ) : state.status === "done" ? (
+          ) : state.status === "done" || isEndStep(state.i) ? (
             <button type="button" className="btn btn--primary btn--sm" onClick={exit}>{t.close}</button>
           ) : (
             <>

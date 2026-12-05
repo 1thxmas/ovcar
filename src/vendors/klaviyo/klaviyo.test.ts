@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { and, eq, inArray } from "drizzle-orm";
 import { mockVendor, outbox } from "@/db/schema";
-import { drainOutbox } from "@/outbox/drain";
+import { drainOutbox, LEASE_MS } from "@/outbox/drain";
 import { inProcess, type Fetcher } from "@/vendors/fetcher";
+import type { VirtualClock } from "@/domain/clock";
 import { synthDeps, testDb } from "../../../tests/helpers";
 import { JSON_API, KlaviyoClient, KLAVIYO_REVISION } from "./client";
 import { handleKlaviyoMock, klaviyoFetcher } from "./mock";
@@ -12,7 +13,7 @@ async function setup() {
   const db = await testDb();
   const simRunId = `test-kl-${crypto.randomUUID().slice(0, 8)}`;
   const { deps } = synthDeps(db, simRunId);
-  return { db, deps, simRunId, mock: klaviyoFetcher(deps) };
+  return { db, deps, clock: deps.clock as VirtualClock, simRunId, mock: klaviyoFetcher(deps) };
 }
 
 describe("Klaviyo adapter and mock", () => {
@@ -58,6 +59,27 @@ describe("Klaviyo adapter and mock", () => {
     expect([a.sent + b.sent, calls]).toEqual([1, 1]);
     const [after] = await db.select().from(outbox).where(eq(outbox.id, row!.id));
     expect([after?.status, after?.attempts]).toEqual(["sent", 1]);
+  });
+
+  it("a row left in sending by a killed drain is re-queued after the lease, not before", async () => {
+    const { db, deps, clock, simRunId, mock } = await setup();
+    const email = `crash@${simRunId}.kunden.example`;
+    // what a drain killed mid-send leaves behind: claimed (sending, claim time in sent_at), never finished
+    const [row] = await db
+      .insert(outbox)
+      .values({ destination: "klaviyo", kind: "profile_upsert", payload: { method: "POST", path: "/api/profile-import", body: { data: { type: "profile", attributes: { email, properties: { customer_status: "prospect" } } } } }, dedupKey: `${simRunId}:crash`, status: "sending", sentAt: deps.clock.now(), createdAt: deps.clock.now(), origin: "synthetic", simRunId })
+      .returning({ id: outbox.id });
+    let calls = 0;
+    const counting: Fetcher = async (req) => { calls++; return mock(req); };
+    const drain = () => drainOutbox(db, deps.clock, { klaviyo: counting }, { ids: [row!.id] });
+    clock.advance(LEASE_MS - 1000);
+    expect(await drain()).toEqual({ sent: 0, failed: 0 }); // the claim may still be alive
+    clock.advance(2000);
+    expect(await drain()).toEqual({ sent: 1, failed: 0 });
+    expect(await drain()).toEqual({ sent: 0, failed: 0 });
+    expect(calls).toBe(1);
+    const [after] = await db.select().from(outbox).where(eq(outbox.id, row!.id));
+    expect([after?.status, after?.attempts]).toEqual(["sent", 2]); // the lost attempt counts
   });
 
   it("drain sends a row once and retries a failing send", async () => {

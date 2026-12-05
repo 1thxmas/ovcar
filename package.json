@@ -18,9 +18,12 @@
     "db:seed": "tsx scripts/seed.ts",
     "smoke": "tsx scripts/smoke.ts",
     "check:mobile": "tsx scripts/check-mobile.ts",
+    "screens": "tsx scripts/screens.ts",
     "gate": "tsx scripts/gate.ts",
     "vercel-build": "tsx scripts/migrate.ts && tsx scripts/seed.ts && next build",
-    "tour": "tsx scripts/tour-run.ts"
+    "tour": "tsx scripts/tour-run.ts",
+    "live:capi-test": "tsx scripts/live-capi-test.ts",
+    "live:klaviyo-check": "tsx scripts/live-klaviyo-check.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

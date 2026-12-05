@@ -27,8 +27,11 @@ export const metadata: Metadata = {
   title: sl.meta.title,
   description: sl.meta.description,
   icons: { icon: "/favicon.svg" },
-  openGraph: { type: "website", title: sl.hero.h1, description: sl.hero.sub },
-  twitter: { card: "summary_large_image", title: sl.hero.h1 },
+  // Absolute og:image URLs: SHOP_ORIGIN when set, else Next's own fallback (Vercel URL or localhost).
+  ...(process.env.SHOP_ORIGIN ? { metadataBase: new URL(process.env.SHOP_ORIGIN) } : {}),
+  // Shared by every route; the 1200×630 image comes from ./opengraph-image.tsx and ./twitter-image.tsx.
+  openGraph: { type: "website", siteName: sl.brand, locale: "sl_SI", title: sl.og.title, description: sl.og.description },
+  twitter: { card: "summary_large_image", title: sl.og.title, description: sl.og.description },
   other: { "site-kind": "software", "page-type": "software" },
 };
 

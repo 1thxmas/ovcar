@@ -32,6 +32,17 @@ export const TOUR: TourStep[] = [
   { route: "/", target: null, action: "none", caption: "j", doneWhen: { kind: "dwell" } },
 ];
 
+/**
+ * Demo state is shared by every visitor (QA ship-2 #4), so the tour never resets Task 1. When the fenced
+ * job is already done, its step shows the finished run: no click (the button is disabled), done at once.
+ */
+export function alreadyDone(step: TourStep, jobStatus: string | null | undefined): boolean {
+  return step.doneWhen.kind === "job" && jobStatus === step.doneWhen.status;
+}
+
+/** The last step is the end card: it offers only Zapri (QA R2-4), never pause, skip or exit. */
+export const isEndStep = (i: number): boolean => i >= TOUR.length - 1;
+
 /** Brief §7: no fixed timers except a minimum caption dwell and a per-step timeout. */
 export const MIN_DWELL_MS = 7_000; // ten steps in about 90 s, time to read a caption and look (QA, ship 2: 2.5 s was too fast)
 export const STEP_TIMEOUT_MS = 20_000;

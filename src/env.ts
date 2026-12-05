@@ -15,6 +15,8 @@ const Env = z.object({
   /** Graph API version the Insights pull and CAPI speak (and the mock Graph accepts). */
   META_GRAPH_VERSION: z.string().regex(/^v\d+\.\d+$/).default("v26.0"),
   META_CAPI_MODE: z.enum(["mock", "test"]).default("mock"),
+  /** Test Events code for META_CAPI_MODE=test. Unset in test mode: the CAPI adapter refuses to construct. */
+  META_CAPI_TEST_EVENT_CODE: z.string().optional(),
   KLAVIYO_MODE: z.enum(["mock", "live"]).default("mock"),
   EVENT_STORE: z.enum(["postgres", "clickhouse"]).default("postgres"),
   VERCEL_GIT_COMMIT_SHA: z.string().optional(),

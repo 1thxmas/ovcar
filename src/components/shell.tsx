@@ -5,8 +5,8 @@ export const NAV = [
   { href: "/kanal", label: sl.nav.kanal },
   { href: "/pasti", label: sl.nav.pasti },
   { href: "/rentgen", label: sl.nav.rentgen },
+  { href: "/how", label: sl.nav.how },
 ] as const;
-// /how joins the nav when its ship line passes (brief §3).
 
 // The one primary action starts the autopilot tour (brief §7); it begins on Task 1.
 export const PRIMARY_HREF = "/kanal/1?tour=1";

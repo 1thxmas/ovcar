@@ -13,6 +13,8 @@ type Paid = {
   attribution: { clickId: string | null; reason: string; level: string };
   ad: { adId: string | null; adName: string | null } | null;
   pixel: string | null;
+  /** The key already had an order: this is that order, already paid. */
+  replayed?: boolean;
 };
 export type DemoBuyerOption = { id: string; firstName: string; role: string };
 
@@ -26,6 +28,9 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
   const [buyer, setBuyer] = useState("");
   const [coupon, setCoupon] = useState("");
   const [rejected, setRejected] = useState<Coupon | null>(null);
+  // "Try again as the same buyer": a new payment in the same visit. Attempt 0 keeps the original key, so a
+  // reload and a second press still replay the same order; each retry gets its own key, the visit stays.
+  const [attempt, setAttempt] = useState(0);
   const fmt = (minor: number, currency: string) => new Intl.NumberFormat(props.locale, { style: "currency", currency }).format(minor / 100);
   async function pay() {
     setState("paying");
@@ -35,7 +40,7 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
       const r = await fetch("/api/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ m: props.m, p: props.p, pk: props.pk, ovc: props.ovc, key: `${key}:${buyer}:${coupon}`.slice(0, 80), visit: key.slice(0, 80), buyer, coupon }),
+        body: JSON.stringify({ m: props.m, p: props.p, pk: props.pk, ovc: props.ovc, key: `${key}${attempt ? `:t${attempt}` : ""}:${buyer}:${coupon}`.slice(0, 80), visit: key.slice(0, 80), buyer, coupon }),
       });
       if (r.status === 422) {
         const j = (await r.json()) as { error: string; coupon?: Coupon };
@@ -67,6 +72,7 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
             {paid.attribution.clickId ? <> · {sl.checkout.clickId}: <code>{paid.attribution.clickId.slice(0, 8)}</code></> : null}
           </p>
           {paid.coupon?.accepted && <p>{sl.checkout.discount}: {fmt(paid.coupon.discountMinor, paid.currency)} ({sl.checkout.couponReasons.ok}) · {sl.checkout.beforeDiscount}</p>}
+          {paid.replayed && <p role="note"><strong>{sl.checkout.replayed}</strong></p>}
           {paid.pixel && <p>{sl.checkout.pixel}</p>}
           {paid.ad && (
             <p>
@@ -74,6 +80,10 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
             </p>
           )}
           <a href={props.myClick}>{sl.checkout.myClick}</a>
+          <p className="checkout__note">{sl.checkout.retryNote}</p>
+          <Button variant="secondary" onClick={() => { setPaid(null); setAttempt((n) => n + 1); }}>
+            {sl.checkout.retry}
+          </Button>
         </div>
       </>
     );

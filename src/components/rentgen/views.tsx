@@ -9,6 +9,7 @@ const t = sl.rentgen;
 const TABLE = "w-full text-left text-sm [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2 [&_th]:font-medium";
 const num = (n: number) => new Intl.NumberFormat("sl-SI").format(n);
 const ratioFmt = (x: number | null) => (x === null ? "—" : x.toFixed(2).replace(".", ","));
+const pct = (bp: number | null) => (bp === null ? "—" : `${(bp / 100).toFixed(1).replace(".", ",")} %`);
 
 function Section({ id, title, lead, children }: { id: string; title: string; lead?: string; children: React.ReactNode }) {
   return (
@@ -20,9 +21,10 @@ function Section({ id, title, lead, children }: { id: string; title: string; lea
   );
 }
 
-const Scroll = ({ children, min = 560 }: { children: React.ReactNode; min?: number }) => (
-  <div className="flex flex-col gap-1">
-    <p className="text-[13px] text-muted-foreground md:hidden" aria-hidden="true">{t.scrollHint}</p>
+/** Wide table in a horizontal scroller. `desktop`: phones get a stacked list instead, so hide the table there. */
+const Scroll = ({ children, min = 560, desktop = false }: { children: React.ReactNode; min?: number; desktop?: boolean }) => (
+  <div className={desktop ? "hidden flex-col gap-1 md:flex" : "flex flex-col gap-1"}>
+    {!desktop && <p className="text-[13px] text-muted-foreground md:hidden" aria-hidden="true">{t.scrollHint}</p>}
     <div className="overflow-x-auto border border-border"><div style={{ minWidth: min }}>{children}</div></div>
   </div>
 );
@@ -71,7 +73,20 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
 
       {!raw ? (
         <Section id="marketing" title={t.view.marketer}>
-          <Scroll>
+          <ul className="flex flex-col border border-border md:hidden">
+            {[...o.marketer.rows.map((r) => ({ key: r.adId ?? r.adName, name: r.adName, r, total: false })), { key: "__total", name: t.total, r: o.marketer.total, total: true }].map(({ key, name, r, total }) => (
+              <li key={key} className={`flex flex-col gap-2 p-3 tabular-nums ${total ? "border-t border-border-strong font-medium" : "border-t border-border first:border-t-0"}`}>
+                <span className="break-all">{name}</span>
+                <dl className="[display:grid] grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4">
+                  <div><dt className="text-[12px] text-muted-foreground">{t.cols.spend}</dt><dd>{whole(r.spend)}</dd></div>
+                  <div><dt className="text-[12px] text-muted-foreground">{t.cols.linkClicksShort}</dt><dd>{num(r.linkClicks)}</dd></div>
+                  <div><dt className="text-[12px] text-muted-foreground">{t.cols.purchases}</dt><dd>{num(r.purchases)}</dd></div>
+                  <div><dt className="text-[12px] text-muted-foreground">{t.cols.roas}</dt><dd>{ratioFmt(r.roas)}</dd></div>
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <Scroll desktop>
             <table className={TABLE}>
               <thead className="bg-surface"><tr><th>{t.cols.ad}</th><th className="text-right">{t.cols.spend}</th><th className="text-right">{t.cols.linkClicks}</th><th className="text-right">{t.cols.purchases}</th><th className="text-right">{t.cols.roas}</th></tr></thead>
               <tbody className="tabular-nums">
@@ -112,29 +127,85 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
           </Section>
 
           <Section id="vrednost" title={t.valueH} lead={t.valueLead}>
-            <Scroll min={640}>
+            <ul className="flex flex-col gap-3 md:hidden">
+              {o.campaigns.map((c) => (
+                <li key={c.campaignId} className="flex flex-col gap-3 border border-border p-3 tabular-nums">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-medium">{c.campaignName}</span>
+                    <Badge tone={c.mismatch ? "bad" : "ok"}>{c.mismatch ? t.value.flag : t.value.ok}</Badge>
+                    <span className="block w-full font-mono text-[12px] text-muted-foreground">{c.campaignId}</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <p className="text-sm font-medium">{c.matched.days ? t.value.matchedOn(c.matched.days) : t.value.matchedH}</p>
+                    {c.matched.days ? (
+                      <dl className="facts text-sm">
+                        <dt>{t.value.meta}</dt><dd className="text-right">{money(c.matched.reportedValueMinor)} <span className="text-muted-foreground">({num(c.matched.purchases)})</span></dd>
+                        <dt>{t.value.shop}</dt><dd className="text-right">{money(c.matched.storeValueMinor)} <span className="text-muted-foreground">({num(c.matched.purchases)})</span></dd>
+                        <dt className="font-medium">{t.value.ratio}</dt><dd className={`text-right font-medium ${c.mismatch ? "text-bad" : ""}`}>{pct(c.ratioBp)}</dd>
+                      </dl>
+                    ) : <p className="text-sm text-muted-foreground">{t.value.noMatched}</p>}
+                  </div>
+                  <div className="flex flex-col gap-1 border-t border-border pt-2 text-muted-foreground">
+                    <p className="text-sm">{t.value.wholeH}</p>
+                    <dl className="facts text-sm">
+                      <dt>{t.value.spend}</dt><dd className="text-right">{money(c.spendMinor)}</dd>
+                      <dt>{t.value.meta}</dt><dd className="text-right">{money(c.reportedValueMinor)} ({num(c.reportedPurchases)})</dd>
+                      <dt>{t.value.shop}</dt><dd className="text-right">{money(c.storeValueMinor)} ({num(c.storeOrders)})</dd>
+                    </dl>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto border border-border md:block">
               <table className={TABLE}>
-                <thead className="bg-surface"><tr><th>{t.value.campaign}</th><th className="text-right">{t.value.spend}</th><th className="text-right">{t.value.reported}</th><th className="text-right">{t.value.store}</th><th className="text-right">{t.value.matched}</th><th className="text-right">{t.value.ratio}</th></tr></thead>
+                <thead className="bg-surface">
+                  <tr>
+                    <th rowSpan={2} className="align-bottom">{t.value.campaign}</th>
+                    <th colSpan={3} className="border-l border-border text-center">{t.value.wholeH}</th>
+                    <th colSpan={4} className="border-l border-border text-center">{t.value.matchedH}</th>
+                  </tr>
+                  <tr>
+                    <th className="border-l border-border text-right">{t.value.spend}</th><th className="text-right">{t.value.meta}</th><th className="text-right">{t.value.shop}</th>
+                    <th className="border-l border-border text-right">{t.value.days}</th><th className="text-right">{t.value.meta}</th><th className="text-right">{t.value.shop}</th><th className="text-right">{t.value.ratio}</th>
+                  </tr>
+                </thead>
                 <tbody className="tabular-nums">
                   {o.campaigns.map((c) => (
                     <tr key={c.campaignId} className="border-t border-border">
                       <td>{c.campaignName} <Badge tone={c.mismatch ? "bad" : "ok"}>{c.mismatch ? t.value.flag : t.value.ok}</Badge><span className="block font-mono text-[12px] text-muted-foreground">{c.campaignId}</span></td>
-                      <td className="text-right">{money(c.spendMinor)}</td>
-                      <td className="text-right">{money(c.reportedValueMinor)} <span className="text-muted-foreground">({num(c.reportedPurchases)})</span></td>
-                      <td className="text-right">{money(c.storeValueMinor)} <span className="text-muted-foreground">({num(c.storeOrders)})</span></td>
-                      <td className="text-right">{num(c.matched.days)}</td>
-                      <td className="text-right">{c.ratioBp === null ? "—" : `${(c.ratioBp / 100).toFixed(1).replace(".", ",")} %`}</td>
+                      <td className="border-l border-border text-right text-muted-foreground">{money(c.spendMinor)}</td>
+                      <td className="text-right text-muted-foreground">{money(c.reportedValueMinor)} ({num(c.reportedPurchases)})</td>
+                      <td className="text-right text-muted-foreground">{money(c.storeValueMinor)} ({num(c.storeOrders)})</td>
+                      <td className="border-l border-border text-right">{num(c.matched.days)}</td>
+                      <td className="text-right">{c.matched.days ? <>{money(c.matched.reportedValueMinor)} <span className="text-muted-foreground">({num(c.matched.purchases)})</span></> : "—"}</td>
+                      <td className="text-right">{c.matched.days ? <>{money(c.matched.storeValueMinor)} <span className="text-muted-foreground">({num(c.matched.purchases)})</span></> : "—"}</td>
+                      <td className={`text-right font-medium ${c.mismatch ? "text-bad" : ""}`}>{pct(c.ratioBp)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </Scroll>
+            </div>
           </Section>
 
           {detail ? <AdDetail d={detail} money={money} back={`/rentgen?m=${o.account.m}`} /> : null}
 
           <Section id="oglasi" title={t.adsH} lead={t.adsLead}>
-            <Scroll min={900}>
+            <ul className="flex flex-col gap-3 md:hidden">
+              {o.ads.map((a) => (
+                <li key={a.adId} className="flex flex-col gap-2 border border-border p-3 tabular-nums">
+                  <a className="link" href={adHref(a.adId)}><Tokens ad={a} /></a>
+                  <dl className="facts text-sm">
+                    <dt>{t.adCols.value}</dt><dd className="text-right">{money(a.purchaseValueMinor.total)} / {money(a.storeValueMinor)}</dd>
+                    <dt>{t.adCols.purchases}</dt><dd className="text-right">{a.purchases.click7d} / {a.purchases.view1d}</dd>
+                    <dt>{t.adCols.spend}</dt><dd className="text-right font-mono text-[13px]">{(a.spendMinor / 100).toFixed(2)}</dd>
+                    <dt>{t.adCols.restated}</dt><dd className="text-right">{a.restatedMinor ? money(a.restatedMinor) : "0"}</dd>
+                    <dt>{t.adCols.clicks}</dt><dd className="text-right">{a.clicks.clicks} / {a.clicks.inlineLinkClicks} / {a.clicks.landingPageViews} / <b>{a.clicks.recorded}</b></dd>
+                    <dt>{t.adCols.immature}</dt><dd className="text-right">{a.immatureDays}</dd>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <Scroll min={900} desktop>
               <table className={TABLE}>
                 <thead className="bg-surface"><tr><th>{t.adCols.name}</th><th className="text-right">{t.adCols.spend}</th><th className="text-right">{t.adCols.restated}</th><th className="text-right">{t.adCols.clicks}</th><th className="text-right">{t.adCols.purchases}</th><th className="text-right">{t.adCols.value}</th><th className="text-right">{t.adCols.immature}</th></tr></thead>
                 <tbody className="tabular-nums">

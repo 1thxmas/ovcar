@@ -36,6 +36,8 @@ export type OrderResult = {
   attribution: { clickId: string | null; reason: string; level: string };
   coupon: CouponOutcome | null;
   customerStatus: string | null;
+  /** True when this key already had an order: the answer is that order, already paid, nothing new was written. */
+  replayed?: true;
 };
 export type OrderRejected = { error: "coupon_rejected"; coupon: CouponOutcome; customerStatus: string | null };
 export type OrderError = { error: string };
@@ -59,7 +61,7 @@ export async function placeOrder(
 ): Promise<OrderResult | OrderRejected | OrderError> {
   const input = OrderInput.parse(raw);
   const [existing] = await deps.db.select().from(orders).where(eq(orders.idempotencyKey, input.key));
-  if (existing) return toResult(existing);
+  if (existing) return { ...toResult(existing), replayed: true };
   const market = await marketByPrefix(deps.db, `/${input.m}`);
   if (!market) return { error: "unknown market" };
   const now = deps.clock.now();
@@ -148,7 +150,7 @@ export async function placeOrder(
   } catch (e) {
     if (!(e instanceof Replay)) throw e;
     const [again] = await deps.db.select().from(orders).where(eq(orders.idempotencyKey, input.key));
-    return again ? toResult(again) : { error: "order conflict" };
+    return again ? { ...toResult(again), replayed: true } : { error: "order conflict" };
   }
 }
 
