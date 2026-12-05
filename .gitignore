@@ -10,3 +10,4 @@ next-env.d.ts
 shots/
 coverage/
 .claude/worktrees/
+AGENTS.md
