@@ -9,7 +9,7 @@ import { landerAdName } from "@/landers/adnames";
 import { currentPrices } from "@/landers/load";
 import { languageOf, lintConfig } from "@/landers/lint";
 import { transformRules } from "@/landers/locale";
-import { loadMarketConfigs } from "@/markets/config";
+import { loadMarketConfigs, transformOf, translatesFrom, type MarketConfig } from "@/markets/config";
 import { CLICK_TOKEN_PARAM } from "@/tracking/params";
 import { adDestination } from "@/tracking/urls";
 import { Browser, PROFILES } from "@/traps/browser";
@@ -32,24 +32,35 @@ const snap = (m: typeof markets.$inferSelect): MarketSnap => ({
   klaviyoListId: m.klaviyoListId,
 });
 
+/**
+ * Residue rules for a market's copy (D18). A derived market: what its locale transform removes (ß on
+ * de-CH). A translated market: the letters of its source market's language. Every market: 3+ stopwords
+ * of another language.
+ */
+export function residueRules(cfg: MarketConfig | undefined, locale: string, cfgs: MarketConfig[] = loadMarketConfigs()): AuditInput["residue"] {
+  const lang = languageOf(locale);
+  const transform = cfg ? transformOf(cfg) : null;
+  const from = cfg ? translatesFrom(cfg) : null;
+  const fromLocale = from ? cfgs.find((c) => c.code === from)?.locale : undefined;
+  const fromLang = fromLocale ? languageOf(fromLocale) : null;
+  const patterns = transform ? transformRules(transform).map(([p]) => p) : fromLang && fromLang !== lang ? (lintConfig().letters[fromLang] ?? []) : [];
+  return { patterns, foreignWords: Object.entries(lintConfig().stopwords).flatMap(([l, words]) => (l === lang ? [] : words)) };
+}
+
 /** The market half of an audit snapshot: the market, the others, residue rules and the ad-name vocabulary. */
 export async function marketContext(db: Db, marketCode: string, landerType: string) {
   const allMarkets = await db.select().from(markets);
   const market = allMarkets.find((m) => m.code === marketCode);
   if (!market) throw new Error(`no market ${marketCode}`);
-  const cfg = loadMarketConfigs().find((c) => c.code === market.code);
-  const lang = languageOf(market.locale);
+  const cfgs = loadMarketConfigs();
   return {
     market: snap(market),
     otherMarkets: allMarkets.filter((m) => m.code !== market.code).map(snap),
-    residue: {
-      patterns: cfg?.derivesCopyFrom ? transformRules(cfg.derivesCopyFrom.transform).map(([from]) => from) : [],
-      foreignWords: Object.entries(lintConfig().stopwords).flatMap(([l, words]) => (l === lang ? [] : words)),
-    },
+    residue: residueRules(cfgs.find((c) => c.code === market.code), market.locale, cfgs),
     vocab: {
       markets: allMarkets.map((m) => m.code),
       products: (await db.select({ code: products.code }).from(products)).map((p) => p.code),
-      types: [...new Set([...loadMarketConfigs().flatMap((c) => c.launchScope.landerTypes), landerType])],
+      types: [...new Set([...cfgs.flatMap((c) => c.launchScope.landerTypes), landerType])],
       breeds: (await db.select({ code: breeds.code }).from(breeds)).map((b) => b.code),
     },
   };
