@@ -5,7 +5,7 @@ import type { Db } from "@/db/client";
 import { auditRuns, copyBlocks, funnels, landers, markets, meta, orders, prices, slotVersions, streams } from "@/db/schema";
 import { VirtualClock } from "@/domain/clock";
 import { fixtureTranslationProvider, type TranslationProvider } from "@/landers/translate";
-import { SEED_EPOCH } from "@/seed/world";
+import { insertLander, SEED_EPOCH } from "@/seed/world";
 import { testDb } from "../../tests/helpers";
 import { createJob, getJob, runNextStep, type JobDef, type JobView } from "./runner";
 import { AUDIT_STEPS, resetTask3, task3Configs, task3Job, task3Target, type Task3GridRow, type Task3Input } from "./task3";
@@ -39,7 +39,7 @@ describe.runIf(target)("Task 3 fenced job", () => {
     db
       .select({ n: count() })
       .from(landers)
-      .where(and(eq(landers.marketCode, s.code), inArray(landers.productCode, t.launchScope.products), inArray(landers.type, t.launchScope.landerTypes)))
+      .where(and(eq(landers.marketCode, s.code), eq(landers.origin, "seed"), inArray(landers.productCode, t.launchScope.products), inArray(landers.type, t.launchScope.landerTypes)))
       .then((r) => r[0]?.n ?? 0);
 
   async function snapshot(db: Db) {
@@ -169,6 +169,31 @@ describe.runIf(target)("Task 3 fenced job", () => {
       const id = await createJob(db, clock, def, { marketCode: t.code });
       expect((await pump(db, def, id)).status).toBe("done");
       expect((await db.select({ s: markets.status }).from(markets).where(eq(markets.code, t.code)))[0]?.s).toBe("live");
+    },
+    LONG,
+  );
+
+  it(
+    "leaves a trap's synthetic source landers out of the launch scope (QA, ship 2: trap 9 ran first)",
+    async () => {
+      const db = await testDb();
+      await resetTask3(db, t.code);
+      const n = await inScope(db);
+      // What trap 9 leaves behind: a throwaway lander in the source market, same product and type.
+      const [src] = await db.select().from(landers).where(and(eq(landers.marketCode, s.code), eq(landers.origin, "seed"), inArray(landers.productCode, t.launchScope.products), inArray(landers.type, t.launchScope.landerTypes))).limit(1);
+      const slug = `t9-test${randomUUID().slice(0, 6)}-a`;
+      const synthetic = await insertLander(db, { marketCode: s.code, productCode: src!.productCode, type: src!.type, breedCode: null, slug, copy: { headline: "t9" }, at: SEED_EPOCH, origin: "synthetic" });
+      try {
+        const def = task3Job();
+        const id = await createJob(db, clock, def, { marketCode: t.code });
+        expect((await pump(db, def, id)).status).toBe("done");
+        expect((await db.select({ s: markets.status }).from(markets).where(eq(markets.code, t.code)))[0]?.s).toBe("live");
+        expect((await snapshot(db)).landers).toHaveLength(n);
+        expect((await runTask3ByHand(db, clock, t.code)).pages).toHaveLength(n);
+      } finally {
+        await db.delete(copyBlocks).where(eq(copyBlocks.landerId, synthetic.id));
+        await db.delete(landers).where(eq(landers.id, synthetic.id));
+      }
     },
     LONG,
   );

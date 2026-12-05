@@ -64,11 +64,11 @@ export async function insertCatalogue(db: Db, at: Date, cfgs: MarketConfig[]) {
 
 export async function insertLander(
   db: Db,
-  l: { marketCode: string; productCode: string; type: string; breedCode: string | null; slug: string; copy: Record<string, string>; at: Date; sourceLanderId?: string | null; jobId?: string | null },
+  l: { marketCode: string; productCode: string; type: string; breedCode: string | null; slug: string; copy: Record<string, string>; at: Date; sourceLanderId?: string | null; jobId?: string | null; origin?: "seed" | "synthetic" | "real" },
 ) {
   const [row] = await db
     .insert(landers)
-    .values({ marketCode: l.marketCode, productCode: l.productCode, type: l.type, breedCode: l.breedCode, slug: l.slug, sourceLanderId: l.sourceLanderId ?? null, jobId: l.jobId ?? null, createdAt: l.at, updatedAt: l.at })
+    .values({ marketCode: l.marketCode, productCode: l.productCode, type: l.type, breedCode: l.breedCode, slug: l.slug, sourceLanderId: l.sourceLanderId ?? null, jobId: l.jobId ?? null, origin: l.origin ?? "seed", createdAt: l.at, updatedAt: l.at })
     .returning();
   if (!row) throw new Error("lander insert failed");
   await db.insert(copyBlocks).values(

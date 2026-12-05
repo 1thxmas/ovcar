@@ -71,7 +71,7 @@ export async function runTask3ByHand(db: Db, clock: Clock, marketCode: string, p
   const src = await db
     .select()
     .from(landers)
-    .where(and(eq(landers.marketCode, s.code), inArray(landers.productCode, t.launchScope.products), inArray(landers.type, t.launchScope.landerTypes)))
+    .where(and(eq(landers.marketCode, s.code), eq(landers.origin, "seed"), inArray(landers.productCode, t.launchScope.products), inArray(landers.type, t.launchScope.landerTypes)))
     .orderBy(asc(landers.slug));
   const srcFunnels = new Map(
     (

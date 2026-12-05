@@ -105,6 +105,7 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 - D71 Tool screens never use Tailwind's `grid` class: the kit's unlayered 12-column `.grid` overrides it. They use `[display:grid]`; fact lists use `dl.facts`.
 - D72 Task 2 runs both arms in one POST; each arm's button reveals its half of the same run.
 - D73 /rentgen: marketer vs Rentgen is client state; ?m= picks the account, ?ad= opens the ad's days. AT has no Meta rows by design (D39 covers CH only) and says so.
+- D74 Landers carry origin (seed | synthetic | real). Trap 9 writes its throwaway landers as synthetic; the Task 3 scope (fenced and by hand) reads seed only. Found by ship-2 QA: after "Poženi vse" the trap landers leaked into the Italy launch and its audit failed.
 
 ## Risks
 - R1 Design gate as a Stop hook fires on `/`, whose brief-mandated first screen (hero plus start of message 1) breaks the skill's hero-alone rule. Plan: waivers with the brief as reason, max 5; stop and report if it blocks beyond rounds.

@@ -29,7 +29,7 @@ export const trap: TrapDef = {
     const tag = `t9-${hash(ctx.simRunId).slice(0, 10)}`;
     const copy = Object.fromEntries((await ctx.db.select().from(copyBlocks).where(eq(copyBlocks.landerId, f.landerId))).map((b) => [b.key, b.text]));
     const lander = (suffix: string) =>
-      insertLander(ctx.db, { marketCode: f.marketCode, productCode: f.productCode, type: "TSL", breedCode: null, slug: `${tag}-${suffix}`, copy, at: SEED_EPOCH });
+      insertLander(ctx.db, { marketCode: f.marketCode, productCode: f.productCode, type: "TSL", breedCode: null, slug: `${tag}-${suffix}`, copy, at: SEED_EPOCH, origin: "synthetic" });
     const [a, b] = [await lander("a"), await lander("b")];
 
     const runArm = async (arm: Arm): Promise<ArmResult> => {

@@ -115,6 +115,8 @@ export const landers = pgTable(
     slug: text("slug").notNull(),
     sourceLanderId: uuid("source_lander_id"),
     jobId: uuid("job_id"),
+    // synthetic: a trap's throwaway lander (trap 9); never in a launch scope or a report
+    origin: originEnum("origin").notNull().default("seed"),
     createdAt: ts("created_at").notNull(),
     updatedAt: ts("updated_at").notNull(),
   },

@@ -152,7 +152,7 @@ export function task3Job(provider: TranslationProvider = fixtureTranslationProvi
         const src = await db
           .select()
           .from(landers)
-          .where(and(eq(landers.marketCode, d.sourceCode), inArray(landers.productCode, d.products), inArray(landers.type, d.types)))
+          .where(and(eq(landers.marketCode, d.sourceCode), eq(landers.origin, "seed"), inArray(landers.productCode, d.products), inArray(landers.type, d.types)))
           .orderBy(asc(landers.slug));
         if (src.length === 0) throw new Error(`no ${d.sourceCode} landers in scope`);
         const blocks = await db.select().from(copyBlocks).where(inArray(copyBlocks.landerId, src.map((l) => l.id)));

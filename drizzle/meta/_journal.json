@@ -15,6 +15,13 @@
       "when": 1796425753095,
       "tag": "0001_smooth_maverick",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796478673083,
+      "tag": "0002_cynical_scarlet_witch",
+      "breakpoints": true
     }
   ]
 }
