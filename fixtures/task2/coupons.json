@@ -1,0 +1,9 @@
+[
+  {
+    "code": "WILLKOMMEN15",
+    "rule": "new_customer_only",
+    "type": "percent",
+    "valueBp": 1500,
+    "validFromDaysBeforeSeed": 21
+  }
+]

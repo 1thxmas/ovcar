@@ -1,0 +1,30 @@
+[
+  {
+    "id": "lena",
+    "role": "prospect",
+    "firstName": "Lena",
+    "email": "Lena.Berger@kunden.example",
+    "history": { "paidOrders": 0, "refunded": 0 }
+  },
+  {
+    "id": "jonas",
+    "role": "rebuyer",
+    "firstName": "Jonas",
+    "email": "jonas.weber@kunden.example",
+    "history": { "paidOrders": 2, "refunded": 0 }
+  },
+  {
+    "id": "mia",
+    "role": "t1_buyer",
+    "firstName": "Mia",
+    "email": "mia.schulz@kunden.example",
+    "history": { "paidOrders": 0, "refunded": 0 }
+  },
+  {
+    "id": "paul",
+    "role": "refunded_only",
+    "firstName": "Paul",
+    "email": "paul.fischer@kunden.example",
+    "history": { "paidOrders": 1, "refunded": 1 }
+  }
+]

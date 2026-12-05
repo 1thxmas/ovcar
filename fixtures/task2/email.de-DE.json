@@ -1,0 +1,11 @@
+{
+  "subject": "{{first_name}}, Gelenk-Fit für aktive Hunde",
+  "preheader": "Ein Pulver über das Futter, für jeden Spaziergang.",
+  "greeting": "Hallo {{first_name}},",
+  "body": [
+    "Gelenk-Fit ist ein Pulver über das Futter. Es unterstützt bewegliche Gelenke bei Hunden, die gern laufen, springen und spielen.",
+    "Eine Dose reicht für einen Monat und kostet {{price:JF:1}}."
+  ],
+  "coupon": "Für deine erste Bestellung: {{coupon:value}} Rabatt mit dem Code {{coupon:code}}.",
+  "cta": "Gelenk-Fit ansehen"
+}
