@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
  */
 const buckets = new Map<string, { tokens: number; at: number }>();
 /** Per route group, so a Task 1 job's step calls never use up the traps' budget. Refill: capacity a minute. */
-const CAPACITY = { traps: 45, task1: 60, checkout: 20, admin: 20 } as const;
+const CAPACITY = { traps: 45, task1: 60, task2: 20, checkout: 20, admin: 20 } as const;
 export type Group = keyof typeof CAPACITY;
 
 export function clientKey(req: Request, now: Date): string {
