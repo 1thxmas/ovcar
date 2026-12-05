@@ -80,6 +80,9 @@ export async function placeOrder(
         await tx.insert(customers).values({ emailNorm: email, origin: deps.origin }).onConflictDoNothing({ target: customers.emailNorm });
         // Row lock: a second order for the same email waits here and then sees this one's status.
         [customer] = await tx.select().from(customers).where(eq(customers.emailNorm, email)).for("update");
+        // A double submit waited on that lock: once the first one committed, its order is the answer.
+        const [done] = await tx.select({ id: orders.id }).from(orders).where(eq(orders.idempotencyKey, input.key));
+        if (done) throw new Replay();
       }
       const [cart] = await tx
         .insert(carts)
