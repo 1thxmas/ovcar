@@ -143,7 +143,7 @@ export function parseClickView(stream: unknown): Map<string, GoogleClickAd> {
   const out = new Map<string, GoogleClickAd>();
   for (const b of GoogleClickStream.parse(stream)) {
     for (const r of b.results ?? []) {
-      const [, adGroupId, adId] = /~?(\d+)~(\d+)$/.exec(r.clickView.adGroupAd.split("/").at(-1)!)!;
+      const [, adGroupId, adId] = /^(\d+)~(\d+)$/.exec(r.clickView.adGroupAd.split("/").at(-1)!)!;
       if (!adId || adGroupId !== r.adGroup.id) throw new Error(`google: click ${r.clickView.gclid} ad group mismatch`);
       out.set(r.clickView.gclid, { adId, adsetId: r.adGroup.id, campaignId: r.campaign.id, date: r.segments.date });
     }

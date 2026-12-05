@@ -10,6 +10,8 @@ import { resolveFunnel } from "./routing";
 export const handleGo: Handler = async (req, deps, params) => {
   const slot = await resolveFunnel(deps, params.funnel ?? "");
   if (!slot) return new Response("Unknown funnel", { status: 404 });
+  // A draft market takes no real clicks before its audit passes (code review SL3); the audit's own probe is synthetic.
+  if (slot.marketStatus !== "live" && deps.origin === "real") return new Response("Unknown funnel", { status: 404 });
   const c = await captureClick(req, deps, {
     marketCode: slot.marketCode,
     funnelSlug: slot.funnelSlug,

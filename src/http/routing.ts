@@ -7,6 +7,7 @@ export interface ResolvedSlot {
   marketCode: string;
   slotVersionId: string;
   landerId: string | null;
+  marketStatus: string;
   /** Path the visitor lands on: the lander's market path, or the app path of a target slot. */
   path: string;
 }
@@ -22,6 +23,7 @@ export async function resolveFunnel(deps: Deps, slug: string): Promise<ResolvedS
       targetPath: slotVersions.targetPath,
       landerSlug: landers.slug,
       pathPrefix: markets.pathPrefix,
+      marketStatus: markets.status,
     })
     .from(funnels)
     .innerJoin(streams, eq(streams.funnelSlug, funnels.slug))
@@ -33,5 +35,5 @@ export async function resolveFunnel(deps: Deps, slug: string): Promise<ResolvedS
     .limit(1);
   if (!row) return null;
   const path = row.targetPath ?? `${row.pathPrefix}/${row.landerSlug}`;
-  return { funnelSlug: row.funnelSlug, marketCode: row.marketCode, slotVersionId: row.slotVersionId, landerId: row.landerId, path };
+  return { funnelSlug: row.funnelSlug, marketCode: row.marketCode, slotVersionId: row.slotVersionId, landerId: row.landerId, marketStatus: row.marketStatus, path };
 }

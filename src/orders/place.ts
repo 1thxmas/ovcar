@@ -64,6 +64,8 @@ export async function placeOrder(
   if (existing) return { ...toResult(existing), replayed: true };
   const market = await marketByPrefix(deps.db, `/${input.m}`);
   if (!market) return { error: "unknown market" };
+  // A draft market (Task 3 before its audit passes) takes only synthetic orders, never a visitor's.
+  if (market.status !== "live" && deps.origin === "real") return { error: "market not live" };
   const now = deps.clock.now();
   const price = (await currentPrices(deps.db, market.code, input.p, now)).find((x) => x.pack === input.pk);
   if (!price) return { error: "no price for this product and pack" };
@@ -73,7 +75,7 @@ export async function placeOrder(
     if (!b) return { error: "unknown buyer" };
     email = normEmail(b.email);
   }
-  const a = await attribute(deps, { tokenClickId: verify(deps.secret, "click", input.ovc), visitorId });
+  const a = await attribute(deps, { tokenClickId: verify(deps.secret, "click", input.ovc), visitorId, marketCode: market.code });
   const subtotal = price.minor;
   const tag = { origin: deps.origin, simRunId: deps.simRunId };
 

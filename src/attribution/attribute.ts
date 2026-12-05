@@ -26,21 +26,23 @@ export function levelOf(c: ClickRow): AttributionLevel {
  * paid one (a return visit straight to the lander), the vault still knows whose click it was, so the
  * visitor behind the cookie, or else behind the token, is looked up for their last paid click.
  */
-export async function attribute(deps: Deps, input: { tokenClickId: string | null; visitorId: string | null }): Promise<Attribution> {
+export async function attribute(deps: Deps, input: { tokenClickId: string | null; visitorId: string | null; marketCode?: string }): Promise<Attribution> {
+  // A click only counts for an order in its own market (code review SL3: a CH order was credited to a DE ad).
+  const sameMarket = (c: { marketCode: string }) => !input.marketCode || c.marketCode === input.marketCode;
   let tokenVisitorId: string | null = null;
   if (input.tokenClickId) {
     const [c] = await deps.db.select().from(clicks).where(eq(clicks.id, input.tokenClickId));
-    if (c && deps.clock.now().getTime() - c.ts.getTime() <= ATTRIBUTION_WINDOW_MS && levelOf(c) !== "none")
+    if (c && sameMarket(c) && deps.clock.now().getTime() - c.ts.getTime() <= ATTRIBUTION_WINDOW_MS && levelOf(c) !== "none")
       return { clickId: c.id, reason: "click_token", level: levelOf(c) };
     tokenVisitorId = c?.visitorId ?? null;
   }
   if (input.visitorId) {
     const c = await latestPaidClick(deps, input.visitorId);
-    if (c) return { clickId: c.id, reason: "visitor_cookie", level: levelOf(c) };
+    if (c && sameMarket(c)) return { clickId: c.id, reason: "visitor_cookie", level: levelOf(c) };
   }
   if (tokenVisitorId && tokenVisitorId !== input.visitorId) {
     const c = await latestPaidClick(deps, tokenVisitorId);
-    if (c) return { clickId: c.id, reason: "click_token", level: levelOf(c) };
+    if (c && sameMarket(c)) return { clickId: c.id, reason: "click_token", level: levelOf(c) };
   }
   return { clickId: null, reason: "none", level: "none" };
 }
