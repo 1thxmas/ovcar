@@ -1,10 +1,13 @@
 {
   "claims": {
     "de": ["heil", "kurier", "verhinder", "vorbeug", "behandl", "therap", "linder", "schmerz", "arthros", "arthritis", "krank", "entzünd", "diagnos", "medikament", "arznei", "prävent", "symptom", "beschwerde"],
-    "it": ["guari", "curativ", "prevenir", "previen", "trattament", "terapi", "dolor", "artros", "artrit", "malatti", "infiamm", "diagnos", "farmac", "sintom"]
+    "it": ["guari", "curativ", "prevenir", "previen", "trattament", "terapi", "dolor", "artros", "artrit", "malatti", "infiamm", "diagnos", "farmac", "sintom", "allevi", "lenir", "lenisc", "rimedi", "curar"]
   },
   "stopwords": {
     "de": ["und", "der", "die", "das", "mit", "für", "nicht", "ist", "ein", "eine", "dein", "deine", "jeden", "auch"],
     "it": ["il", "della", "per", "con", "che", "una", "sono", "del", "alla", "nel", "gli", "questo", "tuo", "anche"]
+  },
+  "letters": {
+    "de": ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"]
   }
 }

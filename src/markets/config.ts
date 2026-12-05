@@ -20,11 +20,23 @@ export const MarketConfig = z.object({
   klaviyoListId: z.string().min(1),
   accountTimezone: z.string().min(1),
   legal: z.object({ impressum: LegalPage, datenschutz: LegalPage, agb: LegalPage }),
-  derivesCopyFrom: z.object({ market: z.string(), transform: z.string() }).nullable(),
+  /**
+   * Where the market's copy comes from: null for the source market; a locale transform of another
+   * market's copy (same language, brief §8); or a translation of its live landers through the pipeline.
+   */
+  derivesCopyFrom: z
+    .union([z.object({ market: z.string(), transform: z.string() }).strict(), z.object({ market: z.string(), translate: z.literal(true) }).strict()])
+    .nullable(),
   launchScope: z.object({ products: z.array(z.string()).min(1), landerTypes: z.array(z.string()).min(1) }),
   prices: z.record(z.string(), z.record(z.string().regex(/^\d+$/), z.number().int().positive())),
 });
 export type MarketConfig = z.infer<typeof MarketConfig>;
+
+/** The locale transform a derived market applies, or null (source market, or a translated market). */
+export const transformOf = (c: MarketConfig): string | null => (c.derivesCopyFrom && "transform" in c.derivesCopyFrom ? c.derivesCopyFrom.transform : null);
+
+/** The market a translated market translates its landers from, or null. */
+export const translatesFrom = (c: MarketConfig): string | null => (c.derivesCopyFrom && "translate" in c.derivesCopyFrom ? c.derivesCopyFrom.market : null);
 
 export const ProductConfig = z.array(z.object({ code: z.string().regex(/^[A-Z]{2}$/), name: z.string(), claimArea: z.string() }));
 export type ProductConfig = z.infer<typeof ProductConfig>;

@@ -5,7 +5,7 @@ import { auditMarketLanders } from "@/audit/lander";
 import { recordMarketAudit } from "@/audit/golive";
 import { VirtualClock } from "@/domain/clock";
 import { transformCopy } from "@/landers/locale";
-import { loadMarketConfigs, type MarketConfig } from "@/markets/config";
+import { loadMarketConfigs, transformOf, type MarketConfig } from "@/markets/config";
 import { simulate } from "@/sim/simulate";
 import { seedBreedLanders } from "./landers";
 import { seedTask2 } from "./task2";
@@ -34,7 +34,10 @@ export async function seedAll(db: Db, opts: SeedOpts): Promise<"seeded" | "curre
   if (!source) throw new Error("no source market");
   for (const m of seeded) {
     const copy = Object.fromEntries(
-      Object.entries(generic.JF ?? {}).map(([k, v]) => [k, m.derivesCopyFrom ? transformCopy(v, m.derivesCopyFrom.transform) : v]),
+      Object.entries(generic.JF ?? {}).map(([k, v]) => {
+        const t = transformOf(m);
+        return [k, t ? transformCopy(v, t) : v];
+      }),
     );
     const lander = await insertLander(db, { marketCode: m.code, productCode: "JF", type: "TSL", breedCode: null, slug: GENERIC_SLUG, copy, at });
     await insertFunnel(db, { slug: `${m.pathPrefix.slice(1)}-jf`, marketCode: m.code, productCode: "JF", landerId: lander.id, at });

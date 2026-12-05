@@ -123,7 +123,7 @@ const CHECKS: Record<CheckId, (i: AuditInput) => CheckResult> = {
   source_residue(i) {
     const text = visibleText(i.html);
     const hits = i.residue.patterns.flatMap((p) => [...text.matchAll(new RegExp(p, "gu"))].map((m) => m[0]));
-    if (hits.length) return result("source_residue", false, `source-locale residue left by the transform: ${[...new Set(hits)].join(", ")}`);
+    if (hits.length) return result("source_residue", false, `source-locale residue: ${[...new Set(hits)].join(", ")}`);
     const words = new Set(text.toLowerCase().split(/[^\p{L}]+/u));
     const foreign = i.residue.foreignWords.filter((w) => words.has(w));
     if (foreign.length >= 3) return result("source_residue", false, `copy in another language: ${foreign.join(", ")}`);

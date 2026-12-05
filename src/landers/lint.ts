@@ -3,10 +3,12 @@ import fs from "node:fs";
 import { z } from "zod";
 import { loadProducts } from "@/markets/config";
 
-/** Per-language claim stems and stopwords live in config/copy-lint.json, never in code. */
+/** Per-language claim stems, stopwords and letters live in config/copy-lint.json, never in code. */
 const LintConfig = z.object({
   claims: z.record(z.string(), z.array(z.string().min(3))),
   stopwords: z.record(z.string(), z.array(z.string().min(2))),
+  /** Letters a language writes that no other language's copy holds: the residue of a translation. */
+  letters: z.record(z.string(), z.array(z.string().length(1))).default({}),
 });
 export type LintConfig = z.infer<typeof LintConfig>;
 
