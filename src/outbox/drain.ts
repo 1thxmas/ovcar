@@ -33,6 +33,13 @@ export async function drainOutbox(
   for (const row of rows) {
     const send = senders[row.destination];
     const f = fetchers[row.destination];
+    // Claim the row first: of two concurrent drains (a double submit), only one sends it.
+    const [claimed] = await db
+      .update(outbox)
+      .set({ status: "sending" })
+      .where(and(eq(outbox.id, row.id), eq(outbox.status, "pending"), eq(outbox.attempts, row.attempts)))
+      .returning({ id: outbox.id });
+    if (!claimed) continue;
     try {
       if (!send || !f) throw new Error(`no sender for ${row.destination}`);
       const response = await send(row, f);

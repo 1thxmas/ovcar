@@ -16,7 +16,7 @@ const get = (path: string, init?: RequestInit) => fetch(`${BASE}${path}`, { redi
 const health = await (await get("/api/health")).json();
 check("health", health.ok === true, JSON.stringify(health.seed));
 
-for (const path of ["/", "/kanal", "/kanal/1?arm=hand", "/pasti"]) {
+for (const path of ["/", "/kanal", "/kanal/1?arm=hand", "/kanal/2", "/kanal/3", "/pasti", "/rentgen", "/prva-dva-tedna"]) {
   const r = await get(path);
   check(`GET ${path}`, r.status === 200, String(r.status));
 }
@@ -39,6 +39,15 @@ const post = () => fetch(`${BASE}/api/checkout`, { method: "POST", headers: { "c
 const [o1, o2] = await Promise.all([post(), post()]);
 check("order attributed to the ad by the token", o1.attribution?.level === "ad" && o1.attribution?.reason === "click_token", JSON.stringify(o1.attribution));
 check("a double submit pays once", o1.orderId === o2.orderId);
+check("checkout returns the pixel stub's parameters", typeof o1.pixel === "string" && /eid=/.test(o1.pixel), String(o1.pixel));
+const sink = await (await fetch(`${BASE}/api/mock/pixel`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: o1.pixel })).json();
+check("pixel and CAPI dedup on one event_id", sink.entry?.received?.server === 1 && sink.entry?.received?.browser === 1 && sink.entry?.deduplicated === 1, JSON.stringify(sink.entry?.received));
+
+const rejected = await fetch(`${BASE}/api/checkout`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, key: `smoke-${crypto.randomUUID()}`, buyer: "jonas", coupon: "WILLKOMMEN15" }) });
+check("a rebuyer's coupon is rejected with its reason", rejected.status === 422 && (await rejected.json()).coupon?.reason === "not_new_customer");
+
+const rg = await (await get("/api/rentgen")).json();
+check("Rentgen splits the gap three ways", rg.store?.gap === rg.store?.viewThrough + rg.store?.evidenceWithoutClickId + rg.store?.unobservable && rg.store?.gap > 0, JSON.stringify(rg.store));
 
 const trap = await (await fetch(`${BASE}/api/traps/3/run`, { method: "POST" })).json();
 check("trap 3 runs both arms as predicted", trap.byHand?.asExpected === true && trap.fenced?.asExpected === true, `${trap.byHand?.outcome} / ${trap.fenced?.outcome}`);

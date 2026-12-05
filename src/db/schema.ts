@@ -414,7 +414,7 @@ export const outbox = pgTable(
     kind: text("kind").notNull(), // profile_upsert | placed_order | purchase
     payload: jsonb("payload").notNull(),
     dedupKey: text("dedup_key").notNull().unique(),
-    status: text("status").notNull().default("pending"), // pending | sent | failed
+    status: text("status").notNull().default("pending"), // pending | sending (claimed by one drain) | sent | failed
     attempts: integer("attempts").notNull().default(0),
     response: jsonb("response"),
     createdAt: ts("created_at").notNull(),

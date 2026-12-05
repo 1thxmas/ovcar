@@ -45,6 +45,21 @@ describe("Klaviyo adapter and mock", () => {
     expect(await named()).toHaveLength(2);
   });
 
+  it("two concurrent drains send a row once (a double submit drains twice)", async () => {
+    const { db, deps, simRunId, mock } = await setup();
+    const email = `race@${simRunId}.kunden.example`;
+    const [row] = await db
+      .insert(outbox)
+      .values({ destination: "klaviyo", kind: "profile_upsert", payload: { method: "POST", path: "/api/profile-import", body: { data: { type: "profile", attributes: { email, properties: { customer_status: "prospect" } } } } }, dedupKey: `${simRunId}:race`, createdAt: deps.clock.now(), origin: "synthetic", simRunId })
+      .returning({ id: outbox.id });
+    let calls = 0;
+    const slow: Fetcher = async (req) => { calls++; await new Promise((r) => setTimeout(r, 30)); return mock(req); };
+    const [a, b] = await Promise.all([drainOutbox(db, deps.clock, { klaviyo: slow }, { ids: [row!.id] }), drainOutbox(db, deps.clock, { klaviyo: slow }, { ids: [row!.id] })]);
+    expect([a.sent + b.sent, calls]).toEqual([1, 1]);
+    const [after] = await db.select().from(outbox).where(eq(outbox.id, row!.id));
+    expect([after?.status, after?.attempts]).toEqual(["sent", 1]);
+  });
+
   it("drain sends a row once and retries a failing send", async () => {
     const { db, deps, simRunId, mock } = await setup();
     const email = `drain@${simRunId}.kunden.example`;
