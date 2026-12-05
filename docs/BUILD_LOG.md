@@ -177,3 +177,9 @@ by hand (DE pages, translated text only, computed, never persisted): 26/26 pages
   click_to_order    26 pages  gelenk-fit: order market DE; CAPI dataset 920000000000001; Klaviyo list KL-DE-01; click recorded for another lander
   ad_names          26 pages  gelenk-fit: "DE: JF - TSL - ALL - S001 - H01 - OV - V1" names DE/JF/TSL/ALL, lander is IT/JF/TSL/ALL
 ```
+
+## SL2 design gate (`/` at `next start` :3000)
+- The container restart removed `.taste-skill/build.json`; a new round was opened with the SL1 arguments (`--primary "Pokaži mi · 90 s"`). Waivers unchanged (2 of 5).
+- Round 1: FAIL 1, neighbour at 390: with buttons on all three channel messages, #kanal ended 108px into a screen and showed the #pasti heading.
+- Round 2: FAIL 1, screen-height: #kanal with the kit's `g2m` split (head on one phone screen, channel on the next) measured 2.04 screens.
+- Round 3: GATE: PASS after phone-only message padding (#kanal 1688px = 2 × 844 at 390). 14 WARN, non-blocking.

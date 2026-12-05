@@ -39,7 +39,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" id="kanal" aria-labelledby="kanal-h">
+        <section className="section g2m" id="kanal" aria-labelledby="kanal-h">
           <div className="wrap grid home-split">
             <div className="span-5 section-head">
               <h2 id="kanal-h">{sl.channel.title} {sl.channel.name}</h2>

@@ -78,6 +78,7 @@
 .hero.home-hero .chan__msg { padding: var(--s-3) var(--s-4); }
 /* #kanal: the channel at reading size, so the section is filled by the work it shows */
 #kanal .chan__msg { padding: var(--s-5); }
+@media (max-width: 767px) { #kanal .chan__msg { padding: var(--s-4); } }
 #kanal .chan__text { font-size: var(--t-lead); }
 /* phone: the brief wants message 1 and both its buttons on the first screen at 390x664 */
 @media (max-width: 639px) {

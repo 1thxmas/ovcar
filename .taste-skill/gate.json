@@ -1,21 +1,30 @@
 {
- "start": "2026-12-04T20:48:45.734Z",
+ "start": "2026-12-05T02:04:39.033Z",
  "round": 2,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-04T20:50:01.663Z",
+   "at": "2026-12-05T02:05:53.582Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 7,
+   "fails": 1,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-04T20:51:58.888Z",
+   "at": "2026-12-05T02:05:55.613Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 1,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-05T02:07:28.438Z",
    "mode": "manual",
    "status": "fail",
    "fails": 1,
@@ -24,7 +33,7 @@
    "stopHookActive": false
   },
   {
-   "at": "2026-12-04T20:53:36.906Z",
+   "at": "2026-12-05T02:09:39.310Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
@@ -40,17 +49,17 @@
   "root": null,
   "kind": "software",
   "category": "internal tracking tool for marketing requests",
-  "primary": "Na roke: 25 landerjev",
+  "primary": "Pokaži mi · 90 s",
   "rounds": 3,
-  "start": "2026-12-04T20:48:45.734Z",
+  "start": "2026-12-05T02:04:39.033Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "e3c26554390995d4:66bcf2e7",
+ "roundKey": "4488f4f413f90325:66bcf2e7",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "1a4e265cdae9a0ac",
+ "fp": "359b82ce10646ed3",
  "page": "http://localhost:3000/",
  "found": {
   "fails": [
@@ -131,8 +140,8 @@
    },
    {
     "check": "copy-buttons",
-    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Na roke: 25 landerjev\"",
-    "msg": "\"Na roke: 25 landerjev\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Odpri pasti\")",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Pokaži mi · 90 s\"",
+    "msg": "\"Pokaži mi · 90 s\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Odpri pasti\")",
     "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
     "widths": [
      1440
@@ -152,21 +161,21 @@
    {
     "check": "section-gaps",
     "where": "main#top > section.hero.hero--centred / section#kanal",
-    "msg": "130px between these sections, -46% against the median 242px",
+    "msg": "130px between these sections, -34% against the median 198px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440
+     1440,
+     390
     ],
     "from": "consistency"
    },
    {
     "check": "section-gaps",
     "where": "section#kanal / section#pasti",
-    "msg": "uneven space at the edge of a band: 243px outside its edge, 17px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "msg": "uneven space at the edge of a band: 181px outside its edge, 17px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency"
    },
@@ -192,8 +201,8 @@
    },
    {
     "check": "action-repeat",
-    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"na roke: 25 landerjev\"",
-    "msg": "\"na roke: 25 landerjev\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"pokaži mi · 90 s\"",
+    "msg": "\"pokaži mi · 90 s\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
     "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
     "widths": [
      1440
@@ -207,16 +216,6 @@
     "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
     "widths": [
      1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#pasti / footer#contact",
-    "msg": "189px between these sections, +34% against the median 141px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     390
     ],
     "from": "consistency"
    },
@@ -242,7 +241,7 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 71,
+   "consistency": 72,
    "layout": 3
   }
  },
@@ -283,6 +282,6 @@
    "reason": "the h1 is fixed verbatim by the brief (58 characters, two sentences) and reads as three balanced lines at 1440"
   }
  ],
- "warnCount": 15,
- "at": "2026-12-04T20:53:36.907Z"
+ "warnCount": 14,
+ "at": "2026-12-05T02:09:39.310Z"
 }
