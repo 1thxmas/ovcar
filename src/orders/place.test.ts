@@ -125,7 +125,7 @@ describe("placeOrder with a new-customer coupon", () => {
     const [o] = await db.select().from(orders).where(eq(orders.id, r.orderId));
     const mine = () => db.select().from(outbox).where(eq(outbox.simRunId, deps.simRunId!));
     const before = await mine();
-    expect(before.map((x) => x.kind).sort()).toEqual(["placed_order", "profile_upsert"]);
+    expect(before.map((x) => x.kind).sort()).toEqual(["placed_order", "profile_upsert", "purchase"]);
     const c = { order: o!, market, emailNorm: email, origin: deps.origin, simRunId: deps.simRunId, now: deps.clock.now() };
     await onOrderPaid(db, c);
     await db.transaction((tx) => onOrderPaid(tx, c));
