@@ -176,6 +176,7 @@ export const sl = {
     anonymous: "brez kupca",
     coupon: "Koda za popust",
     noCoupon: "brez kode",
+    boughtNow: "kupila v tem obisku",
     roles: { prospect: "še ni kupila", rebuyer: "stalna stranka", t1_buyer: "kupila po izvozu seznama", refunded_only: "edino naročilo vrnjeno" } as Record<string, string>,
     couponReasons: {
       ok: "koda velja",
@@ -233,7 +234,7 @@ export const sl = {
     noStatus: "brez statusa",
     couponHidden: "Blok s kodo je skrit.",
     segmentH: "Segment v Klaviyu",
-    segmentOnce: (first: boolean, second: boolean) => `Dva klica, en segment: prvi ga ${first ? "ustvari" : "najde"}, drugi ga ${second ? "ustvari" : "najde"}.`,
+    segmentOnce: (first: boolean, second: boolean) => (!first && !second ? "Dva klica, en segment: obstaja že od prejšnjega zagona, oba ga najdeta." : `Dva klica, en segment: prvi ga ${first ? "ustvari" : "najde"}, drugi ga ${second ? "ustvari" : "najde"}.`),
     statuses: { prospect: "še ni kupila", first_time: "nova stranka", rebuyer: "stalna stranka" } as Record<string, string>,
     attemptsH: "Poskusi s kodo",
     cols: { t: "Trenutek", buyer: "Kupec", before: "Status prej", fenced: "Z ograjo", hand: "Na roke" },

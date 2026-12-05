@@ -31,6 +31,8 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
   // "Try again as the same buyer": a new payment in the same visit. Attempt 0 keeps the original key, so a
   // reload and a second press still replay the same order; each retry gets its own key, the visit stays.
   const [attempt, setAttempt] = useState(0);
+  // Buyers who paid in this visit: their label in the list follows, so a retry does not still say "not bought yet".
+  const [boughtNow, setBoughtNow] = useState<string[]>([]);
   const fmt = (minor: number, currency: string) => new Intl.NumberFormat(props.locale, { style: "currency", currency }).format(minor / 100);
   async function pay() {
     setState("paying");
@@ -50,6 +52,7 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
       const p = (await r.json()) as Paid;
       // The browser half of the dedup: the stub posts the same event_id and value to the mock pixel sink.
       if (p.pixel) void fetch("/api/mock/pixel", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: p.pixel }).catch(() => {});
+      if (buyer) setBoughtNow((b) => (b.includes(buyer) ? b : [...b, buyer]));
       setPaid(p);
       setState("idle");
     } catch {
@@ -80,10 +83,14 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
             </p>
           )}
           <a href={props.myClick}>{sl.checkout.myClick}</a>
-          <p className="checkout__note">{sl.checkout.retryNote}</p>
-          <Button variant="secondary" onClick={() => { setPaid(null); setAttempt((n) => n + 1); }}>
-            {sl.checkout.retry}
-          </Button>
+          {buyer && (
+            <>
+              <p className="checkout__note">{sl.checkout.retryNote}</p>
+              <Button variant="secondary" onClick={() => { setPaid(null); setAttempt((n) => n + 1); }}>
+                {sl.checkout.retry}
+              </Button>
+            </>
+          )}
         </div>
       </>
     );
@@ -95,7 +102,7 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
           {sl.checkout.buyer}
           <select value={buyer} onChange={(e) => setBuyer(e.target.value)}>
             <option value="">{sl.checkout.anonymous}</option>
-            {props.buyers.map((b) => <option key={b.id} value={b.id}>{b.firstName}: {sl.checkout.roles[b.role] ?? b.role}</option>)}
+            {props.buyers.map((b) => <option key={b.id} value={b.id}>{b.firstName}: {boughtNow.includes(b.id) ? sl.checkout.boughtNow : (sl.checkout.roles[b.role] ?? b.role)}</option>)}
           </select>
         </label>
         <label>

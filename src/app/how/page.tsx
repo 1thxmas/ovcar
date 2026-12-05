@@ -3,7 +3,11 @@ import { repoUrl, SiteHeader, ToolFooter } from "@/components/shell";
 import { env } from "@/env";
 import { sl } from "@/messages/sl";
 
-export const metadata: Metadata = { title: `${sl.how.title} · ${sl.brand}` };
+export const metadata: Metadata = {
+  title: `${sl.how.title} · ${sl.brand}`,
+  description: sl.how.lead,
+  openGraph: { type: "article", siteName: sl.brand, locale: "sl_SI", title: `${sl.how.title} · ${sl.brand}`, description: sl.how.lead, url: "/how", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: sl.og.alt }] },
+};
 
 const t = sl.how;
 function Src({ path, label }: { path: string; label: string }) {
