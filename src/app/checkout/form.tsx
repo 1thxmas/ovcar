@@ -82,18 +82,22 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
         </div>
         <div className="checkout__ovcar" lang="sl">
           <h2>{sl.checkout.attribution}: {sl.checkout.level[paid.attribution.level] ?? paid.attribution.level}</h2>
-          <p>
-            {sl.checkout.reason}: {sl.checkout.reasons[paid.attribution.reason] ?? paid.attribution.reason}
-            {paid.attribution.clickId ? <> · {sl.checkout.clickId}: <code>{paid.attribution.clickId.slice(0, 8)}</code></> : null}
-          </p>
           {paid.coupon?.accepted && <p>{sl.checkout.discount}: {fmt(paid.coupon.discountMinor, paid.currency)} ({sl.checkout.couponReasons.ok})</p>}
           {paid.replayed && <p role="note"><strong>{sl.checkout.replayed}</strong></p>}
-          {paid.pixel && <p>{sl.checkout.pixel}</p>}
-          {paid.ad && (
+          {/* the answer is the heading; why, which click and which ad stay closed (voice.md rule 8) */}
+          <details className="more">
+            <summary>{"Podrobnosti" /* TODO sl: common.details */}</summary>
             <p>
-              {sl.checkout.ad}: <code>{paid.ad.adName ?? paid.ad.adId}</code>
+              {sl.checkout.reason}: {sl.checkout.reasons[paid.attribution.reason] ?? paid.attribution.reason}
+              {paid.attribution.clickId ? <> · {sl.checkout.clickId}: <code>{paid.attribution.clickId.slice(0, 8)}</code></> : null}
             </p>
-          )}
+            {paid.pixel && <p>{sl.checkout.pixel}</p>}
+            {paid.ad && (
+              <p>
+                {sl.checkout.ad}: <code>{paid.ad.adName ?? paid.ad.adId}</code>
+              </p>
+            )}
+          </details>
           <a href={props.myClick}>{sl.checkout.myClick}</a>
           {buyer && (
             <>

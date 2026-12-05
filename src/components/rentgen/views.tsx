@@ -65,8 +65,8 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <div role="group" aria-label={t.title} className="flex gap-2">
-          <Button variant={raw ? "secondary" : "primary"} size="sm" aria-pressed={!raw} onClick={() => setRaw(false)}>{t.view.marketer}</Button>
-          <Button variant={raw ? "primary" : "secondary"} size="sm" aria-pressed={raw} onClick={() => setRaw(true)} data-tour="rentgen-toggle">{t.view.rentgen}</Button>
+          <Button variant="secondary" size="sm" aria-pressed={!raw} onClick={() => setRaw(false)}>{t.view.marketer}</Button>
+          <Button variant="secondary" size="sm" aria-pressed={raw} onClick={() => setRaw(true)} data-tour="rentgen-toggle">{t.view.rentgen}</Button>
         </div>
         <p className="text-sm text-muted-foreground">{t.window}: {o.window.since} – {o.window.until} · {t.pulls}: {o.pulls.length}</p>
       </div>
@@ -102,14 +102,6 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
         </Section>
       ) : (
         <div className="flex flex-col gap-10" data-tour="rentgen-raw">
-          <Section id="zahteva" title={t.requestH} lead={t.requestLead}>
-            <pre className="whitespace-pre-wrap break-all border border-border bg-surface p-3 font-mono text-[13px] leading-6">
-              {`GET ${o.pulls.at(-1)?.request.path ?? ""}\n`}
-              {Object.entries(o.pulls.at(-1)?.request.params ?? {}).map(([k, v]) => `  ${k}=${v}\n`)}
-            </pre>
-            <p className="text-sm">{t.counted}: <code>{o.canonicalPurchaseAction}</code> · Graph {o.graphVersion} · {o.account.timezone}</p>
-          </Section>
-
           <Section id="vrzel" title={t.gapH} lead={t.gapLead}>
             <dl className="facts max-w-xl tabular-nums">
               <dt>{t.gap.platform}</dt><dd className="text-right">{num(s.platformPurchases)}</dd>
@@ -133,8 +125,7 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium">{c.campaignName}</span>
                     <Badge tone={c.mismatch ? "bad" : "ok"}>{c.mismatch ? t.value.flag : t.value.ok}</Badge>
-                    <span className="block w-full font-mono text-[12px] text-muted-foreground">{c.campaignId}</span>
-                  </div>
+                                      </div>
                   <div className="flex flex-col gap-1">
                     <p className="text-sm font-medium">{c.matched.days ? t.value.matchedOn(c.matched.days) : t.value.matchedH}</p>
                     {c.matched.days ? (
@@ -172,7 +163,7 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
                 <tbody className="tabular-nums">
                   {o.campaigns.map((c) => (
                     <tr key={c.campaignId} className="border-t border-border">
-                      <td>{c.campaignName} <Badge tone={c.mismatch ? "bad" : "ok"}>{c.mismatch ? t.value.flag : t.value.ok}</Badge><span className="block font-mono text-[12px] text-muted-foreground">{c.campaignId}</span></td>
+                      <td>{c.campaignName} <Badge tone={c.mismatch ? "bad" : "ok"}>{c.mismatch ? t.value.flag : t.value.ok}</Badge></td>
                       <td className="border-l border-border text-right text-muted-foreground">{money(c.spendMinor)}</td>
                       <td className="text-right text-muted-foreground">{money(c.reportedValueMinor)} ({num(c.reportedPurchases)})</td>
                       <td className="text-right text-muted-foreground">{money(c.storeValueMinor)} ({num(c.storeOrders)})</td>
@@ -223,6 +214,17 @@ export function RentgenViews({ o, detail }: { o: RentgenOverview; detail: Rentge
                 </tbody>
               </table>
             </Scroll>
+          </Section>
+          <Section id="zahteva" title={t.requestH} lead={t.requestLead}>
+            {/* the raw Graph request is for whoever checks the numbers; closed by default (voice.md rule 8) */}
+            <details className="more">
+              <summary>{"Podrobnosti" /* TODO sl: common.details */}</summary>
+              <pre className="whitespace-pre-wrap break-all border border-border bg-surface p-3 font-mono text-[13px] leading-6">
+                {`GET ${o.pulls.at(-1)?.request.path ?? ""}\n`}
+                {Object.entries(o.pulls.at(-1)?.request.params ?? {}).map(([k, v]) => `  ${k}=${v}\n`)}
+              </pre>
+              <p className="py-2 text-sm">{t.counted}: <code>{o.canonicalPurchaseAction}</code> · Graph {o.graphVersion} · {o.account.timezone}</p>
+            </details>
           </Section>
         </div>
       )}

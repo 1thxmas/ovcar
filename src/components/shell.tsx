@@ -22,8 +22,9 @@ const Arrow = () => (
 
 /** Plain <a> links on purpose: the kit's scripts initialise once per document load. */
 export function SiteHeader({ current }: { current?: string }) {
+  // the kit's motion.js marks the bar (data-m-nav) before React hydrates
   return (
-    <header className="nav nav--centre">
+    <header className="nav nav--centre" suppressHydrationWarning>
       <div className="wrap nav__bar">
         <a className="skip-link" href="#top">{sl.skip}</a>
         <a className="nav__logo" href="/"><span className="mark" data-mark="ring" aria-hidden="true" />{sl.brand}</a>

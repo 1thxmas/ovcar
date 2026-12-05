@@ -17,7 +17,7 @@ export default function Home() {
           rhythm space, buttons tonal, mark ring, ground sand · moment: line-carries-colour on #pasti */}
       <SiteHeader />
       <main id="top">
-        <section className="hero hero--centred home-hero" data-enter aria-labelledby="hero-h">
+        <section className="hero hero--centred home-hero" data-enter aria-labelledby="hero-h" suppressHydrationWarning>
           <div className="wrap">
             <div className="hero-text">
               <div className="hero__c">
@@ -39,7 +39,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section g2m" id="kanal" aria-labelledby="kanal-h">
+        <section className="section" id="kanal" aria-labelledby="kanal-h">
           <div className="wrap grid home-split">
             <div className="span-5 section-head">
               <h2 id="kanal-h">{sl.channel.title} {sl.channel.name}</h2>
@@ -55,7 +55,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section ground-inverse g2m" id="pasti" data-moment="line-carries-colour" data-moment-opts='{"from":"base"}' aria-labelledby="pasti-h">
+        <section className="section ground-inverse" id="pasti" data-moment="line-carries-colour" data-moment-opts='{"from":"base"}' aria-labelledby="pasti-h">
           <div className="wrap grid home-split">
             <div className="span-5 section-head">
               <h2 id="pasti-h">{sl.traps.teaserH}</h2>

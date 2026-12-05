@@ -55,8 +55,8 @@ export default function HowPage() {
             <p className="text-muted-foreground">{t.decisions.lead}</p>
             <dl className="flex flex-col border-t border-border">
               {t.decisions.items.map((d) => (
-                <div key={d.id} className="flex gap-4 border-b border-border py-3">
-                  <dt className="w-12 shrink-0 font-mono text-[13px]">{d.id}</dt>
+                <div key={d.id} className="flex gap-4 border-b border-border py-3" title={d.id}>
+                  <dt className="sr-only">{d.id}</dt>
                   <dd>{d.text}</dd>
                 </div>
               ))}
@@ -70,7 +70,7 @@ export default function HowPage() {
             <ul className="flex flex-col border-t border-border">
               {t.guarantees.rows.map((r) => (
                 <li key={r.what} className="flex flex-col gap-2 border-b border-border py-4">
-                  <span className="flex flex-wrap items-baseline justify-between gap-2"><b>{r.what}</b>{r.where.startsWith("/") ? <a className="link font-mono text-[13px]" href={r.where}>{r.where}</a> : <code className="text-[13px]">{r.where}</code>}</span>
+                  <span className="flex flex-wrap items-baseline justify-between gap-2"><b>{r.what}</b>{/* a screen link helps a marketer; a source path does not (voice.md rule 8) */}{r.where.startsWith("/") ? <a className="link text-[13px]" href={r.where}>{r.where}</a> : null}</span>
                   <span className="text-sm"><span className="text-bad">{t.guarantees.cols.hand}:</span> {r.hand}</span>
                   <span className="text-sm"><span className="text-ok">{t.guarantees.cols.fenced}:</span> {r.fenced}</span>
                 </li>

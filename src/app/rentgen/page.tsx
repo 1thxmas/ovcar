@@ -34,7 +34,7 @@ export default async function Rentgen({ searchParams }: { searchParams: Promise<
             <p className="t-lead max-w-[60ch]">{t.lead}</p>
             <nav aria-label={t.market} className="flex flex-wrap gap-2">
               {accounts.map((a) => (
-                <a key={a.id} href={`/rentgen?m=${a.m}`} className={`btn btn--sm min-h-11 ${a.m === current ? "btn--primary" : "btn--secondary"}`} aria-current={a.m === current ? "page" : undefined}>
+                <a key={a.id} href={`/rentgen?m=${a.m}`} className="btn btn--sm btn--secondary min-h-11" aria-current={a.m === current ? "page" : undefined}>
                   {a.marketCode} · {a.currency}
                 </a>
               ))}

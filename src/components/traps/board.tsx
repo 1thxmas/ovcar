@@ -6,7 +6,9 @@ import { Sheet } from "@/components/ui/sheet";
 import { sl } from "@/messages/sl";
 import type { ArmResult, TrapResult } from "@/traps/types";
 
-type State = { status: "idle" | "running" | "error"; result?: TrapResult; busy?: boolean };
+type State = { status: "idle" | "running" | "error"; result?: TrapResult; busy?: boolean; fresh?: boolean };
+const DETAILS = "Podrobnosti"; // TODO sl: common.details
+const JUST_RAN = "Pognano pravkar."; // TODO sl: traps.justRan
 const t = sl.traps;
 const CONCURRENCY = 3;
 
@@ -32,6 +34,9 @@ function ArmEvidence({ arm, label }: { arm: ArmResult; label: string }) {
     <section className="flex flex-col gap-3 border-t border-border pt-4">
       <h3 className="text-base font-medium">{label}: {t.outcome[arm.outcome]}</h3>
       <p className="text-sm text-muted-foreground">{arm.asExpected ? t.expected : t.unexpected}</p>
+      <details className="more">
+      <summary>{DETAILS}</summary>
+      <div className="flex flex-col gap-3 pb-2">
       <h4 className="text-sm font-medium">{t.facts}</h4>
       {/* a plain list, not a dl: the kit styles dl/dt/dd for its own pages */}
       <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
@@ -52,6 +57,8 @@ function ArmEvidence({ arm, label }: { arm: ArmResult; label: string }) {
       <ul className="flex flex-col gap-1 text-[13px]">
         {arm.rows.map((r) => <li key={r.table + r.id} className="break-all font-mono"><b>{r.table}</b> {r.summary}</li>)}
       </ul>
+      </div>
+      </details>
     </section>
   );
 }
@@ -72,7 +79,7 @@ export function TrapBoard({ traps }: { traps: { no: number; profile: string | nu
 
   const run = async (no: number) => {
     set(no, { status: "running", result: state[no]?.result });
-    try { set(no, { status: "idle", result: await runTrap(no) }); } catch (e) { setState((p) => ({ ...p, [no]: { status: "error", busy: (e as Error).message === "429", result: p[no]?.result } })); }
+    try { set(no, { status: "idle", result: await runTrap(no), fresh: true }); } catch (e) { setState((p) => ({ ...p, [no]: { status: "error", busy: (e as Error).message === "429", result: p[no]?.result } })); }
   };
   const runAll = async () => {
     const queue = traps.filter((x) => x.profile !== null).map((x) => x.no);
@@ -92,10 +99,10 @@ export function TrapBoard({ traps }: { traps: { no: number; profile: string | nu
           const s = state[no];
           return (
             <li key={no} id={`past-${no}`} className="[display:grid] gap-3 border-t border-border py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-              <div className="flex min-w-0 flex-col gap-2">
+              <div className="flex min-w-0 flex-col gap-2" aria-live="polite">
                 <p className="font-medium"><span className="font-mono text-sm text-muted-foreground">{no}. </span>{t.titles[no - 1]}</p>
                 {profile === null ? (
-                  <p className="font-mono text-[13px] text-muted-foreground">{t.later}</p>
+                  <p className="text-sm text-muted-foreground">{t.later}</p>
                 ) : s?.status === "error" || s?.result ? (
                   <>
                     {s.status === "error" && <p className="text-sm text-bad">{s.busy ? sl.states.busy : sl.states.stepFailed}</p>}
@@ -105,9 +112,11 @@ export function TrapBoard({ traps }: { traps: { no: number; profile: string | nu
                         <ArmBadge arm={s.result.fenced} label={sl.arms.fenced} />
                       </div>
                     )}
+                    {s.status === "running" && <p className="text-sm text-muted-foreground">{t.running}</p>}
+                    {s.status === "idle" && s.fresh && <p className="text-sm text-ok">{JUST_RAN}</p>}
                   </>
                 ) : (
-                  <p className="text-sm text-muted-foreground">{t.notRun}{profile !== "none" && <> · {t.profile}: <span className="font-mono">{profile}</span></>}</p>
+                  <p className="text-sm text-muted-foreground" title={profile !== "none" ? `${t.profile}: ${profile}` : undefined}>{s?.status === "running" ? t.running : t.notRun}</p>
                 )}
               </div>
               {profile !== null && (
@@ -128,10 +137,10 @@ export function TrapBoard({ traps }: { traps: { no: number; profile: string | nu
             <ArmEvidence arm={shown.byHand} label={sl.arms.byHand} />
             <ArmEvidence arm={shown.fenced} label={sl.arms.fenced} />
             {shown.flags.length > 0 && (
-              <section className="flex flex-col gap-2 border-t border-border pt-4">
-                <h3 className="text-base font-medium">{t.flags}</h3>
-                <ul className="flex flex-col gap-1 font-mono text-[13px]">{shown.flags.map((f, i) => <li key={i} className="break-all"><b>{f.kind}</b> {f.subject}</li>)}</ul>
-              </section>
+              <details className="more">
+                <summary>{t.flags}: {shown.flags.length}</summary>
+                <ul className="flex flex-col gap-1 pb-2 font-mono text-[13px]">{shown.flags.map((f, i) => <li key={i} className="break-all"><b>{f.kind}</b> {f.subject}</li>)}</ul>
+              </details>
             )}
           </div>
         )}

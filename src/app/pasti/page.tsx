@@ -16,7 +16,10 @@ export default function PastiPage() {
         <div className="wrap">
           <h1 className="t-h2">{sl.traps.title}</h1>
           <p className="t-lead mt-3 max-w-[60ch]">{sl.traps.lead}</p>
-          <p className="mt-2 mb-8 max-w-[60ch] text-sm text-muted-foreground">{sl.traps.origins}</p>
+          <details className="more mt-4 mb-8 max-w-[60ch]">
+            <summary>{"Podrobnosti" /* TODO sl: common.details */}</summary>
+            <p className="pb-3 text-sm text-muted-foreground">{sl.traps.origins}</p>
+          </details>
           <TrapBoard traps={traps} />
         </div>
       </main>

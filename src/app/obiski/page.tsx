@@ -40,29 +40,42 @@ export default async function Obiski({ searchParams }: { searchParams: Promise<{
           ) : (
             <>
               <p>{v.count(visits.length)}</p>
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-border-strong">
-                      {Object.values(v.cols).map((c) => (
-                        <th key={c} className="py-2 pr-4 font-medium">{c}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {visits.map((x, i) => (
-                      <tr key={i} className="border-b border-border">
-                        <td className="py-2 pr-4 tabular-nums">{when(x.at)}</td>
-                        <td className="py-2 pr-4 font-mono">{x.funnel ?? v.none}</td>
-                        <td className="py-2 pr-4">{x.referrerHost ?? v.none}</td>
-                        <td className="py-2 pr-4">{x.uaFamily ?? v.none}</td>
-                        <td className="py-2 pr-4 font-mono">{x.platformClickId ?? v.none}</td>
-                        <td className="py-2 pr-4">{x.order ? sl.checkout.level[x.order] : v.none}</td>
+              {/* the answer first: when, from where, did it buy; landing and click IDs behind Podrobnosti */}
+              <ul className="flex max-w-2xl flex-col">
+                {visits.map((x, i) => (
+                  <li key={i} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-border py-3 text-sm">
+                    <span className="tabular-nums">{when(x.at)}</span>
+                    <span className="text-muted-foreground">{x.referrerHost ?? v.none} · {x.uaFamily ?? v.none}</span>
+                    <span className="ml-auto font-medium">{x.order ? sl.checkout.level[x.order] : v.none}</span>
+                  </li>
+                ))}
+              </ul>
+              <details className="more">
+                <summary>{"Podrobnosti" /* TODO sl: common.details */}</summary>
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[640px] text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-border-strong">
+                        {Object.values(v.cols).map((c) => (
+                          <th key={c} className="py-2 pr-4 font-medium">{c}</th>
+                        ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      {visits.map((x, i) => (
+                        <tr key={i} className="border-b border-border">
+                          <td className="py-2 pr-4 tabular-nums">{when(x.at)}</td>
+                          <td className="py-2 pr-4 font-mono">{x.funnel ?? v.none}</td>
+                          <td className="py-2 pr-4">{x.referrerHost ?? v.none}</td>
+                          <td className="py-2 pr-4">{x.uaFamily ?? v.none}</td>
+                          <td className="py-2 pr-4 font-mono">{x.platformClickId ?? v.none}</td>
+                          <td className="py-2 pr-4">{x.order ? sl.checkout.level[x.order] : v.none}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </>
           )}
         </div>
