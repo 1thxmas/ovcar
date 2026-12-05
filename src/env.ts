@@ -12,6 +12,8 @@ const Env = z.object({
   ANTHROPIC_API_KEY: z.string().optional(),
   ANTHROPIC_MODEL: z.string().default("claude-sonnet-5-5"),
   META_INSIGHTS_MODE: z.enum(["mock", "live"]).default("mock"),
+  /** Graph API version the Insights pull and CAPI speak (and the mock Graph accepts). */
+  META_GRAPH_VERSION: z.string().regex(/^v\d+\.\d+$/).default("v26.0"),
   META_CAPI_MODE: z.enum(["mock", "test"]).default("mock"),
   KLAVIYO_MODE: z.enum(["mock", "live"]).default("mock"),
   EVENT_STORE: z.enum(["postgres", "clickhouse"]).default("postgres"),
