@@ -23,10 +23,10 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 
 ## Phases (ship line 2)
 - [x] SL2 contracts: migration 0001 (coupons, carts, coupon_attempts, outbox, mock_vendor, insights_snapshots), onOrderPaid hook, outbox drain with per-destination senders, Fetcher (in-process mocks), seed hooks
-- [ ] SL2-D Task 2 stack: customers in the order transaction, new_customer_only coupon, outbox → Klaviyo adapter + mock, segment, conditional email, by-hand CSV arm, report
-- [ ] SL2-E Task 3 stack: it.json + JF × 25 it-IT, translation pipeline (glossary, placeholders, residue, Italian claims lint), funnels/streams/ad names, market audit gates live, by-hand clone arm; config-only commit
-- [ ] SL2-F Meta lens: simulator lens, mock Graph (Insights wire format, several pulls a day), ingest (canonical purchase type, timezone, append-only), Rentgen data, CAPI builder + mock sink + pixel stub with shared event_id
-- [ ] SL2 main: /prva-dva-tedna, channel messages 2 and 3, Task 2/3 and Rentgen screens, nav, live Anthropic provider (LLM_MODE=live + ADMIN_TOKEN), tour with Rentgen step, SL1 leftovers
+- [x] SL2-D Task 2 stack: customers in the order transaction, new_customer_only coupon, outbox → Klaviyo adapter + mock, segment, conditional email, by-hand CSV arm, report
+- [x] SL2-E Task 3 stack: it.json + JF × 25 it-IT, translation pipeline (glossary, placeholders, residue, Italian claims lint), funnels/streams/ad names, market audit gates live, by-hand clone arm; config-only commit
+- [x] SL2-F Meta lens: simulator lens, mock Graph (Insights wire format, several pulls a day), ingest (canonical purchase type, timezone, append-only), Rentgen data, CAPI builder + mock sink + pixel stub with shared event_id
+- [x] SL2 main: /prva-dva-tedna, channel messages 2 and 3, Task 2/3 and Rentgen screens, nav, live Anthropic provider (LLM_MODE=live + ADMIN_TOKEN), tour with Rentgen step, SL1 leftovers
 - [ ] SL2 gate, design gate, fresh-eyes QA, `ship(2):` commit, ship report
 
 ## Decisions (brief intent over letter)
@@ -65,6 +65,46 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 
 - D33 SL2 contracts: placeOrder calls `onOrderPaid(tx, ctx)` inside the order transaction; each destination has one enqueuer and one sender module (klaviyo, meta_capi), so D and F never edit the same file. Vendor adapters take a `Fetcher`; mock mode passes the /api/mock/* handler in-process (no self-fetch, D4).
 - D34 A column named `at` trips the market-literal architecture test (Austria); timestamps get descriptive names (`attempted_at`).
+- Subagent decisions below were numbered D35+ by each agent; renumbered here: F → D35–D46, D → D47–D59, E → D60–D68.
+- D35 (F) The canonical purchase type is `omni_purchase`, defined once in src/ingest/meta.ts; `purchase` and `offsite_conversion.fb_pixel_purchase` appear in the raw view only, marked not counted.
+- D36 (F) The Meta lens is derived from the seed tables (ad_instances, ad_name_history, clicks with sub3, order_cause truth) with per-(ad, day) randomness from a seeded hash, so every pull agrees with every other.
+- D37 (F) Lens model: inline_link_clicks = recorded × 1.05–1.25, clicks = inline × 1.4–1.9, landing_page_view = recorded × 0.78–0.92; spend restated +0.5–4 % until 36 h after the day closes; purchases on the account day of the click, 7d_click at 93/90/72 % (token/cookie/unattributed), else 1d_view at 60 % within a day; no row for a day without delivery.
+- D38 (F) One ad account per seeded market, id `"8" + metaDatasetId.slice(1)` as a string; currency and timezone from market config.
+- D39 (F) The CH value mismatch needs CH store orders: seedMetaLens writes a small CH campaign under `sim-{seed}-lens`, invisible to SL1 queries on `sim-{seed}`.
+- D40 (F) Pulls: 08:00, 14:00, 20:00 UTC on the last three days for the last 7 account days, plus one whole-window pull: 10 pulls, about 4,300 append-only rows.
+- D41 (F) Store rows join Meta days by the UTC range of the account day, never by UTC date; store orders sit on the account day of their attributed click (action_report_time=impression).
+- D42 (F) The value check compares only ad-days where both sides count the same purchases and flags beyond 300 bp (per-order averages were too noisy: CH 9.4 % against a 10 % threshold).
+- D43 (F) Gap split: view-through = Meta's 1d_view; evidence without click id = channel-level orders with Meta utm or referrer; unobservable = the remainder, so the parts always sum to the gap.
+- D44 (F) CAPI and pixel send purchaseValue() as a decimal string with event_id = order.eventId; the sink keys on dataset + event_name + event_id, keeps the first arrival, counts the rest as deduplicated.
+- D45 (F) Mock mode uses test code TEST00000. META_CAPI_MODE=test has no test-code variable yet, so the adapter refuses to construct and the send fails (no live path either way).
+- D46 (F) Catch-all mock routes use `pathRoute(h)`; the in-process fetcher answers graph.facebook.com URLs from the mock, nothing leaves the process.
+- D47 (D) placeOrder lives in src/orders/place.ts: one transaction holds the customer upsert and row lock, an idempotency recheck after the lock, cart, coupon decision and attempt row, order, customer update, events row and onOrderPaid.
+- D48 (D) Customer status follows paid orders only (0 prospect, 1 first_time, 2+ rebuyer); refundOrder never touches the customer row, so a refunded-only buyer is a customer and the coupon stays closed to them (brief §8 decision).
+- D49 (D) normEmail: trim, lowercase, drop a +tag from the local part.
+- D50 (D) Checkout identity is a demo buyer id, never typed text (D6); an unknown coupon is stored as code "?".
+- D51 (D) A rejected coupon places no order (422 coupon_rejected); its attempt and cart are kept. Reasons: ok, not_new_customer, unknown_code, expired, no_identity.
+- D52 (D) Discounts: percent in basis points rounded half up, never above the subtotal; VAT split from subtotal − discount; total = subtotal − discount + shipping.
+- D53 (D) Outbox payloads store the exact Klaviyo JSON:API request; the sender sends it as is.
+- D54 (D) Klaviyo revision 2026-10-15; the adapter targets a.klaviyo.com through the Fetcher; KLAVIYO_MODE=live throws.
+- D55 (D) The mock allows duplicate segment names like the vendor, so idempotent creation is the client's job; events dedupe on unique_id; over HTTP the mock is read-only.
+- D56 (D) drainKlaviyo drains only klaviyo rows, so CAPI rows never burn attempts without a fetcher (now via `drainDestination`, D70).
+- D57 (D) Each Task 2 run is its own synthetic world (simRunId t2-xxxxxxxx, emails scoped per run); reset deletes t2-% rows as housekeeping.
+- D58 (D) The by-hand arm calls the same evaluateCoupon in hand mode and the same renderEmail without the condition; the CSV is built in memory at T0; nothing is written.
+- D59 (D) The Task 2 report reads seed rows only: 24 shoppers plus the four demo buyers through placeOrder under `sim-task2`.
+- D60 (E) A translated market is config (`derivesCopyFrom: {market, translate: true}`); Task 3 opens the first config that translates from a live market and is not seeded live, so src/ never names a market.
+- D61 (E) Translation pipeline per block: same tokens, glossary keep/terms, no source letters and fewer than 2 source stopwords, target-language claims/price/token lint, breed_body ≤ 60 words; cached as translation:{hash} only without issues.
+- D62 (E) Residue for a translated market = the source language's letters (config/copy-lint.json) plus the 3-stopword rule.
+- D63 (E) Launch scope = every live source lander of the scope's products and types: JF TSL is 25 breeds + generic = 26; slugs stay, so hreflang pairs DE and IT.
+- D64 (E) Task 3 by hand: the source page with only its copy swapped, no funnel, the source ad's /go, no market row; graded by the same runChecks; never persisted.
+- D65 (E) Audit runs in a fixed 6 steps; go_live records the audit run pass or fail; a fail leaves the market as it was.
+- D66 (E) Reset removes everything Task 3 created for the market (jobs, funnels, landers, prices, synthetic rows, audit runs, market row); real rows and the translation cache stay.
+- D67 (E) Legal page keys stay impressum/datenschutz/agb; Italy gives them Italian titles and bodies.
+- D68 (E) Italy: JF 36,90 € / 94,90 €, VAT 22 %, shipping 5,90 €, own pixel, dataset and Klaviyo list.
+- D69 Checkout drains the order's own CAPI row right after payment and returns the pixel stub's parameters; the confirmation posts them to /api/mock/pixel, so the sink shows server + browser on one event_id. Buyer and coupon are selects (fixed buyers, known codes), and the idempotency key carries both.
+- D70 drainOutbox claims a row (pending → sending) before sending; `drainDestination` drains one destination's rows. Caught by smoke: a double submit sent CAPI twice (memory/feedback_outbox_claim.md).
+- D71 Tool screens never use Tailwind's `grid` class: the kit's unlayered 12-column `.grid` overrides it. They use `[display:grid]`; fact lists use `dl.facts`.
+- D72 Task 2 runs both arms in one POST; each arm's button reveals its half of the same run.
+- D73 /rentgen: marketer vs Rentgen is client state; ?m= picks the account, ?ad= opens the ad's days. AT has no Meta rows by design (D39 covers CH only) and says so.
 
 ## Risks
 - R1 Design gate as a Stop hook fires on `/`, whose brief-mandated first screen (hero plus start of message 1) breaks the skill's hero-alone rule. Plan: waivers with the brief as reason, max 5; stop and report if it blocks beyond rounds.

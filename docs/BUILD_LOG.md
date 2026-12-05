@@ -126,3 +126,54 @@ check:mobile: all passed, screenshots in docs/screens/mobile
 ✔ check:mobile (19s)
 gate: PASS
 ```
+
+## SL2 contracts (main thread)
+- Migration 0001: coupons, carts, coupon_attempts, outbox, mock_vendor, insights_snapshots. `onOrderPaid(tx, ctx)` inside the order transaction with one enqueuer per destination; `drainOutbox` with one sender per destination; `Fetcher` so mocks answer in process (PLAN D33).
+- Failed: the architecture test (no market code literal in src/) tripped on a column named `at`, Austria's code. Renamed to `attempted_at`, migration regenerated, stale tables dropped from the dev and test databases (D34).
+
+## SL2 split
+- Three subagents in worktrees on the frozen contracts, each with its own database pair: D (Task 2 stack), E (Task 3 stack), F (Meta lens, Graph mock, ingest, Rentgen data, CAPI sink). Briefs: docs/briefs/sl2-d-task2.md, sl2-e-task3.md, sl2-f-meta-rentgen.md.
+- Main thread meanwhile: /prva-dva-tedna, channel messages 2 and 3, the tour driver and its steps, the live Anthropic copy provider behind LLM_MODE=live plus the admin cookie.
+- Incident: a usage limit stopped the session mid-phase; the container restart lost the worktrees and their unpushed branches. All three agents were relaunched from their briefs with "commit early and often". Nothing from the first attempts survived, so nothing from them was merged.
+- Merges: F first, then D, then E. Conflicts only in src/http/rate-limit.ts (each agent added its route group), combined by hand. After the merges one test failed as expected: place.test.ts listed the Klaviyo outbox rows only, and F's enqueuer now adds the CAPI purchase row; the expectation was updated.
+- Each agent's decisions were numbered D35+; renumbered in PLAN.md (F D35–D46, D D47–D59, E D60–D68).
+- Verified after merge: E's config-only commit 9df20e7 touches config/ and fixtures/ only (`git show --stat`, no src/ path).
+
+## SL2 screens (main thread)
+- /rentgen (marketer view against Rentgen, toggle as client state), /kanal/2, /kanal/3, checkout with demo buyer and coupon selects, CAPI drain and pixel stub after payment, Rentgen in the nav.
+- Caught by screenshot: the kit's unlayered 12-column `.grid` overrides Tailwind's `grid` utility, so the two-arm layout and the 25-link grid had been stacking (Task 1 included since SL1). Tool screens now use `[display:grid]` (D71). The kit's `dl` styles broke the fact lists the same way (`dl.facts`).
+- Caught by the new smoke check: a double submit ran two concurrent outbox drains and both sent the same CAPI Purchase (sink: server 2). Fixed with a claim step in drainOutbox (b0abaea), regression test fails on the old code. memory/feedback_outbox_claim.md.
+- Tour: 10 steps, headless run at 390×664 against `next start`, done in 28.1 s (limit 100 s). Frames in docs/screens/tour/.
+
+## SL2 skill run: new-market (IT), run by subagent E
+```
+market IT (it-IT, EUR) from DE, scope JF × TSL
+reset: IT market, landers, funnels, prices, audit runs and Task 3 jobs removed
+job f38b031b-9ae2-481e-bf78-5043f0829926
+ok   draft_market       16 ms  IT (it-IT, EUR) is draft: pixel 910000000000004, dataset 920000000000004, list KL-IT-01, 2 price(s) added | launch scope JF × TSL, translated from DE (de-DE)
+ok   translate          81 ms  26 DE landers, 177 blocks via fixture (translate-copy.v1): 26 translated, 0 from cache | checked: placeholders kept, 7 glossary terms, no de-DE residue, claims and price literals linted in it-IT
+ok   create_landers    167 ms  26 IT landers with funnel, stream and slot v1 (26 new, 0 already there)
+ok   build_tracking     11 ms  26 destinations from adDestination(), 26 IT ad names parse (e.g. IT: JF - TSL - ALL - S001 - H01 - OV - V1)
+ok   audit_1           233 ms  gelenk-fit: pass (12/12) | gelenk-fit-australian-shepherd: pass (12/12) | gelenk-fit-beagle: pass (12/12) | gelenk-fit-berner-sennenhund: pass (12/12) | gelenk-fit-border-collie: pass (12/12)
+ok   audit_2           176 ms  gelenk-fit-boxer: pass (12/12) | gelenk-fit-chihuahua: pass (12/12) | gelenk-fit-cocker-spaniel: pass (12/12) | gelenk-fit-dackel: pass (12/12) | gelenk-fit-dalmatiner: pass (12/12)
+ok   audit_3           157 ms  gelenk-fit-franzoesische-bulldogge: pass (12/12) | gelenk-fit-golden-retriever: pass (12/12) | gelenk-fit-havaneser: pass (12/12) | gelenk-fit-husky: pass (12/12) | gelenk-fit-jack-russell: pass (12/12)
+ok   audit_4           126 ms  gelenk-fit-labradoodle: pass (12/12) | gelenk-fit-labrador: pass (12/12) | gelenk-fit-malteser: pass (12/12) | gelenk-fit-mops: pass (12/12) | gelenk-fit-pudel: pass (12/12)
+ok   audit_5           112 ms  gelenk-fit-rottweiler: pass (12/12) | gelenk-fit-schaeferhund: pass (12/12) | gelenk-fit-shih-tzu: pass (12/12) | gelenk-fit-vizsla: pass (12/12) | gelenk-fit-weimaraner: pass (12/12)
+ok   audit_6            29 ms  gelenk-fit-yorkshire-terrier: pass (12/12)
+ok   go_live            16 ms  audit run 85e435dd passed: 26/26 landers × 12 checks green, IT is live
+
+job done in 1125 ms. 26 live links, e.g.:
+... (26 live links listed)
+by hand (DE pages, translated text only, computed, never persisted): 26/26 pages red
+  internal_links    26 pages  gelenk-fit: 3/3 internal links leave /it/: /de/legal/impressum
+  checkout_links    26 pages  gelenk-fit: 2/2 links market de: http://localhost:3000/checkout?m=de&p=JF&pk=1&ovc=00000000-0000-4000-8000-00000000a302.6GOdOSgv4r3R7d6lEnDUB3
+  prices            26 pages  gelenk-fit: price not in the EUR list: 34,90 €, 89,90 €
+  lang_hreflang     26 pages  gelenk-fit: html lang is de-DE, market locale it-IT
+  pixel_ids         26 pages  gelenk-fit: pixel 910000000000001 (DE), dataset 920000000000001 (DE)
+  source_residue     2 pages  gelenk-fit-franzoesische-bulldogge: source-locale residue: ö
+  funnel_slot       26 pages  gelenk-fit: no funnel slot points at this lander
+  tracking_redirect 26 pages  gelenk-fit: /go redirects to http://localhost:3000/de/gelenk-fit, not /it/gelenk-fit
+  legal_pages       26 pages  gelenk-fit: legal page missing: impressum, datenschutz, agb
+  click_to_order    26 pages  gelenk-fit: order market DE; CAPI dataset 920000000000001; Klaviyo list KL-DE-01; click recorded for another lander
+  ad_names          26 pages  gelenk-fit: "DE: JF - TSL - ALL - S001 - H01 - OV - V1" names DE/JF/TSL/ALL, lander is IT/JF/TSL/ALL
+```

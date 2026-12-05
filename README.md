@@ -10,14 +10,15 @@ Every guarantee comes with a "by hand" arm (*Na roke*) that really runs and real
 arm (*Z ograjo*), and both are judged by the same audit. The UI is in Slovenian; code and docs are in English;
 lander copy is in the market language (de-DE, de-AT, de-CH with ss, never ß).
 
-This is version 1 (ship line 1): the click path, nine traps and Task 1. Task 2 (new-customer discount),
-Task 3 (open Italy), the Rentgen screen, the tour and `/how` come in later versions.
+This is version 2 (ship line 2): the click path, nine traps, all three tasks, the Rentgen screen and a
+90-second tour. `/how` comes in the next version.
 
 ## Two-minute walkthrough
 
 1. **`/`**. The first screen is the team's channel: a media buyer asks for 25 landers, one per breed.
    Message 1 has two buttons, *Na roke* (by hand) and *Prevzamem* (take it, fenced). What it proves: the
-   request is real work with a real way to get it wrong.
+   request is real work with a real way to get it wrong. *Pokaži mi · 90 s* plays the ten-step tour below
+   on its own, with pause, skip and exit.
 2. **Na roke** (`/kanal/1?arm=hand`) → *Naredi na roke*. One page is copied 25 times with the breed name
    swapped, then run through the same audit the fenced job uses. Result: "25 kopij. Brez click ID-ja: 8. Stara
    cena: 6." and the list of failing pages with the check that failed. What it proves: copy-paste loses click
@@ -46,6 +47,25 @@ Task 3 (open Italy), the Rentgen screen, the tour and `/how` come in later versi
    (step 5) it shows your latest click and how the order was attributed. It is the only real data in the
    demo.
 
+8. **Task 2** (`/kanal/2`). Show a discount only to people who haven't bought. By hand: a list exported at
+   T0, the coupon in every email, a checkout that takes any valid code; a customer who bought at T1 still
+   gets it and redeems it. Fenced: the order transaction updates the customer, the outbox sends Klaviyo the
+   status, the email block is conditional on it, and checkout checks the code server-side. The screen shows
+   the same email for a prospect and a rebuyer side by side, every coupon attempt with both decisions, the
+   prospect's order flipping their status and dropping them from the segment, and a report with what the
+   blocked attempts would have cost. At checkout you can pick a demo buyer and the code yourself.
+9. **Task 3** (`/kanal/3`). Open Italy from one config file. By hand: the German landers with translated
+   text, run through the same market audit: 26 of 26 pages fail, with eleven kinds of leak (internal links
+   to /de/, German pixel, German prices, missing legal pages). Fenced: draft market, translation through a
+   glossary with placeholder, residue and claims checks, funnels and Italian ad names, a six-part audit;
+   the market goes live only on a pass. The commit that adds Italy touches nothing under `src/`.
+10. **Rentgen** (`/rentgen`). The same Meta rows twice. The marketer view: rounded spend, link clicks,
+    purchases, ROAS. The Rentgen view: the exact Insights request, spend as Meta's string and how much it
+    was restated between pulls, clicks vs inline link clicks vs landing page views vs clicks we recorded,
+    7d_click vs 1d_view, days still maturing, parsed name tokens, and the gap to the store split three ways
+    (view-through, Meta evidence without a click ID, and a remainder named as unobservable). One CH
+    campaign's reported value disagrees with the store's and is flagged.
+
 ## Real vs simulated
 
 Real:
@@ -62,9 +82,12 @@ Simulated:
 - Trap traffic: synthetic visitors on two synthetic origins (`shop.` and `checkout.pfotik.example`) with
   modelled browsers (Instagram in-app on iOS, desktop Chrome, Safari with ITP). These rows have origin
   `synthetic` and are labelled on screen.
-- Lander copy comes from fixtures in this repo (`LLM_MODE=fixture`). Payment is a mock.
-- Meta and Klaviyo are mocks. In v1 the only vendor-shaped code is the minimal Insights ingest, which reads
-  fixtures.
+- Lander copy and the Italian translation come from fixtures in this repo (`LLM_MODE=fixture`). With
+  `LLM_MODE=live` and an admin cookie, Task 1 calls the live provider; anonymous visitors never can.
+  Payment is a mock.
+- Meta and Klaviyo are in-repo mocks that speak the vendors' wire formats: a Graph Insights mock with
+  several pulls a day (so restatement is real), a CAPI sink that deduplicates on event_id, and a Klaviyo
+  JSON:API mock with profiles, events and segments. The Task 2 story runs in virtual time per run.
 
 Reports read only `seed` rows; every traffic row carries `seed`, `synthetic` or `real`.
 
@@ -74,7 +97,9 @@ Reports read only `seed` rows; every traffic row carries `seed`, `synthetic` or 
 - Browser behaviour (ITP, in-app browsers, cookie partitioning) is modelled from my reading of how they
   behave. It was not run on devices.
 - Vendor adapters are verified only against in-repo mocks unless the matrix below says otherwise.
-- CAPI deduplication is not in v1. When it comes, it will be shown against a mock sink, not Meta.
+- CAPI deduplication is shown against the in-repo sink, not Meta. The browser half is a stub that posts
+  the pixel's parameters; no real pixel loads.
+- The Meta lens is derived from the seeded world with a stated model (PLAN D37), not from real accounts.
 - Nothing here ran at production scale. The rate limiter is in-memory per instance, which is best effort on
   serverless.
 - Attribution is last paid click within 7 days, by design. That is a rule, not a measurement of truth; the
@@ -82,24 +107,27 @@ Reports read only `seed` rows; every traffic row carries `seed`, `synthetic` or 
 
 ## Integration matrix
 
-| Adapter | Mode in v1 | Verified against mock | Verified live |
+| Adapter | Mode in v2 | Verified against mock | Verified live |
 |---|---|---|---|
-| Lander copy provider | fixture (`LLM_MODE`) | yes, fixtures + copy lint | |
-| Meta Insights ingest | fixture | yes, `src/ingest/insights.test.ts` | |
-| Meta Conversions API | not built (ship line 2) | | |
-| Klaviyo | not built (ship line 2) | | |
+| Lander copy provider | fixture; live for an admin (`LLM_MODE`) | yes, fixtures + copy lint | no |
+| Translation provider (Task 3) | fixture | yes, glossary, residue and claims checks | no |
+| Meta Insights (Graph mock + ingest) | mock (`META_INSIGHTS_MODE`) | yes, append-only snapshots, canonical purchase type, account timezone | no |
+| Meta Conversions API | mock sink, test code only (`META_CAPI_MODE`) | yes, dedup with the pixel stub on event_id | no; no live path exists |
+| Klaviyo | mock (`KLAVIYO_MODE`) | yes, profiles, events, idempotent segment | no; live throws |
 | Event store | Postgres (`EVENT_STORE`) | n/a | |
 | Payment | mock | yes, idempotent on a per-page key | |
 
 ## Decisions and tradeoffs
 
-The full list, with reasons, is in `PLAN.md` (D1–D28). The ones a reader will notice first:
+The full list, with reasons, is in `PLAN.md` (D1–D73). The ones a reader will notice first:
 - Click-path handlers are plain `(Request, Deps) => Response` functions. Traps and tests drive the same
   functions in-process with per-host cookie jars, so no serverless function fetches itself.
 - "A market is live only through a passing audit" is enforced by the schema (a composite foreign key plus
   a CHECK), not only by the service.
 - Checkout takes no free text, so nothing a visitor types can be stored or shown to others.
-- The tour slipped to the next version. The primary button on `/` is Task 1 *Na roke*.
+- A customer whose only order was refunded still counts as a customer, so the new-customer code stays
+  closed to them.
+- The outbox claims a row before sending it, so a double submit at checkout sends one CAPI event.
 - Landers are server-rendered HTML from one `renderLander()`. The audit reads exactly that output.
 
 ## Run locally
