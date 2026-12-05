@@ -152,7 +152,7 @@ export interface RentgenAdDetail {
   days: RawDay[];
 }
 
-/** Matched ad-days' reported value may sit this far from the store's value per order before it is flagged. */
+/** Matched ad-days' reported value may sit this far from the store's before the campaign is flagged. */
 export const VALUE_TOLERANCE_BP = 300;
 const META_SOURCES = ["facebook", "fb", "instagram", "ig", "meta"];
 const META_HOSTS = /(^|\.)(facebook|instagram)\.com$/;
