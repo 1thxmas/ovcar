@@ -9,6 +9,8 @@ const Env = z.object({
   CHECKOUT_ORIGIN: z.string().url().optional(),
   REPO_URL: z.string().url().optional(),
   LLM_MODE: z.enum(["fixture", "live"]).default("fixture"),
+  ANTHROPIC_API_KEY: z.string().optional(),
+  ANTHROPIC_MODEL: z.string().default("claude-sonnet-5-5"),
   META_INSIGHTS_MODE: z.enum(["mock", "live"]).default("mock"),
   META_CAPI_MODE: z.enum(["mock", "test"]).default("mock"),
   KLAVIYO_MODE: z.enum(["mock", "live"]).default("mock"),

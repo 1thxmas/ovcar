@@ -5,6 +5,8 @@ import { resetTask1, task1, TASK1_KIND, TASK1_PRODUCT } from "@/jobs/task1";
 import { byHandPriceEdit, runTask1ByHand } from "@/jobs/task1-hand";
 import { editPrice } from "@/landers/price-edit";
 import { sourceMarketConfig } from "@/markets/config";
+import { env } from "@/env";
+import { isAdminRequest } from "./admin";
 import type { Deps, Handler } from "./deps";
 import { allow, clientKey, tooMany } from "./rate-limit";
 
@@ -14,11 +16,15 @@ const PACK = 1;
 /** The price edit toggles between the list price and list + 3.00, so repeated runs stay in bounds. */
 const STEP_MINOR = 300;
 
+/** The live copy provider only for an admin with LLM_MODE=live: no LLM call is reachable anonymously (brief §2). */
+export const wantsLiveCopy = (req: Request, mode: "fixture" | "live") => mode === "live" && isAdminRequest(req);
+
 /** POST /api/task1: start the fenced job (or return the one already running). */
 export const handleTask1Start: Handler = async (req, deps) => {
   if (limited(req, deps)) return tooMany();
   const [running] = await deps.db.select({ id: jobs.id }).from(jobs).where(and(eq(jobs.kind, TASK1_KIND), eq(jobs.status, "running"))).orderBy(desc(jobs.createdAt)).limit(1);
-  const id = running?.id ?? (await createJob(deps.db, deps.clock, task1, {}));
+  const live = wantsLiveCopy(req, env().LLM_MODE);
+  const id = running?.id ?? (await createJob(deps.db, deps.clock, task1, { live }));
   return json(await getJob(deps.db, task1, id));
 };
 

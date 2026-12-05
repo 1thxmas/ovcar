@@ -9,6 +9,7 @@ import { landerAdName } from "@/landers/adnames";
 import { BreedCopy, breedFunnelSlug, breedLanderSlug, readBreeds } from "@/landers/copy";
 import { fixtureCopyProvider, generateCopy, PROMPT_VERSION, type CopyProvider } from "@/landers/copy-provider";
 import { lintBlocks } from "@/landers/lint";
+import { anthropicCopyProvider } from "@/landers/anthropic-provider";
 import { hash } from "@/seed/world";
 import { loadMarketConfigs, sourceMarketConfig } from "@/markets/config";
 import { adDestination, lintDestination } from "@/tracking/urls";
@@ -20,7 +21,11 @@ export const TASK1_PRODUCT = "SV";
 export const TASK1_TYPE = "TSL";
 const AUDIT_CHUNK = 5;
 
-export const Task1Input = z.object({ productCode: z.string().regex(/^[A-Z]{2}$/).default(TASK1_PRODUCT) });
+export const Task1Input = z.object({
+  productCode: z.string().regex(/^[A-Z]{2}$/).default(TASK1_PRODUCT),
+  /** Set only by an admin request with LLM_MODE=live (src/http/task1.ts). */
+  live: z.boolean().default(false),
+});
 export type Task1Input = z.infer<typeof Task1Input>;
 
 const BreedsOut = z.object({
@@ -42,7 +47,11 @@ const auditEnv = () => {
   return { secret: e.APP_SECRET, shopOrigin: e.SHOP_ORIGIN, checkoutOrigin: e.CHECKOUT_ORIGIN ?? e.SHOP_ORIGIN };
 };
 
-export function task1Job(provider: CopyProvider = fixtureCopyProvider): JobDef<Task1Input> {
+export function task1Job(fixtureProvider: CopyProvider = fixtureCopyProvider): JobDef<Task1Input> {
+  const copyProviderFor = (input: Task1Input): CopyProvider => {
+    const e = env();
+    return input.live && e.LLM_MODE === "live" ? anthropicCopyProvider({ apiKey: e.ANTHROPIC_API_KEY, model: e.ANTHROPIC_MODEL }) : fixtureProvider;
+  };
   const steps = (): StepDef<Task1Input>[] => [
     {
       key: "validate_breeds",
@@ -75,8 +84,9 @@ export function task1Job(provider: CopyProvider = fixtureCopyProvider): JobDef<T
     {
       key: "generate_copy",
       title: "Generate copy per breed (parallel, cached)",
-      async run({ db, prior: p, log }) {
+      async run({ db, input, prior: p, log }) {
         const v = prior(BreedsOut, p, "validate_breeds");
+        const provider = copyProviderFor(input);
         const results = await Promise.all(
           v.breeds.map(async (b) => ({ b, r: await generateCopy(db, provider, { product: v.product, breed: b, locale: v.locale }) })),
         );
@@ -104,7 +114,7 @@ export function task1Job(provider: CopyProvider = fixtureCopyProvider): JobDef<T
     {
       key: "create_landers",
       title: "Create lander, funnel and slot v1 per breed",
-      async run({ db, clock, jobId, prior: p, log }) {
+      async run({ db, clock, jobId, input, prior: p, log }) {
         const v = prior(BreedsOut, p, "validate_breeds");
         const c = prior(CopyOut, p, "generate_copy");
         const now = clock.now();
@@ -128,7 +138,7 @@ export function task1Job(provider: CopyProvider = fixtureCopyProvider): JobDef<T
               const contentHash = hash(text);
               await tx
                 .insert(copyBlocks)
-                .values({ landerId: lander.id, key, text, contentHash, source: provider.name === "fixture" ? "fixture" : "live", promptVersion: PROMPT_VERSION, lintStatus: "pass" })
+                .values({ landerId: lander.id, key, text, contentHash, source: copyProviderFor(input).name === "fixture" ? "fixture" : "live", promptVersion: PROMPT_VERSION, lintStatus: "pass" })
                 .onConflictDoUpdate({ target: [copyBlocks.landerId, copyBlocks.key], set: { text, contentHash }, setWhere: sql`${copyBlocks.contentHash} <> ${contentHash}` });
             }
             await tx.insert(funnels).values({ slug: funnel, marketCode: v.marketCode, productCode: v.product.code, jobId, createdAt: now }).onConflictDoNothing();
