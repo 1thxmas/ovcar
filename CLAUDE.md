@@ -42,3 +42,5 @@ Four lines: Goal, Source, Don't, Proof. Saved in docs/briefs/.
 
 ## Next.js
 This is Next 16.5. Read node_modules/next/dist/docs/ before using an API you aren't sure of.
+
+## SL3 notes (one line per change; newest last)
