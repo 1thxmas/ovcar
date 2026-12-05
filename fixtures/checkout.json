@@ -12,7 +12,9 @@
     "test": "Testzahlung: es wird nichts abgebucht und nichts geliefert.",
     "paid": "Danke, deine Bestellung ist bezahlt.",
     "number": "Bestellnummer",
-    "invalid": "Diese Bestellung ist nicht gültig. Bitte starte vom Shop aus neu."
+    "invalid": "Diese Bestellung ist nicht gültig. Bitte starte vom Shop aus neu.",
+    "discount": "Rabatt",
+    "beforeDiscount": "vor Rabatt"
   },
   "it": {
     "title": "Cassa",
@@ -27,6 +29,8 @@
     "test": "Pagamento di prova: non viene addebitato nulla e non viene spedito nulla.",
     "paid": "Grazie, il tuo ordine è pagato.",
     "number": "Numero d'ordine",
-    "invalid": "Questo ordine non è valido. Ricomincia dal negozio."
+    "invalid": "Questo ordine non è valido. Ricomincia dal negozio.",
+    "discount": "Sconto",
+    "beforeDiscount": "prima dello sconto"
   }
 }

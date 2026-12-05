@@ -29,7 +29,7 @@ This is version 3 (ship line 3): the click path, nine traps, all three tasks, th
    landers, funnels and slots, builds tracking and smoke-audits every page. Each step can be retried; a
    failed step shows its log and "Poskusi znova". It ends with a grid of 25 live links. What it proves: the
    same request done through one template and one URL builder passes the same audit.
-4. **Spremeni ceno** (after the job). The pack-1 price changes once, in the price list. Fenced: "Urejenih
+4. **Spremeni ceno** (after the job). The pack-1 price changes once, in the price list. Fenced: "Ročno urejenih
    landerjev: 0. Posodobljenih: 25." and checkout charges the new price. By hand: the find-and-replace
    misses pages, and the audit counts the ones still showing the old price. What it proves: copy holds no
    price literal; prices resolve at render.

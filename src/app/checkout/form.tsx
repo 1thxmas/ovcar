@@ -65,8 +65,20 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
         <div className="checkout__card" role="status">
           <h2>{copy.paid}</h2>
           <p>
-            {copy.number}: <code>{paid.orderId.slice(0, 8)}</code> · {copy.total}: {fmt(paid.totalMinor, paid.currency)}
+            {copy.number}: <code>{paid.orderId.slice(0, 8)}</code>
           </p>
+          {paid.coupon?.accepted ? (
+            <dl>
+              <dt>{copy.total} ({copy.beforeDiscount})</dt>
+              <dd>{fmt(paid.totalMinor + paid.coupon.discountMinor, paid.currency)}</dd>
+              <dt>{copy.discount}</dt>
+              <dd>−{fmt(paid.coupon.discountMinor, paid.currency)}</dd>
+              <dt className="checkout__total">{copy.total}</dt>
+              <dd className="checkout__total">{fmt(paid.totalMinor, paid.currency)}</dd>
+            </dl>
+          ) : (
+            <p>{copy.total}: {fmt(paid.totalMinor, paid.currency)}</p>
+          )}
         </div>
         <div className="checkout__ovcar" lang="sl">
           <h2>{sl.checkout.attribution}: {sl.checkout.level[paid.attribution.level] ?? paid.attribution.level}</h2>
@@ -74,7 +86,7 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
             {sl.checkout.reason}: {sl.checkout.reasons[paid.attribution.reason] ?? paid.attribution.reason}
             {paid.attribution.clickId ? <> · {sl.checkout.clickId}: <code>{paid.attribution.clickId.slice(0, 8)}</code></> : null}
           </p>
-          {paid.coupon?.accepted && <p>{sl.checkout.discount}: {fmt(paid.coupon.discountMinor, paid.currency)} ({sl.checkout.couponReasons.ok}) · {sl.checkout.beforeDiscount}</p>}
+          {paid.coupon?.accepted && <p>{sl.checkout.discount}: {fmt(paid.coupon.discountMinor, paid.currency)} ({sl.checkout.couponReasons.ok})</p>}
           {paid.replayed && <p role="note"><strong>{sl.checkout.replayed}</strong></p>}
           {paid.pixel && <p>{sl.checkout.pixel}</p>}
           {paid.ad && (

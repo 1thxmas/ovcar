@@ -49,11 +49,12 @@ export function Steps({ job, pumping, titles }: { job: JobView; pumping: boolean
           </span>
           <span className="flex flex-col">
             <span className="text-sm font-medium">{titles[s.key.replace(/_\d+$/, "")] ?? s.title}{/_\d+$/.test(s.key) ? ` ${s.key.split("_").at(-1)}` : ""} <span className="sr-only">({s.status === "done" ? t.stepDone : s.status === "failed" ? t.stepFailedShort : t.stepPending})</span></span>
-            {s.log.length > 0 && <span className="break-words font-mono text-[13px] text-muted-foreground">{s.log.at(-1)}</span>}
+            {s.log.length > 0 && <span lang="en" className="break-words font-mono text-[13px] text-muted-foreground">{s.log.at(-1)}</span>}
             {s.attempts > 1 && <span className="text-[13px] text-muted-foreground">{t.attempts}: {s.attempts}</span>}
           </span>
         </li>
       ))}
+      {job.steps.some((s) => s.log.length > 0) && <li className="border-t border-border pt-2 text-[13px] text-muted-foreground">{t.logNote}</li>}
     </ol>
   );
 }

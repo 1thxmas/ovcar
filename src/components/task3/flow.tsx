@@ -84,11 +84,12 @@ export function Task3Flow({ arm }: { arm: "hand" | "fence" | null }) {
               <ul className="flex flex-col border-t border-border">
                 {hand.leaks.map((l) => (
                   <li key={l.id} className="flex flex-col gap-1 border-b border-border py-2">
-                    <span className="flex flex-wrap items-center gap-2"><Badge tone="bad">{l.id}</Badge><span className="text-[13px] text-muted-foreground">{t.leakPages(l.pages)}</span></span>
-                    <span className="break-words font-mono text-[12px] text-muted-foreground">{l.example}</span>
+                    <span className="flex flex-wrap items-center gap-2"><Badge tone="bad" title={l.id}>{sl.checks[l.id] ?? l.id}</Badge><span className="text-[13px] text-muted-foreground">{t.leakPages(l.pages)}</span></span>
+                    <span lang="en" className="break-words font-mono text-[12px] text-muted-foreground">{l.example}</span>
                   </li>
                 ))}
               </ul>
+              <p className="text-[13px] text-muted-foreground">{sl.task1.logNote}</p>
             </div>
           )}
         </Card>

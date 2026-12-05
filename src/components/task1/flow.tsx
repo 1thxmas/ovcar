@@ -1,6 +1,6 @@
 "use client";
 import { CheckCircle2, Circle, Loader2, XCircle } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { Card, ErrorCard, money, post } from "@/components/task/parts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -98,11 +98,12 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
           <div className="flex flex-col gap-3" data-tour="task1-hand-result" data-n={hand.n} data-m={hand.m}>
             <p className="text-lg font-medium text-bad">{t.handResult(hand.n, hand.m)}</p>
             <p className="text-sm font-medium">{t.handFailing}: {hand.failingPages}</p>
+            <p className="text-[13px] text-muted-foreground">{t.handOverlap}</p>
             <ul className="flex max-h-80 flex-col overflow-y-auto border-t border-border">
               {hand.pages.filter((p) => p.failing.length).map((p) => (
                 <li key={p.slug} className="flex flex-col gap-1 border-b border-border py-2">
                   <span className="font-mono text-[13px]">{p.slug}</span>
-                  <span className="flex flex-wrap gap-1">{p.failing.map((c) => <Badge key={c.id} tone="bad" title={c.detail}>{c.id}</Badge>)}</span>
+                  <span className="flex flex-wrap gap-1">{p.failing.map((c) => <Badge key={c.id} tone="bad" title={c.detail}>{sl.checks[c.id] ?? c.id}</Badge>)}</span>
                 </li>
               ))}
             </ul>
@@ -125,7 +126,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
                 </span>
                 <span className="flex flex-col">
                   <span className="text-sm font-medium">{t.steps[s.key.replace(/_\d+$/, "")] ?? s.title}{/^smoke_audit_\d$/.test(s.key) ? ` ${s.key.slice(-1)}/5` : ""} <span className="sr-only">({s.status === "done" ? t.stepDone : s.status === "failed" ? t.stepFailedShort : t.stepPending})</span></span>
-                  {s.log.length > 0 && <span className="break-words font-mono text-[13px] text-muted-foreground">{s.log.at(-1)}</span>}
+                  {s.log.length > 0 && <span lang="en" className="break-words font-mono text-[13px] text-muted-foreground">{s.log.at(-1)}</span>}
                   {s.attempts > 1 && <span className="text-[13px] text-muted-foreground">{t.attempts}: {s.attempts}</span>}
                 </span>
               </li>
@@ -141,7 +142,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
               {grid.map((g, i) => (
                 <li key={g.breed} className="flex flex-col gap-1 bg-background p-3">
                   <a className="link font-medium" href={g.destination ? adClick(g.destination, g.adName, i) : new URL(g.url).pathname}>{g.name}</a>
-                  <span className="hidden break-all font-mono text-[12px] text-muted-foreground sm:block">{g.adName}</span>
+                  <span className="hidden font-mono text-[12px] text-muted-foreground sm:block">{g.adName.split(" - ").map((part, j) => <Fragment key={j}>{j > 0 && " - "}<span className="whitespace-nowrap">{part}</span></Fragment>)}</span>
                 </li>
               ))}
             </ul>
