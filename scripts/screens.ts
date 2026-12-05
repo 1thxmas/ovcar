@@ -72,7 +72,7 @@ try {
       if (path == null) { cells.push("missing (no source link)"); missing++; continue; }
       const { page, status } = await open(browser, w, path);
       try {
-        if (status !== 200 && s.name !== "not-found") {
+        if (status !== 200 && status !== 304 && s.name !== "not-found") {
           cells.push(`missing (HTTP ${status})`);
           missing++;
           console.log(`skip ${s.name}@${w}: HTTP ${status}`);

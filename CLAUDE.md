@@ -44,3 +44,10 @@ Four lines: Goal, Source, Don't, Proof. Saved in docs/briefs/.
 This is Next 16.5. Read node_modules/next/dist/docs/ before using an API you aren't sure of.
 
 ## SL3 notes (one line per change; newest last)
+- /how is the "how it was built" page; its text lives in sl.how and cites PLAN.md and docs/BUILD_LOG.md.
+- Unknown /kanal/<task> ids 404 from src/proxy.ts (the root loading boundary streams too early for notFound()).
+- Outbox rows carry a 5-minute lease (sent_at is the claim time while sending); requeueExpired() runs before each drain.
+- insights_snapshots is append-only by DB trigger (migration 0003); only seed or synthetic rows may be deleted.
+- META_CAPI_TEST_EVENT_CODE feeds the CAPI adapter in test mode; `pnpm live:capi-test` and `pnpm live:klaviyo-check` exit 2 without keys.
+- The tour never resets Task 1 (shared state); `pnpm screens` captures every screen to docs/screens/all/.
+- Parallel agents: give each its own files, no git, one shared dev server; the main thread merges, gates and commits.

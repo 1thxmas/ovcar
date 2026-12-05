@@ -1,0 +1,4 @@
+Goal: fresh-eyes QA for ship 3 as a reader on a phone and a laptop: walk README.md's walkthrough (all eleven steps, the tour, a checkout as Lena with WILLKOMMEN15 then "Poskusi znova kot isti kupec"), read /how as the hiring founder would, check the link preview (og tags and /opengraph-image), and report what is broken, confusing, slow, untrue or overclaiming, especially any claim on /how or in the README the app does not back.
+Source: README.md and http://localhost:3000 (local production build), headless Chrome (/usr/bin/google-chrome via puppeteer-core, evaluateOnNewDocument("globalThis.__name = (f) => f"), waitUntil "load") at 390×664 and 1440×900.
+Don't: read src/ or tests; fix anything; leave Italy as a draft (if it is, press Ponastavi in ponovi, then Prevzamem).
+Proof: docs/qa/ship-3.md listing each issue with severity (blocker, major, minor), step, expected, seen and screenshot (docs/qa/ship-3/*.png), plus Slovenian strings that read wrong.

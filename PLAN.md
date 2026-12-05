@@ -110,6 +110,9 @@ Source of truth across sessions. Brief: docs/BRIEF.md. Update at every gate.
 - D76 Rentgen leads with a verdict line (Meta vs store, any campaign whose value disagrees) in both views and, with no ?m=, opens on the first account that disagrees. A negative remainder reads "the store counts more".
 - D77 Tour caption dwell is 7 s (about 75 s for the ten steps, under the 100 s acceptance); pausing keeps the counter on the step whose caption is shown.
 - D78 A fenced job already done by someone else says so (shared demo state) and points at Ponastavi in ponovi.
+- D79 The tour never resets Task 1 (state is shared); a fenced job already done is shown as it is, and the last step offers only Zapri.
+- D80 Outbox claims carry a lease: sent_at holds the claim time while a row is sending; a row still sending after 5 minutes is re-queued with the lost attempt counted. insights_snapshots is append-only by trigger (UPDATE always refused; DELETE only of seed or synthetic rows, which the reset regenerates; TRUNCATE allowed).
+- D81 Unknown task ids 404 from src/proxy.ts, which rewrites them to an unmatched path before rendering (the root loading boundary streams too early for notFound() to set the status).
 
 ## Risks
 - R1 Design gate as a Stop hook fires on `/`, whose brief-mandated first screen (hero plus start of message 1) breaks the skill's hero-alone rule. Plan: waivers with the brief as reason, max 5; stop and report if it blocks beyond rounds.

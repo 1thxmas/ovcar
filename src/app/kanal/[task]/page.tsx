@@ -12,11 +12,6 @@ import { breedStats } from "@/sim/breed-stats";
 import { readBreeds } from "@/landers/copy";
 
 export const dynamic = "force-dynamic";
-// Unknown task ids 404 at routing time, before the root loading.tsx boundary starts streaming a 200.
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return [{ task: "1" }, { task: "2" }, { task: "3" }];
-}
 export async function generateMetadata({ params }: { params: Promise<{ task: string }> }): Promise<Metadata> {
   const { task } = await params;
   if (!["1", "2", "3"].includes(task)) notFound();
