@@ -166,11 +166,14 @@ build VM has no keys and no route to Meta or Klaviyo.
 ## Deploy (Vercel + Postgres)
 
 1. Create a Postgres database (Neon works; use its pooled URL).
-2. Import the repo in Vercel. The build command comes from `vercel.json` (`pnpm vercel-build`), which runs
+2. Import the repo in Vercel and set the Production Branch to the branch holding this code
+   (`claude/adoring-euler-4nmp66` until it is merged to the default branch). The build command comes from `vercel.json` (`pnpm vercel-build`), which runs
    migrations and the versioned, idempotent seed before `next build`.
 3. Set the environment: `DATABASE_URL`, `APP_SECRET` (32+ random characters), `CRON_SECRET`, `ADMIN_TOKEN`,
    `SHOP_ORIGIN` (the production URL), and optionally `CHECKOUT_ORIGIN` (a second domain on the same
-   project) and `REPO_URL`. Every variable is described in `.env.example`.
+   project) and `REPO_URL`. Every variable is described in `.env.example`. Set `SHOP_ORIGIN` before the
+   first build: the link-preview image URL is read at build time, so changing it later needs a redeploy.
+   Leave the vendor modes at their defaults (mock); nothing else is needed for the demo.
 4. The daily cron (`/api/cron/reset`, 03:17 UTC) restores the seed, deletes synthetic rows and purges real
    rows older than 30 days.
 5. Check `/api/health`. It returns 200 with the seed version and the integration modes.
