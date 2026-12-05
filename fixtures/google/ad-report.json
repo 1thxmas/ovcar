@@ -1,0 +1,46 @@
+{
+  "_comment": "Google Ads API v20 googleAds:searchStream response (REST JSON) for: SELECT customer.id, customer.currency_code, customer.time_zone, campaign.id, campaign.name, ad_group.id, ad_group.name, ad_group_ad.ad.id, ad_group_ad.ad.name, segments.date, metrics.cost_micros, metrics.impressions, metrics.clicks, metrics.conversions, metrics.conversions_value, metrics.view_through_conversions FROM ad_group_ad WHERE segments.date BETWEEN '2026-11-20' AND '2026-11-21'. int64 fields arrive as strings, doubles as numbers, and proto3 omits zero-valued fields. Fictional data.",
+  "request": {
+    "method": "POST",
+    "path": "/v20/customers/4810000001/googleAds:searchStream",
+    "query": "SELECT customer.id, customer.currency_code, customer.time_zone, campaign.id, campaign.name, ad_group.id, ad_group.name, ad_group_ad.ad.id, ad_group_ad.ad.name, segments.date, metrics.cost_micros, metrics.impressions, metrics.clicks, metrics.conversions, metrics.conversions_value, metrics.view_through_conversions FROM ad_group_ad WHERE segments.date BETWEEN '2026-11-20' AND '2026-11-21'"
+  },
+  "response": [
+    {
+      "results": [
+        {
+          "customer": { "resourceName": "customers/4810000001", "id": "4810000001", "currencyCode": "EUR", "timeZone": "Europe/Vienna" },
+          "campaign": { "resourceName": "customers/4810000001/campaigns/21000000001", "id": "21000000001", "name": "jf-search" },
+          "adGroup": { "resourceName": "customers/4810000001/adGroups/150000000001", "id": "150000000001", "name": "jf-search-gelenke" },
+          "adGroupAd": { "resourceName": "customers/4810000001/adGroupAds/150000000001~700000000001", "ad": { "resourceName": "customers/4810000001/ads/700000000001", "id": "700000000001", "name": "AT: JF - RSA - ALL - S001 - H01 - AB - V1" } },
+          "metrics": { "costMicros": "12340000", "impressions": "1000", "clicks": "42", "conversions": 3, "conversionsValue": 99.9, "viewThroughConversions": "1" },
+          "segments": { "date": "2026-11-20" }
+        },
+        {
+          "customer": { "resourceName": "customers/4810000001", "id": "4810000001", "currencyCode": "EUR", "timeZone": "Europe/Vienna" },
+          "campaign": { "resourceName": "customers/4810000001/campaigns/21000000001", "id": "21000000001", "name": "jf-search" },
+          "adGroup": { "resourceName": "customers/4810000001/adGroups/150000000001", "id": "150000000001", "name": "jf-search-gelenke" },
+          "adGroupAd": { "resourceName": "customers/4810000001/adGroupAds/150000000001~700000000002", "ad": { "resourceName": "customers/4810000001/ads/700000000002", "id": "700000000002", "name": "AT: JF - RSA - LAB - S002 - H03 - AB - V1" } },
+          "metrics": { "costMicros": "1234567", "impressions": "310", "clicks": "7", "conversions": 2.5, "conversionsValue": 83.25 },
+          "segments": { "date": "2026-11-20" }
+        }
+      ],
+      "fieldMask": "customer.id,customer.currencyCode,customer.timeZone,campaign.id,campaign.name,adGroup.id,adGroup.name,adGroupAd.ad.id,adGroupAd.ad.name,segments.date,metrics.costMicros,metrics.impressions,metrics.clicks,metrics.conversions,metrics.conversionsValue,metrics.viewThroughConversions",
+      "requestId": "fixture-req-0001"
+    },
+    {
+      "results": [
+        {
+          "customer": { "resourceName": "customers/4810000001", "id": "4810000001", "currencyCode": "EUR", "timeZone": "Europe/Vienna" },
+          "campaign": { "resourceName": "customers/4810000001/campaigns/21000000001", "id": "21000000001", "name": "jf-search" },
+          "adGroup": { "resourceName": "customers/4810000001/adGroups/150000000001", "id": "150000000001", "name": "jf-search-gelenke" },
+          "adGroupAd": { "resourceName": "customers/4810000001/adGroupAds/150000000001~700000000001", "ad": { "resourceName": "customers/4810000001/ads/700000000001", "id": "700000000001", "name": "AT: JF - RSA - ALL - S001 - H01 - AB - V1" } },
+          "metrics": { "costMicros": "5005000", "impressions": "120" },
+          "segments": { "date": "2026-11-21" }
+        }
+      ],
+      "fieldMask": "customer.id,customer.currencyCode,customer.timeZone,campaign.id,campaign.name,adGroup.id,adGroup.name,adGroupAd.ad.id,adGroupAd.ad.name,segments.date,metrics.costMicros,metrics.impressions,metrics.clicks,metrics.conversions,metrics.conversionsValue,metrics.viewThroughConversions",
+      "requestId": "fixture-req-0001"
+    }
+  ]
+}

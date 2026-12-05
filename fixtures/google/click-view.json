@@ -1,0 +1,28 @@
+{
+  "_comment": "Google Ads API v20 googleAds:searchStream response for: SELECT click_view.gclid, click_view.ad_group_ad, campaign.id, ad_group.id, segments.date FROM click_view WHERE segments.date = '2026-11-20'. click_view carries gclid only: gbraid/wbraid (iOS) clicks are never listed per click, so they cannot be joined to an ad. Fictional data.",
+  "request": {
+    "method": "POST",
+    "path": "/v20/customers/4810000001/googleAds:searchStream",
+    "query": "SELECT click_view.gclid, click_view.ad_group_ad, campaign.id, ad_group.id, segments.date FROM click_view WHERE segments.date = '2026-11-20'"
+  },
+  "response": [
+    {
+      "results": [
+        {
+          "clickView": { "resourceName": "customers/4810000001/clickViews/2026-11-20~Cj0KCQiAfixture001", "gclid": "Cj0KCQiAfixture001", "adGroupAd": "customers/4810000001/adGroupAds/150000000001~700000000001" },
+          "campaign": { "resourceName": "customers/4810000001/campaigns/21000000001", "id": "21000000001" },
+          "adGroup": { "resourceName": "customers/4810000001/adGroups/150000000001", "id": "150000000001" },
+          "segments": { "date": "2026-11-20" }
+        },
+        {
+          "clickView": { "resourceName": "customers/4810000001/clickViews/2026-11-20~Cj0KCQiAfixture002", "gclid": "Cj0KCQiAfixture002", "adGroupAd": "customers/4810000001/adGroupAds/150000000001~700000000002" },
+          "campaign": { "resourceName": "customers/4810000001/campaigns/21000000001", "id": "21000000001" },
+          "adGroup": { "resourceName": "customers/4810000001/adGroups/150000000001", "id": "150000000001" },
+          "segments": { "date": "2026-11-20" }
+        }
+      ],
+      "fieldMask": "clickView.gclid,clickView.adGroupAd,campaign.id,adGroup.id,segments.date",
+      "requestId": "fixture-req-0002"
+    }
+  ]
+}
