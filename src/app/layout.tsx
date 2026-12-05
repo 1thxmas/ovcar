@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { KitScripts } from "@/components/kit-scripts";
+import { TourDriver } from "@/components/tour/driver";
 import { sl } from "@/messages/sl";
 import "./globals.css";
 
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <TourDriver />
         <KitScripts />
       </body>
     </html>

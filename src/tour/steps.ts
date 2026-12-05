@@ -1,0 +1,37 @@
+/**
+ * The autopilot tour is data (brief §7): ordered steps of route, target (a data-tour id), action,
+ * caption key and a done-when predicate on real job or trap state. The driver in
+ * src/components/tour/driver.tsx runs it; nothing here touches the DOM.
+ */
+export type CaptionKey = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j";
+
+export type DoneWhen =
+  | { kind: "dom"; tour: string } // an element the real response rendered
+  | { kind: "job"; status: "done" } // GET /api/task1 reports the fenced job done
+  | { kind: "trap"; no: number } // GET /api/traps holds a run of this trap newer than the step's start
+  | { kind: "dwell" }; // nothing to wait for but the caption
+
+export interface TourStep {
+  route: string;
+  target: string | null;
+  action: "click" | "none";
+  caption: CaptionKey;
+  doneWhen: DoneWhen;
+}
+
+export const TOUR: TourStep[] = [
+  { route: "/kanal/1", target: "task1-hand-run", action: "click", caption: "a", doneWhen: { kind: "dom", tour: "task1-hand-result" } },
+  { route: "/kanal/1", target: "task1-hand-result", action: "none", caption: "b", doneWhen: { kind: "dwell" } },
+  { route: "/kanal/1", target: "task1-fence-run", action: "click", caption: "c", doneWhen: { kind: "job", status: "done" } },
+  { route: "/kanal/1", target: "task1-price", action: "click", caption: "d", doneWhen: { kind: "dom", tour: "task1-price-result" } },
+  { route: "/pasti", target: "trap3-run", action: "click", caption: "e", doneWhen: { kind: "trap", no: 3 } },
+  { route: "/pasti", target: "trap3-evidence", action: "click", caption: "f", doneWhen: { kind: "dom", tour: "trap-sheet" } },
+  { route: "/pasti", target: "trap4-run", action: "click", caption: "g", doneWhen: { kind: "trap", no: 4 } },
+  { route: "/pasti", target: "trap4-evidence", action: "click", caption: "h", doneWhen: { kind: "dom", tour: "trap-sheet" } },
+  { route: "/rentgen", target: "rentgen-toggle", action: "click", caption: "i", doneWhen: { kind: "dom", tour: "rentgen-raw" } },
+  { route: "/", target: null, action: "none", caption: "j", doneWhen: { kind: "dwell" } },
+];
+
+/** Brief §7: no fixed timers except a minimum caption dwell and a per-step timeout. */
+export const MIN_DWELL_MS = 2_500;
+export const STEP_TIMEOUT_MS = 20_000;

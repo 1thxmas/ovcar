@@ -123,7 +123,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
         <div><Button variant="secondary" onClick={runHand} disabled={handBusy} data-tour="task1-hand-run">{handBusy ? sl.traps.running : t.handRun}</Button></div>
         {err === "hand" && <ErrorCard onRetry={runHand} onManual={() => setErr(null)} />}
         {hand && (
-          <div className="flex flex-col gap-3" data-tour="task1-hand-result">
+          <div className="flex flex-col gap-3" data-tour="task1-hand-result" data-n={hand.n} data-m={hand.m}>
             <p className="text-lg font-medium text-bad">{t.handResult(hand.n, hand.m)}</p>
             <p className="text-sm font-medium">{t.handFailing}: {hand.failingPages}</p>
             <ul className="flex max-h-80 flex-col overflow-y-auto border-t border-border">

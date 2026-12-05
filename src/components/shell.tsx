@@ -7,8 +7,8 @@ export const NAV = [
 ] as const;
 // Rentgen, /how and /prva-dva-tedna join the nav when their ship line passes (brief §3).
 
-// The tour slips to ship line 2 (brief §3), so the main action is Task 1 by hand until it lands.
-export const PRIMARY_HREF = "/kanal/1?arm=hand";
+// The one primary action starts the autopilot tour (brief §7); it begins on Task 1.
+export const PRIMARY_HREF = "/kanal/1?tour=1";
 const DEFAULT_REPO = "https://github.com/1thxmas/petstile-demo";
 export const repoUrl = () => env().REPO_URL ?? DEFAULT_REPO;
 
@@ -73,6 +73,7 @@ export function SiteFooter() {
               {NAV.map((n) => <li key={n.href}><a href={n.href}>{n.label}</a></li>)}
             </ul></div>
             <div className="span-3 footer__col"><h3>{f.groups.about}</h3><ul>
+              <li><a href="/prva-dva-tedna">{f.firstWeeks}</a></li>
               <li><a href={repoUrl()}>{f.repo}</a></li>
             </ul></div>
           </div>
@@ -90,6 +91,7 @@ export function ToolFooter() {
   return (
     <footer className="border-t border-border py-6 text-sm text-muted-foreground">
       <div className="wrap flex flex-wrap gap-x-4 gap-y-1">
+        <a className="link" href="/prva-dva-tedna">{sl.footer.firstWeeks}</a>
         <a className="link" href={repoUrl()}>{sl.footer.repo}</a>
         <span>{sl.footer.commit} <code>{commitSha()}</code></span>
         <span>{sl.footer.modes}: {modesLine()}</span>

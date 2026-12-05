@@ -10,8 +10,7 @@ export const sl = {
     h1: "Tri prošnje iz marketinga. Dva načina, kako jih izpeljati.", // verbatim
     sub: "Na roke se sledenje tiho pokvari. Tukaj vsako tako napako ujame test.", // verbatim
     framing: "Demo ob prijavi: interno orodje za izmišljeno znamko. Vsi podatki so sintetični, razen tvojega klika.", // verbatim
-    cta: "Pokaži mi · 90 s", // verbatim; returns with the tour (ship line 2)
-    primary: "Na roke: 25 landerjev",
+    primary: "Pokaži mi · 90 s", // verbatim; starts the tour
     window: "Kanal #dev-marketing s prvim sporočilom",
   },
   meta: {
@@ -39,6 +38,27 @@ export const sl = {
     stepFailed: "Ta korak ni uspel. Nič ni izgubljeno, lahko ga ponoviš.",
     busy: "Preveč zagonov naenkrat. Počakaj minuto in poskusi znova.", // not from the brief
   }, // verbatim
+  tour: {
+    label: "Vodeni ogled",
+    captions: {
+      a: "Tine želi 25 landerjev. Najprej na roke.",
+      b: "25 kopij. Brez click ID-ja: {n}. Stara cena: {m}.",
+      c: "Zdaj isto prek infrastrukture: ena predloga, 25 pasem iz podatkov.",
+      d: "Cena se spremeni enkrat. Vseh 25 strani jo prevzame samo.",
+      e: "Past 3: skrajšana povezava. Na roke se click ID izgubi že pri prvi preusmeritvi.",
+      f: "Z ograjo ga preusmeritev prenese naprej.",
+      g: "Past 4: nakup tri dni pozneje v Safariju. Piškotka ni več.",
+      h: "Click ID je shranjen na strežniku. Nakup je pripisan oglasu.",
+      i: "Rentgen: ista vrstica, kot jo vidi marketing in kot jo vrne API.",
+      j: "To je vse. Od tu naprej klikaj po svoje.",
+    }, // verbatim (brief §7)
+    step: (i: number, n: number) => `Korak ${i} od ${n}`,
+    pause: "Premor",
+    resume: "Nadaljuj",
+    skip: "Preskoči",
+    exit: "Izhod",
+    close: "Zapri",
+  },
   traps: {
     title: "Pasti",
     lead: "Devet načinov, kako se klik izgubi med oglasom in naročilom. Vsako past poženeš v obeh izvedbah.",

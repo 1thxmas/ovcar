@@ -10,7 +10,7 @@ export function Sheet({ open, onOpenChange, title, closeLabel, children }: {
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[100] bg-black/40" />
-        <Dialog.Content className="fixed inset-y-0 right-0 z-[101] flex w-full max-w-xl flex-col bg-background text-foreground shadow-xl outline-none" aria-describedby={undefined}>
+        <Dialog.Content data-tour="trap-sheet" className="fixed inset-y-0 right-0 z-[101] flex w-full max-w-xl flex-col bg-background text-foreground shadow-xl outline-none" aria-describedby={undefined}>
           <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
             <Dialog.Title className="text-lg font-medium" style={{ fontSize: "1.25rem", lineHeight: 1.3, margin: 0, letterSpacing: 0 }}>{title}</Dialog.Title>
             <Dialog.Close className="btn btn--secondary btn--sm min-h-11 shrink-0">{closeLabel}</Dialog.Close>
