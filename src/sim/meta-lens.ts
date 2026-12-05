@@ -105,8 +105,13 @@ export function metaRows(w: LensWorld, fetchedAt: Date, since: string, until: st
     const key = `${o.truthAdId}|${accountDayOf(o.truthClickTs, tz)}`;
     const b = buys.get(key) ?? { click7d: 0, view1d: 0, v7: 0, v1: 0 };
     const value = scale(o.valueMinor, w.valueBp[ad.campaignId] ?? 10_000);
-    if (m.window === "7d_click") (b.click7d++, (b.v7 += value));
-    else (b.view1d++, (b.v1 += value));
+    if (m.window === "7d_click") {
+      b.click7d++;
+      b.v7 += value;
+    } else {
+      b.view1d++;
+      b.v1 += value;
+    }
     buys.set(key, b);
   }
 
