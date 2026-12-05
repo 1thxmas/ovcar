@@ -1,6 +1,8 @@
 import type { OutboxSender } from "@/outbox/drain";
+import { KlaviyoClient, type KlaviyoRequest } from "./client";
 
-/** Stub (contract frozen for SL2-D): send one klaviyo outbox row through the Klaviyo adapter. */
-export const klaviyoSend: OutboxSender = async () => {
-  throw new Error("klaviyo sender not built yet");
+/** Send one klaviyo outbox row: the stored request goes out as is through the adapter. Throws on a vendor error. */
+export const klaviyoSend: OutboxSender = async (row, f) => {
+  const r = await new KlaviyoClient(f).call(row.payload as KlaviyoRequest);
+  return { status: r.status, body: r.body };
 };
