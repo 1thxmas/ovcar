@@ -24,8 +24,9 @@ export const TOUR: TourStep[] = [
   { route: "/kanal/1", target: "task1-hand-result", action: "none", caption: "b", doneWhen: { kind: "dwell" } },
   { route: "/kanal/1", target: "task1-fence-run", action: "click", caption: "c", doneWhen: { kind: "job", status: "done" } },
   { route: "/kanal/1", target: "task1-price", action: "click", caption: "d", doneWhen: { kind: "dom", tour: "task1-price-result" } },
-  { route: "/pasti", target: "trap3-run", action: "click", caption: "e", doneWhen: { kind: "trap", no: 3 } },
-  { route: "/pasti", target: "trap3-evidence", action: "click", caption: "f", doneWhen: { kind: "dom", tour: "trap-sheet" } },
+  // Request 2 (fresh-eyes review: the tour showed only request 1). Each Task 2 run is isolated, so pressing it is safe for every visitor.
+  { route: "/kanal/2", target: "task2-hand-run", action: "click", caption: "e", doneWhen: { kind: "dom", tour: "task2-hand-result" } },
+  { route: "/kanal/2", target: "task2-fence-run", action: "click", caption: "f", doneWhen: { kind: "dom", tour: "task2-fence-result" } },
   { route: "/pasti", target: "trap4-run", action: "click", caption: "g", doneWhen: { kind: "trap", no: 4 } },
   { route: "/pasti", target: "trap4-evidence", action: "click", caption: "h", doneWhen: { kind: "dom", tour: "trap-sheet" } },
   { route: "/rentgen", target: "rentgen-toggle", action: "click", caption: "i", doneWhen: { kind: "dom", tour: "rentgen-raw" } },
