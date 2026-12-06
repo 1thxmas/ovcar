@@ -18,21 +18,25 @@ async function runTrap(no: number): Promise<TrapResult> {
   return r.json();
 }
 
-function ArmBadge({ arm, label }: { arm: ArmResult; label: string }) {
+const outcomeLabel = (no: number, arm: ArmResult) => t.outcomeByTrap[no]?.[arm.outcome] ?? t.outcome[arm.outcome];
+
+function ArmBadge({ arm, label, no }: { arm: ArmResult; label: string; no: number }) {
   const good = arm.arm === "fenced";
   return (
     <div className="flex flex-col gap-1">
       <span className="text-[13px] text-muted-foreground">{label}</span>
-      <Badge tone={good ? "ok" : "bad"}>{t.outcome[arm.outcome]}</Badge>
+      <Badge tone={good ? "ok" : "bad"}>{outcomeLabel(no, arm)}</Badge>
       {!arm.asExpected && <span className="text-[13px] font-medium text-bad">{t.unexpected}</span>}
     </div>
   );
 }
 
-function ArmEvidence({ arm, label }: { arm: ArmResult; label: string }) {
+function ArmEvidence({ arm, label, no }: { arm: ArmResult; label: string; no: number }) {
+  const story = t.stories[no - 1]?.[arm.arm === "fenced" ? "fence" : "hand"];
   return (
     <section className="flex flex-col gap-3 border-t border-border pt-4">
-      <h3 className="text-base font-medium">{label}: {t.outcome[arm.outcome]}</h3>
+      <h3 className="text-base font-medium">{label}: {outcomeLabel(no, arm)}</h3>
+      {story && <p className="text-[15px] leading-relaxed">{story}</p>}
       {!arm.asExpected && <p className="text-sm text-muted-foreground">{t.unexpected}</p>}
       <details className="more">
       <summary>{DETAILS}</summary>
@@ -108,8 +112,8 @@ export function TrapBoard({ traps }: { traps: { no: number; profile: string | nu
                     {s.status === "error" && <p className="text-sm text-bad">{s.busy ? sl.states.busy : sl.states.stepFailed}</p>}
                     {s.result && (
                       <div className="flex flex-wrap gap-4">
-                        <ArmBadge arm={s.result.byHand} label={sl.arms.byHand} />
-                        <ArmBadge arm={s.result.fenced} label={sl.arms.fenced} />
+                        <ArmBadge arm={s.result.byHand} label={sl.arms.byHand} no={no} />
+                        <ArmBadge arm={s.result.fenced} label={sl.arms.fenced} no={no} />
                       </div>
                     )}
                     {s.status === "running" && <p className="text-sm text-muted-foreground">{t.running}</p>}
@@ -134,8 +138,8 @@ export function TrapBoard({ traps }: { traps: { no: number; profile: string | nu
       <Sheet open={open !== null && !!shown} onOpenChange={(o) => !o && setOpen(null)} title={open ? `${open}. ${t.titles[open - 1]}` : ""} closeLabel={t.close}>
         {shown && (
           <div className="flex flex-col gap-6">
-            <ArmEvidence arm={shown.byHand} label={sl.arms.byHand} />
-            <ArmEvidence arm={shown.fenced} label={sl.arms.fenced} />
+            <ArmEvidence arm={shown.byHand} label={sl.arms.byHand} no={open!} />
+            <ArmEvidence arm={shown.fenced} label={sl.arms.fenced} no={open!} />
             {shown.flags.length > 0 && (
               <details className="more">
                 <summary>{t.flags}: {shown.flags.length}</summary>

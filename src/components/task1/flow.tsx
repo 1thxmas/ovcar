@@ -103,8 +103,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
         {err === "hand" && <ErrorCard onRetry={runHand} onManual={() => setErr(null)} />}
         {hand && (
           <div ref={handRef} className="flex scroll-mt-20 flex-col gap-3" data-tour="task1-hand-result" data-n={hand.n} data-m={hand.m}>
-            <p className="text-lg font-medium text-bad">{t.handResult(hand.n, hand.m)}</p>
-            <p className="text-sm font-medium">{t.handFailing}: {hand.failingPages}</p>
+            <p className="text-lg font-medium text-bad">{t.handResult(hand.n, hand.m, hand.failingPages)}</p>
             <Details>
               <p className="text-[13px] text-muted-foreground">{t.handOverlap}</p>
               <ul className="flex max-h-80 flex-col overflow-y-auto border-t border-border">
