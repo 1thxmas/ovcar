@@ -12,6 +12,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,
 .l-hero{padding-top:36px}
 h1{font:700 clamp(30px,6vw,46px)/1.1 ui-serif,Georgia,serif;margin:0 0 16px;letter-spacing:-.01em}
 .l-hero p{font-size:19px;margin:0 0 8px;color:var(--ink)}
+.l-product{margin:20px 0 0;padding:16px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.l-product svg{display:block;width:100%;max-width:360px;height:auto;margin:0 auto}
 h2{font:700 24px/1.2 ui-serif,Georgia,serif;margin:36px 0 10px}
 .l-breed p{margin:0}
 .l-benefits ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}

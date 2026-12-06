@@ -166,7 +166,7 @@ export const sl = {
     priceHand: (edited: number, stillOld: number) => `Strani, popravljene na roke: ${edited}. Strani s staro ceno: ${stillOld}.`,
     priceNeedsJob: "Najprej naredi strani z Ovčarjem.",
     breedsH: "Katera pasma prodaja",
-    breedsLead: "Kampanja Gelenk-Fit, 21 dni, izmišljeni podatki trgovine. Prihodek po popustu, brez DDV in poštnine.",
+    breedsLead: "Zakaj strani po pasmah: tako prodaja obstoječi izdelek Gelenk-Fit v 21 dneh (izmišljeni podatki). Prihodek po popustu, brez DDV in poštnine.",
     cols: { breed: "Pasma", clicks: "Kliki", orders: "Naročila", cr: "Konverzija", revenue: "Prihodek" },
     noBreeds: "Podatkov še ni.",
     steps: {
