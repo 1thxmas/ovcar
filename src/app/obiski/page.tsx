@@ -33,7 +33,7 @@ export default async function Obiski({ searchParams }: { searchParams: Promise<{
           ) : !admin ? (
             <form method="post" action="/api/admin/login" className="flex max-w-md flex-col gap-3">
               <label htmlFor="token">{v.token}</label>
-              <input id="token" name="token" type="password" autoComplete="current-password" required className="min-h-11 border border-border-strong bg-surface px-3" />
+              <input id="token" name="token" type="password" autoComplete="current-password" required className="min-h-11 border border-muted-foreground bg-surface px-3" />
               {q.napaka ? <p role="alert" className="text-bad">{v.wrong}</p> : null}
               <Button type="submit">{v.enter}</Button>
             </form>

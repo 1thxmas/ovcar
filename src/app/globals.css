@@ -113,7 +113,7 @@ main.tool { padding-top: calc(var(--nav, 72px) + var(--s-7)); padding-bottom: va
 .checkout__demo { margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4) var(--s-4); border: 1px dashed var(--line-strong); display: grid; gap: var(--s-3); font-size: var(--t-small); }
 .checkout__demo legend { padding: 0 var(--s-1); font-weight: 600; }
 .checkout__demo label { display: grid; gap: var(--s-1); }
-.checkout__demo select { min-height: 44px; padding: 0 var(--s-2); border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+.checkout__demo select { min-height: 44px; padding: 0 var(--s-2); border: 1px solid var(--muted); background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
 .checkout__demo p { margin: 0; color: var(--bad, #b42318); }
 .checkout__demo p.checkout__note { color: var(--muted); }
 .checkout a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
