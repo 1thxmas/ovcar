@@ -118,7 +118,7 @@ export function Task3Flow({ arm }: { arm: "hand" | "fence" | null }) {
               <ul className="[display:grid] grid-cols-2 gap-px border border-border bg-border lg:grid-cols-3">
                 {view.grid.map((g) => (
                   <li key={g.url} className="flex bg-background p-3">
-                    <a className="link font-medium" href={new URL(g.url).pathname}>{g.name}</a>
+                    <a className="link font-medium" href={new URL(g.url).pathname}>{g.breed ? g.name : t.allBreeds}</a>
                   </li>
                 ))}
               </ul>

@@ -33,7 +33,7 @@ function ArmEvidence({ arm, label }: { arm: ArmResult; label: string }) {
   return (
     <section className="flex flex-col gap-3 border-t border-border pt-4">
       <h3 className="text-base font-medium">{label}: {t.outcome[arm.outcome]}</h3>
-      <p className="text-sm text-muted-foreground">{arm.asExpected ? t.expected : t.unexpected}</p>
+      {!arm.asExpected && <p className="text-sm text-muted-foreground">{t.unexpected}</p>}
       <details className="more">
       <summary>{DETAILS}</summary>
       <div className="flex flex-col gap-3 pb-2">

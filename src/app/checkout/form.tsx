@@ -81,7 +81,7 @@ export function CheckoutForm(props: { m: string; p: string; pk: string; ovc: str
           )}
         </div>
         <div className="checkout__ovcar" lang="sl">
-          <h2>{sl.checkout.attribution}: {sl.checkout.level[paid.attribution.level] ?? paid.attribution.level}</h2>
+          <h2>{sl.checkout.level[paid.attribution.level] ?? paid.attribution.level}</h2>
           {paid.coupon?.accepted && <p>{sl.checkout.discount}: {fmt(paid.coupon.discountMinor, paid.currency)} ({sl.checkout.couponReasons.ok})</p>}
           {paid.replayed && <p role="note"><strong>{sl.checkout.replayed}</strong></p>}
           {/* the answer is the heading; why, which click and which ad stay closed (voice.md rule 8) */}
