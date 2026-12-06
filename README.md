@@ -177,6 +177,9 @@ build VM has no keys and no route to Meta or Klaviyo.
 4. The daily cron (`/api/cron/reset`, 03:17 UTC) restores the seed, deletes synthetic rows and purges real
    rows older than 30 days.
 5. Check `/api/health`. It returns 200 with the seed version and the integration modes.
+6. Put the functions in the database's region (Project Settings → Functions; here `fra1` for a Frankfurt
+   Neon database) and allow 60 s. Each job step makes dozens of small queries; from `iad1` to Frankfurt a
+   step ran past its 8 s budget and the Ovčar buttons failed. In the same region a step takes under 3 s.
 
 Without `CHECKOUT_ORIGIN`, checkout shares the shop's origin and the cross-origin hop exists only in the
 traps' synthetic profiles; the Pasti screen says so.
