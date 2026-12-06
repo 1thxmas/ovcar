@@ -88,6 +88,46 @@ export function SiteFooter() {
   );
 }
 
+/** The guided path: where you are among the five stops and one button to the next (owner: people did not know where to click). */
+export function NextStep({ at }: { at: number }) {
+  const p = sl.path;
+  const steps = p.steps;
+  const next = steps[at + 1];
+  return (
+    <nav className="border-t border-border py-8" aria-label={p.label} data-next-step>
+      <div className="wrap flex flex-col gap-5">
+        <ol className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          {steps.map((s, i) => (
+            <li key={s.href}>
+              <a className={i === at ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground"} href={s.href} aria-current={i === at ? "step" : undefined}>
+                {i + 1}. {s.short}
+              </a>
+            </li>
+          ))}
+        </ol>
+        {next ? (
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-1">
+              <span className="text-sm text-muted-foreground">{p.at(at + 2, steps.length)}</span>
+              <span className="t-h3">{next.title}</span>
+              <span className="max-w-[60ch] text-muted-foreground">{next.see}</span>
+            </div>
+            <a className="btn btn--primary self-start sm:self-auto" href={next.href} data-next-href={next.href}>{p.next}<Arrow /></a>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-1">
+              <span className="t-h3">{p.endH}</span>
+              <span className="max-w-[60ch] text-muted-foreground">{p.endLead}</span>
+            </div>
+            <a className="btn btn--primary self-start sm:self-auto" href="/how" data-next-href="/how">{p.endCta}<Arrow /></a>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}
+
 /** Tool screens: one line with the repo link, commit and modes. */
 export function ToolFooter() {
   return (

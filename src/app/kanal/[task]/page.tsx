@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChannelBar, ChannelMessage } from "@/components/channel/message";
-import { SiteHeader, ToolFooter } from "@/components/shell";
+import { NextStep, SiteHeader, ToolFooter } from "@/components/shell";
 import { Task1Flow } from "@/components/task1/flow";
 import { Task2Flow } from "@/components/task2/flow";
 import { Task3Flow } from "@/components/task3/flow";
@@ -61,10 +61,12 @@ export default async function TaskPage({ params, searchParams }: { params: Promi
               <h1 className="t-h2">{tt.title}</h1>
               <p className="t-lead max-w-[60ch]">{tt.lead}</p>
               <div className="chan ui ui-chan max-w-3xl"><ChannelBar /><ChannelMessage msg={sl.channel.messages[Number(task) - 1]!} later={false} /></div>
+              <p className="max-w-[60ch] font-medium" data-how-to>{sl.path.howTo}</p>
             </div>
             {task === "2" ? <Task2Flow arm={arm} /> : <Task3Flow arm={arm} />}
           </div>
         </main>
+        <NextStep at={Number(task) - 1} />
         <ToolFooter />
       </>
     );
@@ -78,6 +80,7 @@ export default async function TaskPage({ params, searchParams }: { params: Promi
             <h1 className="t-h2">{t.title}</h1>
             <p className="t-lead max-w-[60ch]">{t.lead}</p>
             <div className="chan ui ui-chan max-w-3xl"><ChannelBar /><ChannelMessage msg={sl.channel.messages[0]} later={false} /></div>
+            <p className="max-w-[60ch] font-medium" data-how-to>{sl.path.howTo}</p>
           </div>
           <Task1Flow arm={arm} />
           <section className="flex flex-col gap-3" aria-labelledby="pasme-h">
@@ -87,6 +90,7 @@ export default async function TaskPage({ params, searchParams }: { params: Promi
           </section>
         </div>
       </main>
+      <NextStep at={0} />
       <ToolFooter />
     </>
   );

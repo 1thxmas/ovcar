@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SiteHeader, ToolFooter } from "@/components/shell";
+import { NextStep, SiteHeader, ToolFooter } from "@/components/shell";
 import { RentgenViews } from "@/components/rentgen/views";
 import { getDb } from "@/db/client";
 import { sl } from "@/messages/sl";
@@ -43,6 +43,7 @@ export default async function Rentgen({ searchParams }: { searchParams: Promise<
           {overview ? <RentgenViews o={overview} detail={detail && detail.account.id === overview.account.id ? detail : null} /> : <p role="status">{q.m ? t.noData : t.notPulled}</p>}
         </div>
       </main>
+      <NextStep at={4} />
       <ToolFooter />
     </>
   );

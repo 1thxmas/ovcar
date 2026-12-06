@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SiteHeader, ToolFooter } from "@/components/shell";
+import { NextStep, SiteHeader, ToolFooter } from "@/components/shell";
 import { TrapBoard } from "@/components/traps/board";
 import { sl } from "@/messages/sl";
 import { TRAPS } from "@/traps";
@@ -23,6 +23,7 @@ export default function PastiPage() {
           <TrapBoard traps={traps} />
         </div>
       </main>
+      <NextStep at={3} />
       <ToolFooter />
     </>
   );
