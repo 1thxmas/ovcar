@@ -341,7 +341,7 @@ export const jobSteps = pgTable(
     jobId: uuid("job_id").notNull().references(() => jobs.id, { onDelete: "cascade" }),
     key: text("key").notNull(),
     ord: integer("ord").notNull(),
-    status: text("status").notNull(), // pending | done | failed
+    status: text("status").notNull(), // pending | running (claimed) | done | failed
     attempts: integer("attempts").notNull().default(0),
     log: jsonb("log").notNull().default(sql`'[]'::jsonb`),
     output: jsonb("output"),

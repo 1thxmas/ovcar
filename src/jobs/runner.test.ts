@@ -30,4 +30,20 @@ describe("job runner", () => {
     await runNextStep(db, systemClock, def, id);
     expect(calls).toBe(1);
   });
+
+  it("two calls at once run a step once; the loser leaves the winner's result alone (code review SL3 #4)", async () => {
+    const db = await testDb();
+    let runs = 0;
+    const slow: JobDef<{ n: number }> = {
+      kind: "test-job-claim",
+      input: z.object({ n: z.number() }),
+      steps: () => [{ key: "only", title: "Only", run: async () => { runs++; await new Promise((r) => setTimeout(r, 300)); return { ok: true }; } }],
+    };
+    const id = await createJob(db, systemClock, slow, { n: 1 });
+    await Promise.all([runNextStep(db, systemClock, slow, id), runNextStep(db, systemClock, slow, id)]);
+    expect(runs).toBe(1);
+    const after = await runNextStep(db, systemClock, slow, id);
+    expect(after).toMatchObject({ status: "done" });
+    expect(after?.steps[0]).toMatchObject({ status: "done", attempts: 1 });
+  });
 });

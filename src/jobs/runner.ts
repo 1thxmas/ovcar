@@ -1,4 +1,4 @@
-import { and, asc, eq, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, lt, or, sql } from "drizzle-orm";
 import type { z } from "zod";
 import type { Db } from "@/db/client";
 import { jobs, jobSteps } from "@/db/schema";
@@ -6,6 +6,9 @@ import type { Clock } from "@/domain/clock";
 
 /** Step contract (brief §11): idempotent on job+step key, done in 8 s or it fails and can be retried. */
 export const STEP_BUDGET_MS = 8_000;
+/** A claimed step whose call died is taken over after this long. */
+export const STEP_LEASE_MS = STEP_BUDGET_MS + 4_000;
+const CLAIM_WAIT_MS = 400;
 
 export interface StepCtx<I> {
   db: Db;
@@ -74,7 +77,18 @@ export async function runNextStep<I>(db: Db, clock: Clock, def: JobDef<I>, jobId
   if (!step) throw new Error(`job ${def.kind} has no step ${next.key}`);
   const prior = Object.fromEntries(rows.filter((r) => r.status === "done").map((r) => [r.key, r.output]));
   const log: string[] = [];
-  await db.update(jobSteps).set({ attempts: sql`${jobSteps.attempts} + 1`, updatedAt: clock.now() }).where(and(eq(jobSteps.jobId, jobId), eq(jobSteps.key, next.key)));
+  // Claim the step (code review SL3 #4): two calls at once (a double click, two visitors, the tour and a
+  // click) must not run the same step. A claim older than the lease belongs to a call that died; take it over.
+  const staleBefore = new Date(clock.now().getTime() - STEP_LEASE_MS);
+  const claimed = await db
+    .update(jobSteps)
+    .set({ status: "running", attempts: sql`${jobSteps.attempts} + 1`, updatedAt: clock.now() })
+    .where(and(eq(jobSteps.jobId, jobId), eq(jobSteps.key, next.key), or(inArray(jobSteps.status, ["pending", "failed"]), and(eq(jobSteps.status, "running"), lt(jobSteps.updatedAt, staleBefore)))))
+    .returning({ key: jobSteps.key });
+  if (claimed.length === 0) {
+    await new Promise((r) => setTimeout(r, CLAIM_WAIT_MS)); // someone else is running it: let the caller poll gently
+    return getJob(db, def, jobId);
+  }
   let timer: NodeJS.Timeout | undefined;
   try {
     const output = await Promise.race([
@@ -88,7 +102,7 @@ export async function runNextStep<I>(db: Db, clock: Clock, def: JobDef<I>, jobId
     if (rows.at(-1)?.key === next.key) await db.update(jobs).set({ status: "done", finishedAt: clock.now() }).where(eq(jobs.id, jobId));
   } catch (err) {
     log.push(`error: ${err instanceof Error ? err.message : String(err)}`);
-    await db.update(jobSteps).set({ status: "failed", log, updatedAt: clock.now() }).where(and(eq(jobSteps.jobId, jobId), eq(jobSteps.key, next.key)));
+    await db.update(jobSteps).set({ status: "failed", log, updatedAt: clock.now() }).where(and(eq(jobSteps.jobId, jobId), eq(jobSteps.key, next.key), eq(jobSteps.status, "running")));
   } finally {
     clearTimeout(timer);
   }
