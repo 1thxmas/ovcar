@@ -12,3 +12,9 @@ Live pass 2026-12-06: the Task 1 and 3 jobs had been stuck since the iad1 timeou
 Done after the fresh-eyes review: an inline SVG product tin on landers (no image request), the tour shows request 2 in place of trap 3 (still 10 steps, 82 s), Task 1's Gelenk-Fit sales table says why it is there. Still open: the lander URL shows the long ovc token (by design: it carries the click).
 Lessons: QA caught both SL2 blockers that tests missed because the tests ran each task alone; anything a trap writes must be tagged so other tasks' scopes skip it. Fourteen parallel agents at once all hit the usage limit together: fewer, bounded agents finish more.
 source: ship-3
+
+## 2026-12-06: guided path
+- Owner asked whether a stranger knows where to click. Screens were clear; the route between them was not.
+- Added: arm cards numbered "1. Na roke" / "2. Z Ovčarjem", one how-to line under each request message, and a NextStep strip (src/components/shell.tsx, strings in sl.path) on /kanal/1-3, /pasti and /rentgen: five stops, "Korak x od 5", one Naprej button; the last stop points to /how.
+- A secondary "go alone" link in the home hero broke check:mobile at 390×664 (buttons pushed below the fold); dropped it.
+- Deployed 3f27e04; live tour passes 10/10; tasks reset.
