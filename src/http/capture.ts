@@ -1,4 +1,4 @@
-import { and, desc, eq, gte, isNotNull, or } from "drizzle-orm";
+import { and, desc, eq, gte, isNotNull, lte, or } from "drizzle-orm";
 import { clicks, events, visitors } from "@/db/schema";
 import { DAY } from "@/domain/clock";
 import { CLICK_TOKEN_PARAM, PLATFORM_CLICK_IDS, VISITOR_COOKIE } from "@/tracking/params";
@@ -115,6 +115,7 @@ export async function latestPaidClick(deps: Deps, visitorId: string) {
       and(
         eq(clicks.visitorId, visitorId),
         gte(clicks.ts, since),
+        lte(clicks.ts, deps.clock.now()), // as of now: a replay must not see clicks made after the order
         or(
           isNotNull(clicks.sub3),
           isNotNull(clicks.utmSource),

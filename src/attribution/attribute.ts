@@ -32,8 +32,13 @@ export async function attribute(deps: Deps, input: { tokenClickId: string | null
   let tokenVisitorId: string | null = null;
   if (input.tokenClickId) {
     const [c] = await deps.db.select().from(clicks).where(eq(clicks.id, input.tokenClickId));
-    if (c && sameMarket(c) && deps.clock.now().getTime() - c.ts.getTime() <= ATTRIBUTION_WINDOW_MS && levelOf(c) !== "none")
+    if (c && sameMarket(c) && deps.clock.now().getTime() - c.ts.getTime() <= ATTRIBUTION_WINDOW_MS && levelOf(c) !== "none") {
+      // Last paid click (code review SL3 #5): an old tab's token loses to a newer paid click by the same visitor.
+      const who = input.visitorId ?? c.visitorId; // checkout is cross-origin: the token's own visitor when no cookie
+      const newer = who ? await latestPaidClick(deps, who) : null;
+      if (newer && sameMarket(newer) && newer.ts > c.ts) return { clickId: newer.id, reason: "visitor_cookie", level: levelOf(newer) };
       return { clickId: c.id, reason: "click_token", level: levelOf(c) };
+    }
     tokenVisitorId = c?.visitorId ?? null;
   }
   if (input.visitorId) {

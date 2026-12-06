@@ -89,6 +89,19 @@ describe("click path", () => {
     expect(o.attribution).toEqual({ clickId: firstClick, level: "ad", reason: "click_token" });
   });
 
+  it("an old tab's checkout link loses to a newer paid click by the same visitor (code review SL3 #5)", async () => {
+    const { f, browser, clock, order, db } = await setup("oldtab");
+    const { res: first } = await browser.navigate(`${SHOP}/go/${f.funnelSlug}?sub3=adA&fbclid=IwARa`);
+    const oldHref = checkoutHref(await first.text())!;
+    clock.advance(2 * DAY);
+    await browser.navigate(`${SHOP}/go/${f.funnelSlug}?sub3=adB&fbclid=IwARb`);
+    clock.advance(DAY);
+    const o = await order(oldHref, "oldtab");
+    const [c] = await db.select().from(clicks).where(eq(clicks.id, o.attribution.clickId!));
+    expect(c).toMatchObject({ sub3: "adB" });
+    expect(o.attribution).toMatchObject({ level: "ad", reason: "visitor_cookie" });
+  });
+
   it("is last paid click inside 7 days: the later paid click wins, nothing after 7 days", async () => {
     const { f, browser, clock, order, db } = await setup("window");
     await browser.navigate(`${SHOP}/go/${f.funnelSlug}?sub3=old&fbclid=IwAR1`);
