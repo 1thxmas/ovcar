@@ -140,6 +140,24 @@ main.tool { padding-top: calc(var(--nav, 72px) + var(--s-7)); padding-bottom: va
 @media (min-width: 900px) {
   .tour-bar__in { grid-template-columns: auto 1fr auto; grid-template-areas: "step cap act"; }
 }
+.tour-bar__progress { position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent); transform-origin: left; transition: transform 600ms ease; }
+.tour-bar__caption { animation: tour-cap 450ms ease-out; }
+@keyframes tour-cap { from { opacity: 0; transform: translateY(6px); } }
+/* the ghost cursor and the glow on what it points at */
+.tour-cursor { position: fixed; left: 0; top: 0; z-index: 130; pointer-events: none; opacity: 0; will-change: transform; }
+.tour-cursor.is-on { opacity: 1; }
+.tour-cursor svg { display: block; margin: -2px 0 0 -3px; filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.35)); }
+.tour-cursor__ring { position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 35%, transparent); opacity: 0; }
+.tour-cursor.is-tap svg { animation: tour-press 220ms ease-out; }
+.tour-cursor.is-tap .tour-cursor__ring { animation: tour-tap 650ms ease-out; }
+@keyframes tour-press { 50% { transform: scale(0.82); } }
+@keyframes tour-tap { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+.tour-focus { outline: 3px solid var(--accent); outline-offset: 4px; animation: tour-glow 1.8s ease-in-out infinite; }
+@keyframes tour-glow { 50% { outline-color: color-mix(in srgb, var(--accent) 25%, transparent); outline-offset: 7px; } }
+@media (prefers-reduced-motion: reduce) {
+  .tour-bar__caption, .tour-focus, .tour-cursor.is-tap svg, .tour-cursor.is-tap .tour-cursor__ring { animation: none; }
+  .tour-bar__progress { transition: none; }
+}
 /* the tour scrolls its target below the sticky header */
 [data-tour] { scroll-margin-top: 5rem; scroll-margin-bottom: 9rem; }
 

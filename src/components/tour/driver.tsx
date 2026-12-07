@@ -23,6 +23,61 @@ const trapState = async (no: number) => JSON.stringify((await json("/api/traps")
 
 class Cancelled extends Error {}
 
+/*
+ * The ghost cursor (owner: "an animated presentation you can also use yourself"). It glides to the
+ * target, taps it, and the target glows; the real click is still element.click() on the real button.
+ * Its position survives page loads so it continues from where it was.
+ */
+const CUR = "ovc-tour-cursor";
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+type Pt = { x: number; y: number };
+function cursorEl(): HTMLElement {
+  let c = document.getElementById("tour-cursor");
+  if (c) return c;
+  c = document.createElement("div");
+  c.id = "tour-cursor";
+  c.className = "tour-cursor";
+  c.setAttribute("aria-hidden", "true");
+  c.innerHTML = '<span class="tour-cursor__ring"></span><svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 2l17 9.5-7.5 2L9 21z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(c);
+  let at: Pt | null = null;
+  try { at = JSON.parse(sessionStorage.getItem(CUR) ?? "null"); } catch {}
+  place(c, at ?? { x: innerWidth / 2, y: innerHeight - 140 }, false);
+  return c;
+}
+function place(c: HTMLElement, p: Pt, animate: boolean) {
+  c.style.transition = animate && !reduced() ? "transform 850ms cubic-bezier(.45,0,.2,1), opacity 300ms" : "opacity 300ms";
+  c.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px)`;
+  sessionStorage.setItem(CUR, JSON.stringify(p));
+}
+async function pointAt(el: HTMLElement) {
+  const r = el.getBoundingClientRect();
+  const c = cursorEl();
+  void c.offsetWidth;
+  c.classList.add("is-on");
+  place(c, { x: r.left + Math.min(r.width / 2, 80), y: r.top + Math.min(r.height * 0.6, 40) }, true);
+  await sleep(reduced() ? 0 : 900);
+}
+async function tap() {
+  const c = cursorEl();
+  c.classList.remove("is-tap");
+  void c.offsetWidth;
+  c.classList.add("is-tap");
+  await sleep(reduced() ? 0 : 220);
+}
+function hideCursor() {
+  const c = document.getElementById("tour-cursor");
+  c?.classList.remove("is-on");
+}
+function focusOn(el: HTMLElement | null) {
+  document.querySelectorAll(".tour-focus").forEach((e) => e.classList.remove("tour-focus"));
+  el?.classList.add("tour-focus");
+}
+function clearStage() {
+  hideCursor();
+  focusOn(null);
+}
+
 /** Wait until `test` passes, checking every 300 ms; throws after the step timeout or when cancelled. */
 async function until(test: () => Promise<boolean> | boolean, alive: () => boolean, deadline: number) {
   for (;;) {
@@ -57,13 +112,13 @@ async function runStep(i: number, ctx: Ctx): Promise<void> {
   const me = ++run.current;
   const alive = () => run.current === me;
   inFlight.current = false;
-  if (i >= TOUR.length) { save(null); setState({ i: TOUR.length - 1, status: "done", caption: t.captions.j }); return; }
+  if (i >= TOUR.length) { save(null); clearStage(); setState({ i: TOUR.length - 1, status: "done", caption: t.captions.j }); return; }
   const step = TOUR[i]!;
   save({ i, paused: false });
   if (location.pathname !== step.route) { location.assign(step.route); return; }
   document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); // close an open drawer
   // the end card offers only Zapri at once (QA R2-4)
-  if (isEndStep(i)) { save(null); setState({ i, status: "done", caption: captionFor(step) }); return; }
+  if (isEndStep(i)) { save(null); clearStage(); sessionStorage.removeItem(CUR); setState({ i, status: "done", caption: captionFor(step) }); return; }
   const shownAt = Date.now();
   const deadline = shownAt + STEP_TIMEOUT_MS;
   setState({ i, status: "running", caption: step.caption === "b" ? "" : t.captions[step.caption] });
@@ -82,6 +137,17 @@ async function runStep(i: number, ctx: Ctx): Promise<void> {
     }
     setState({ i, status: "running", caption: captionFor(step) });
     const before = step.doneWhen.kind === "trap" ? await trapState(step.doneWhen.no) : null;
+    const target = ready();
+    if (target) {
+      await sleep(reduced() ? 0 : 650); // let the smooth scroll settle before the cursor aims
+      if (!alive()) throw new Cancelled();
+      focusOn(target);
+      await pointAt(target);
+      if (!alive()) throw new Cancelled();
+      // the visitor took over while the cursor was on its way: do not click for them
+      if (load()?.paused) { inFlight.current = false; save({ i, paused: true }); return; }
+      if (step.action === "click" && !skip) await tap();
+    }
     if (step.action === "click" && !skip) ready()?.click();
     // A click can land on server-rendered HTML whose island has not hydrated yet (seen on /rentgen in dev):
     // nothing happens and the step times out. For steps that wait on the page, click again every 2 s while
@@ -94,7 +160,11 @@ async function runStep(i: number, ctx: Ctx): Promise<void> {
       if (retryClick && Date.now() - clickedAt > 2_000) { clickedAt = Date.now(); ready()?.click(); }
       return false;
     }, alive, deadline);
-    if (step.doneWhen.kind === "dom") sel(step.doneWhen.tour)?.scrollIntoView({ block: "start" });
+    if (step.doneWhen.kind === "dom") {
+      const result = sel(step.doneWhen.tour);
+      result?.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
+      if (result) { focusOn(result); hideCursor(); }
+    }
     await until(() => Date.now() - shownAt >= MIN_DWELL_MS, alive, Infinity);
     inFlight.current = false;
     // paused mid-step: the step finishes, then the tour waits at the next one
@@ -111,7 +181,8 @@ async function runStep(i: number, ctx: Ctx): Promise<void> {
  * The autopilot (brief §7). Started by `?tour=1` or the primary button; survives page loads through
  * sessionStorage. Per step: go to the route, scroll the target into view, call the same handler a tap
  * would (element.click()), wait for the done-when predicate on real state, keep the caption up for
- * at least 2.5 s. A failed step stops on the error card.
+ * at least the dwell. A ghost cursor glides to each target and taps it; a real tap anywhere pauses the
+ * tour and hands the page over. A failed step stops on the error card.
  */
 export function TourDriver() {
   const [state, setState] = useState<View | null>(null);
@@ -121,6 +192,8 @@ export function TourDriver() {
   const exit = useCallback(() => {
     run.current++;
     save(null);
+    clearStage();
+    sessionStorage.removeItem(CUR);
     setState(null);
   }, []);
 
@@ -140,25 +213,41 @@ export function TourDriver() {
     return () => clearTimeout(timer);
   }, [go]);
 
+  // Interactive: a real tap or click anywhere outside the bar pauses the tour and hands the page over.
+  const running = state?.status === "running";
+  useEffect(() => {
+    if (!running) return;
+    const onDown = (e: PointerEvent) => {
+      if (!e.isTrusted || (e.target as Element | null)?.closest?.(".tour-bar")) return;
+      const s = load();
+      save({ i: s?.i ?? 0, paused: true });
+      clearStage();
+      setState((v) => v && { ...v, status: "paused", caption: t.pausedByYou });
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    return () => document.removeEventListener("pointerdown", onDown, true);
+  }, [running]);
+
   useEffect(() => {
     (window as unknown as { __tour?: unknown }).__tour = state && { i: state.i, total: TOUR.length, status: state.status };
   }, [state]);
 
   if (!state) return null;
-  const pause = () => { save({ i: state.i, paused: true }); setState({ ...state, status: "paused" }); };
+  const pause = () => { save({ i: state.i, paused: true }); clearStage(); setState({ ...state, status: "paused" }); };
   const resume = () => {
-    if (inFlight.current) { save({ i: state.i, paused: false }); setState({ ...state, status: "running" }); }
+    if (inFlight.current) { save({ i: state.i, paused: false }); setState({ ...state, status: "running", caption: captionFor(TOUR[state.i]!) }); }
     else void go(load()?.i ?? state.i);
   };
 
   return (
     <div className="tour-bar" role="region" aria-label={t.label} aria-live="polite">
+      <div className="tour-bar__progress" style={{ transform: `scaleX(${(state.i + 1) / TOUR.length})` }} aria-hidden="true" />
       <div className="wrap tour-bar__in">
         <p className="tour-bar__step">{t.step(state.i + 1, TOUR.length)}</p>
         {state.status === "failed" ? (
           <p className="tour-bar__caption text-bad">{sl.states.stepFailed}</p>
         ) : (
-          <p className="tour-bar__caption">{state.caption}</p>
+          <p className="tour-bar__caption" key={state.caption}>{state.caption}</p>
         )}
         <div className="tour-bar__actions">
           {state.status === "failed" ? (
