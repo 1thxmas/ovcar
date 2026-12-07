@@ -11,6 +11,7 @@ export function MyClickCard() {
     fetch("/api/my-click").then((r) => (r.ok ? r.json() : { click: null })).then((b) => setClick(b.click), () => setClick(null));
   }, []);
   const t = sl.myClick;
+  if (click === null) return null; // no click from the application link: say nothing rather than explain an absence
   return (
     <aside id="tvoj-klik" className="myclick" aria-live="polite">
       <p className="myclick__h">{t.title}</p>
