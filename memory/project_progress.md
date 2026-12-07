@@ -26,3 +26,10 @@ source: ship-3
 - The "Tvoj klik" card is hidden when the visit has no click (it explained an absence).
 - Longer hero broke check:mobile at 390×664 twice; the hero copy is at its length limit.
 - Deployed f8cf5b0; live tour 10/10; tasks reset. Verdict given: send as is; the message matters more than more site work.
+
+## 2026-12-07: tour as a live product demo
+- Owner wanted the 90 s button to feel like an animated product demo that clicks around on its own, but stays usable.
+- The tour already clicked real buttons; added in src/components/tour/driver.tsx: a ghost cursor that glides to each target (position kept across page loads), a tap ripple, a glow ring on the target and then on the result, a progress bar and animated captions on the bar.
+- A real tap or click outside the bar pauses the tour, clears the cursor and glow, and says so (sl.tour.pausedByYou); "Nadaljuj" reruns that step. Reduced motion turns the animation off.
+- Deployed 0273aed; live tour 85.6 s, pause/resume verified on a phone viewport; tasks reset.
+- Local Postgres in the container stops between sessions: run `service postgresql start` before dev.
