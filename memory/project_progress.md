@@ -18,3 +18,11 @@ source: ship-3
 - Added: arm cards numbered "1. Na roke" / "2. Z Ovčarjem", one how-to line under each request message, and a NextStep strip (src/components/shell.tsx, strings in sl.path) on /kanal/1-3, /pasti and /rentgen: five stops, "Korak x od 5", one Naprej button; the last stop points to /how.
 - A secondary "go alone" link in the home hero broke check:mobile at 390×664 (buttons pushed below the fold); dropped it.
 - Deployed 3f27e04; live tour passes 10/10; tasks reset.
+
+## 2026-12-07: plain copy, ready to send
+- Owner asked for "way simpler" copy that says what the tool does, internal-tool tone, before sending applications.
+- Hero is now "Vsak nakup ostane pri pravem oglasu." + "Interno orodje za spletno trgovino. Naredi, kar prosi marketing, in ne izgubi, kateri oglas je prinesel nakup." Framing line says the button is an automatic tour.
+- Every "Na roke" lead starts "Kot se dela običajno: ..."; Ovčar leads say what it does in one sentence. Nav "Rentgen" is now "Meta proti trgovini"; traps are "Devet pogostih napak".
+- The "Tvoj klik" card is hidden when the visit has no click (it explained an absence).
+- Longer hero broke check:mobile at 390×664 twice; the hero copy is at its length limit.
+- Deployed f8cf5b0; live tour 10/10; tasks reset. Verdict given: send as is; the message matters more than more site work.
