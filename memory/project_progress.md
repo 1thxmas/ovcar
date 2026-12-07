@@ -33,3 +33,10 @@ source: ship-3
 - A real tap or click outside the bar pauses the tour, clears the cursor and glow, and says so (sl.tour.pausedByYou); "Nadaljuj" reruns that step. Reduced motion turns the animation off.
 - Deployed 0273aed; live tour 85.6 s, pause/resume verified on a phone viewport; tasks reset.
 - Local Postgres in the container stops between sessions: run `service postgresql start` before dev.
+
+## 2026-12-07: pre-send QA on live
+- All routes 200 (unknown ids 404), no Vercel runtime errors in 24 h, health ok on 0273aed.
+- Every task button works; "Poženi vse" runs all nine traps in 3 s; ad click → lander → checkout credits ad42 with the code; regular and refunded-only buyers get the code refused with a plain reason.
+- Tour 85.6 s with cursor; tap-to-pause verified; header fits at 1024 and 768. Tasks reset, Italy back to "še ne obstaja".
+- Open blocker: GitHub repo 1thxmas/petstile-demo is private and main is behind the claude branch, so "Koda na GitHubu" and /how source links 404 for outsiders. Tracked files scanned: no secrets or personal data. Owner decides on visibility.
+- buttons.mjs traps-all wait selector is wrong (script bug); use runall.mjs instead.
