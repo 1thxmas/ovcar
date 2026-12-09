@@ -10,7 +10,7 @@ export const NAV = [
 
 // The one primary action starts the autopilot tour (brief §7); it begins on Task 1.
 export const PRIMARY_HREF = "/kanal/1?tour=1";
-const DEFAULT_REPO = "https://github.com/1thxmas/petstile-demo";
+const DEFAULT_REPO = "https://github.com/1thxmas/ovcar";
 export const repoUrl = () => env().REPO_URL ?? DEFAULT_REPO;
 
 const Arrow = () => (
