@@ -50,3 +50,4 @@ source: ship-3
 
 ## 2026-12-09: reflection
 - Owner asked whether the demo reads as "intuitive person who picks good solutions and uses AI to build them". My verdict: the problem choice and the late product calls (guided path, live demo, cutting text) read as judgment; the volume (tests, mutants, D1-D74, build log) and the /how page, which tells the AI's build story rather than the owner's decisions, pull towards "AI made a lot". Suggested reframing /how around the owner's four or five decisions; not done yet.
+- 2026-12-09: /how now opens with "Kaj sem izbral in zakaj", first person in Luka's voice, sourced from docs/BRIEF.md (problem, both arms, what was left out, click-or-watch demo, cut copy, Claude Code wrote the code and Luka directed it). Old AI-centric lead replaced. Still open: repo private and main behind, so /how source links 404 for outsiders.

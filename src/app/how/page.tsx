@@ -15,6 +15,7 @@ function Src({ path, label }: { path: string; label: string }) {
 }
 
 const SECTIONS = [
+  { id: "zakaj", h: t.mine.h },
   { id: "naloga", h: t.brief.h },
   { id: "odlocitve", h: t.decisions.h },
   { id: "jamstva", h: t.guarantees.h },
@@ -22,7 +23,7 @@ const SECTIONS = [
   { id: "meje", h: t.limits.h },
 ] as const;
 
-/** /how (brief §3, ship line 3): the brief, the decisions, the guarantees with their control arms, the log, the limits. */
+/** /how (brief §3, ship line 3): the author's own choices first, then the brief, the decisions, the guarantees with their control arms, the log, the limits. */
 export default function HowPage() {
   return (
     <>
@@ -38,6 +39,11 @@ export default function HowPage() {
               </ul>
             </nav>
           </header>
+
+          <section id="zakaj" className="flex flex-col gap-4" aria-labelledby="zakaj-h">
+            <h2 id="zakaj-h" className="t-h3">{t.mine.h}</h2>
+            {t.mine.paras.map((p) => <p key={p}>{p}</p>)}
+          </section>
 
           <section id="naloga" className="flex flex-col gap-4" aria-labelledby="naloga-h">
             <h2 id="naloga-h" className="t-h3">{t.brief.h}</h2>
