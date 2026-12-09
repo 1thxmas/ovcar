@@ -45,5 +45,5 @@ export function alreadyDone(step: TourStep, jobStatus: string | null | undefined
 export const isEndStep = (i: number): boolean => i >= TOUR.length - 1;
 
 /** Brief §7: no fixed timers except a minimum caption dwell and a per-step timeout. */
-export const MIN_DWELL_MS = 8_500; // ten steps in about 90 s, as the button says (QA ship 2: 2.5 s too fast; ship 3: 7 s gave 70 s)
+export const MIN_DWELL_MS = 4_800; // ten steps in about 60 s, as the button says (owner: 8.5 s felt slow; captions are now a few words)
 export const STEP_TIMEOUT_MS = 20_000;

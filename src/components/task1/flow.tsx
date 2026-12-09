@@ -129,7 +129,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
         {failed && job && <ErrorCard onRetry={() => pump(job)} onManual={() => setFailed(false)} log={job.steps.find((s) => s.status === "failed")?.log} />}
         {grid && (
           <div ref={gridRef} className="flex scroll-mt-20 flex-col gap-3" data-tour="task1-grid">
-            <h3 className="font-medium">{t.gridH}</h3>
+            <p className="text-lg font-medium text-ok">{t.gridH}</p>
             <p className="text-sm text-muted-foreground">{t.gridLead}</p>
             <ul className="[display:grid] grid-cols-2 gap-px border border-border bg-border lg:grid-cols-3">
               {grid.map((g, i) => (
@@ -157,7 +157,7 @@ export function Task1Flow({ arm }: { arm: "hand" | "fence" | null }) {
         {price && (
           <div ref={priceRef} className="flex scroll-mt-20 flex-col gap-2" data-tour="task1-price-result">
             <p className="text-lg font-medium text-ok">{t.priceFenced(price.fenced.editedLanders, price.fenced.updatedLanders)}</p>
-            <p className="text-sm">{t.priceCheckout}: <b>{money(price.fenced.checkoutPriceMinor, price.currency, price.locale)}</b> ({money(price.fenced.oldMinor, price.currency, price.locale)} → {money(price.fenced.newMinor, price.currency, price.locale)})</p>
+            <p className="text-sm">{t.priceCheckout}: {money(price.fenced.oldMinor, price.currency, price.locale)} → <b>{money(price.fenced.checkoutPriceMinor, price.currency, price.locale)}</b></p>
             <p className="text-sm text-bad">{t.priceHand(price.hand.edited, price.hand.stillOld)}</p>
           </div>
         )}

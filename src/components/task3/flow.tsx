@@ -86,7 +86,7 @@ export function Task3Flow({ arm }: { arm: "hand" | "fence" | null }) {
           {hand && (
             <div ref={handRef} className="flex scroll-mt-20 flex-col gap-3" data-tour="task3-hand-result">
               <p className="text-lg font-medium text-bad">{t.handResult(hand.failingPages, hand.pages.length)}</p>
-              <h3 className="font-medium">{t.leaksH}</h3>
+              <Details label={t.leaksH}>
               <ul className="flex flex-col border-t border-border">
                 {hand.leaks.map((l) => (
                   <li key={l.id} className="flex flex-wrap items-center gap-2 border-b border-border py-2">
@@ -94,7 +94,6 @@ export function Task3Flow({ arm }: { arm: "hand" | "fence" | null }) {
                   </li>
                 ))}
               </ul>
-              <Details>
                 <ul className="flex flex-col gap-2">
                   {hand.leaks.map((l) => <li key={l.id} lang="en" className="break-words font-mono text-[12px] text-muted-foreground">{l.example}</li>)}
                 </ul>
@@ -114,7 +113,7 @@ export function Task3Flow({ arm }: { arm: "hand" | "fence" | null }) {
           {failed && view && <ErrorCard onRetry={() => pump(view)} onManual={() => setFailed(false)} log={job?.steps.find((s) => s.status === "failed")?.log} />}
           {view?.grid && (
             <div ref={gridRef} className="flex scroll-mt-20 flex-col gap-3" data-tour="task3-grid">
-              <h3 className="font-medium">{t.gridH(view.grid.length)}</h3>
+              <p className="text-lg font-medium text-ok">{t.gridH(view.grid.length)}</p>
               <ul className="[display:grid] grid-cols-2 gap-px border border-border bg-border lg:grid-cols-3">
                 {view.grid.map((g) => (
                   <li key={g.url} className="flex bg-background p-3">
@@ -133,7 +132,6 @@ export function Task3Flow({ arm }: { arm: "hand" | "fence" | null }) {
         </Card>
       </div>
 
-      <p className="max-w-[60ch] text-sm text-muted-foreground">{t.configOnly}</p>
       <div><Button variant="secondary" onClick={reset} data-tour="task3-reset">{sl.states.reset}</Button></div>
       {err === "reset" && <ErrorCard onRetry={reset} onManual={() => setErr(null)} />}
     </div>

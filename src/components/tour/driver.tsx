@@ -46,7 +46,7 @@ function cursorEl(): HTMLElement {
   return c;
 }
 function place(c: HTMLElement, p: Pt, animate: boolean) {
-  c.style.transition = animate && !reduced() ? "transform 850ms cubic-bezier(.45,0,.2,1), opacity 300ms" : "opacity 300ms";
+  c.style.transition = animate && !reduced() ? "transform 480ms cubic-bezier(.45,0,.2,1), opacity 200ms" : "opacity 300ms";
   c.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px)`;
   sessionStorage.setItem(CUR, JSON.stringify(p));
 }
@@ -56,14 +56,14 @@ async function pointAt(el: HTMLElement) {
   void c.offsetWidth;
   c.classList.add("is-on");
   place(c, { x: r.left + Math.min(r.width / 2, 80), y: r.top + Math.min(r.height * 0.6, 40) }, true);
-  await sleep(reduced() ? 0 : 900);
+  await sleep(reduced() ? 0 : 500);
 }
 async function tap() {
   const c = cursorEl();
   c.classList.remove("is-tap");
   void c.offsetWidth;
   c.classList.add("is-tap");
-  await sleep(reduced() ? 0 : 220);
+  await sleep(reduced() ? 0 : 140);
 }
 function hideCursor() {
   const c = document.getElementById("tour-cursor");
@@ -139,7 +139,7 @@ async function runStep(i: number, ctx: Ctx): Promise<void> {
     const before = step.doneWhen.kind === "trap" ? await trapState(step.doneWhen.no) : null;
     const target = ready();
     if (target) {
-      await sleep(reduced() ? 0 : 650); // let the smooth scroll settle before the cursor aims
+      await sleep(reduced() ? 0 : 350); // let the smooth scroll settle before the cursor aims
       if (!alive()) throw new Cancelled();
       focusOn(target);
       await pointAt(target);

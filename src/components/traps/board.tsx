@@ -96,7 +96,6 @@ export function TrapBoard({ traps }: { traps: { no: number; profile: string | nu
     <>
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <Button onClick={runAll} disabled={busy} data-tour="traps-run-all">{busy ? t.running : t.runAll}</Button>
-        <Badge tone="outline">{t.synthetic}</Badge>
       </div>
       <ol className="flex flex-col">
         {traps.map(({ no, profile }) => {
@@ -120,7 +119,7 @@ export function TrapBoard({ traps }: { traps: { no: number; profile: string | nu
                     {s.status === "idle" && s.fresh && <p className="text-sm text-ok">{JUST_RAN}</p>}
                   </>
                 ) : (
-                  <p className="text-sm text-muted-foreground" title={profile !== "none" ? `${t.profile}: ${profile}` : undefined}>{s?.status === "running" ? t.running : t.notRun}</p>
+                  s?.status === "running" ? <p className="text-sm text-muted-foreground">{t.running}</p> : null
                 )}
               </div>
               {profile !== null && (

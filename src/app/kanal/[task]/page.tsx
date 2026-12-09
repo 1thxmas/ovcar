@@ -29,18 +29,30 @@ async function BreedTable() {
   const pct = (x: number) => `${(x * 100).toFixed(1).replace(".", ",")} %`;
   // on a phone the table shows breed, orders and revenue (the answer); clicks and conversion from 640 px up, so nothing hides off-screen
   if (!stats.length) return <p className="text-muted-foreground">{t.noBreeds}</p>;
-  return (
+  // the top five answer the question; the full list is one click away
+  const table = (rows: typeof stats) => (
     <div className="overflow-x-auto border border-border">
       <table className="w-full text-left text-sm [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2">
         <thead className="bg-surface"><tr><th>{t.cols.breed}</th><th className="hidden text-right sm:table-cell">{t.cols.clicks}</th><th className="text-right">{t.cols.orders}</th><th className="hidden text-right sm:table-cell">{t.cols.cr}</th><th className="text-right">{t.cols.revenue}</th></tr></thead>
         <tbody className="tabular-nums">
-          {stats.map((s) => (
+          {rows.map((s) => (
             <tr key={s.breedCode} className="border-t border-border">
               <td>{names.get(s.breedCode) ?? s.breedCode}</td><td className="hidden text-right sm:table-cell">{s.clicks}</td><td className="text-right">{s.orders}</td><td className="hidden text-right sm:table-cell">{pct(s.conversionRate)}</td><td className="text-right">{money(s.revenueMinor)}</td>
             </tr>
           ))}
         </tbody>
       </table>
+    </div>
+  );
+  return (
+    <div className="flex flex-col gap-3">
+      {table(stats.slice(0, 5))}
+      {stats.length > 5 && (
+        <details className="border border-border">
+          <summary className="flex min-h-11 cursor-pointer items-center px-3 text-sm font-medium">{t.allBreedsH(stats.length - 5)}</summary>
+          <div className="border-t border-border">{table(stats.slice(5))}</div>
+        </details>
+      )}
     </div>
   );
 }
@@ -59,7 +71,6 @@ export default async function TaskPage({ params, searchParams }: { params: Promi
           <div className="wrap flex flex-col gap-8">
             <div className="flex flex-col gap-4">
               <h1 className="t-h2">{tt.title}</h1>
-              <p className="t-lead max-w-[60ch]">{tt.lead}</p>
               <div className="chan ui ui-chan max-w-3xl"><ChannelBar /><ChannelMessage msg={sl.channel.messages[Number(task) - 1]!} later={false} /></div>
               <p className="max-w-[60ch] font-medium" data-how-to>{sl.path.howTo}</p>
             </div>
@@ -78,7 +89,6 @@ export default async function TaskPage({ params, searchParams }: { params: Promi
         <div className="wrap flex flex-col gap-8">
           <div className="flex flex-col gap-4">
             <h1 className="t-h2">{t.title}</h1>
-            <p className="t-lead max-w-[60ch]">{t.lead}</p>
             <div className="chan ui ui-chan max-w-3xl"><ChannelBar /><ChannelMessage msg={sl.channel.messages[0]} later={false} /></div>
             <p className="max-w-[60ch] font-medium" data-how-to>{sl.path.howTo}</p>
           </div>

@@ -86,8 +86,8 @@ export function Steps({ job, pumping, titles }: { job: JobView; pumping: boolean
   const label = (key: string, title: string) => `${titles[base(key)] ?? title}${/_\d+$/.test(key) ? ` ${key.split("_").at(-1)}/${of(key)}` : ""}`;
   const logged = job.steps.filter((s) => s.log.length > 0 || s.attempts > 1);
   const current = job.steps.findIndex((s) => s.status !== "done");
-  return (
-    <div className="flex flex-col gap-3">
+  const finished = !pumping && job.steps.every((s) => s.status === "done");
+  const list = (
       <ol className="flex flex-col" aria-live="polite" aria-relevant="additions text">
         {job.steps.map((s, i) => (
           <li key={s.key} className="[display:grid] grid-cols-[1.5rem_minmax(0,1fr)] gap-x-2 border-t border-border py-2">
@@ -98,7 +98,15 @@ export function Steps({ job, pumping, titles }: { job: JobView; pumping: boolean
           </li>
         ))}
       </ol>
-      {logged.length > 0 && (
+  );
+  return (
+    <div className="flex flex-col gap-3">
+      {/* a finished run is one line; the step list stays one click away */}
+      {finished ? (
+        <p className="flex items-center gap-2 text-sm font-medium"><CheckCircle2 size={18} className="text-ok" aria-hidden="true" />{t.allSteps}</p>
+      ) : list}
+      {finished && <Details label={t.stepsLabel}>{list}</Details>}
+      {!finished && logged.length > 0 && (
         <Details>
           <ul className="flex flex-col gap-2">
             {logged.map((s) => (

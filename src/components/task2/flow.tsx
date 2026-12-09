@@ -11,7 +11,6 @@ import type { Task2View } from "@/task2/scenario";
 const t = sl.task2;
 const TABLE = "w-full text-left text-sm [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2 [&_th]:font-medium";
 const time = (iso: string) => `${Number(iso.slice(8, 10))}. ${Number(iso.slice(5, 7))}. ${iso.slice(11, 16)}`;
-const DETAILS_PREFIX = sl.states.detailsOf;
 const st = (s: string) => t.statuses[s] ?? s;
 
 function Email({ e, locale, label }: { e: RenderedEmail; locale: string; label: string }) {
@@ -94,7 +93,6 @@ export function Task2Flow({ arm }: { arm: "hand" | "fence" | null }) {
               {/* the answer first, then what led to it; the raw CSV export sits in Podrobnosti */}
               {view.hand.t1BuyerRedeems && <p className="text-lg font-medium text-bad">{t.t1Redeems}</p>}
               <p className="text-sm">{t.redemptions}: <b>{view.hand.redemptions}</b> · {t.discountCost}: <b>{money(view.hand.discountCostMinor, cur, loc)}</b></p>
-              <p className="text-sm">{t.handEmails(view.hand.emails.filter((e) => e.coupon).length)}</p>
               <Details>
                 <p className="text-sm font-medium">{t.csv(view.hand.csv.rows, time(view.hand.csv.exportedAt))}</p>
                 <pre className="max-h-48 overflow-auto bg-surface p-3 font-mono text-[12px] leading-5">{view.hand.csv.text}</pre>
@@ -108,12 +106,11 @@ export function Task2Flow({ arm }: { arm: "hand" | "fence" | null }) {
           {err === "fence" && <ErrorCard onRetry={() => run("fence")} onManual={() => setErr(null)} />}
           {view && show.fence && (
             <div ref={fenceRef} className="flex scroll-mt-20 flex-col gap-4" data-tour="task2-fence-result">
-              <div className="flex flex-col gap-1 text-sm" data-tour="task2-flip">
-                <p className="font-medium">{t.flipH}</p>
-                <p className="text-ok">{t.flip(st(view.prospectFlip.statusBefore), st(view.prospectFlip.statusAfter))} · {t.inSegment(view.prospectFlip.inSegmentBefore, view.prospectFlip.inSegmentAfter)}</p>
-                <p className="text-muted-foreground">{role(view.prospectFlip.buyerId)?.firstName}: {money(view.prospectFlip.totalMinor, cur, loc)} ({sl.checkout.discount} {money(view.prospectFlip.discountMinor, cur, loc)})</p>
-              </div>
+              <p className="text-lg font-medium text-ok" data-tour="task2-flip">{t.fenceResult(view.attempts.filter((a) => !a.fenced.accepted).length)}</p>
+              <p className="text-sm">{t.redemptions}: <b>{view.attempts.filter((a) => a.fenced.accepted).length}</b> · {t.discountCost}: <b>{money(view.attempts.filter((a) => a.fenced.accepted).reduce((x, a) => x + a.fenced.discountMinor, 0), cur, loc)}</b></p>
               <Details>
+                <p className="text-sm font-medium">{t.flipH}</p>
+                <p className="text-sm">{t.flip(st(view.prospectFlip.statusBefore), st(view.prospectFlip.statusAfter))} · {t.inSegment(view.prospectFlip.inSegmentBefore, view.prospectFlip.inSegmentAfter)}</p>
                 <p className="text-sm font-medium">{t.segmentH}: <code>{view.segment.name}</code></p>
                 <p className="text-sm text-muted-foreground">{t.segmentOnce(view.segment.createdOnFirstCall, view.segment.createdOnSecondCall)}</p>
                 <p className="text-sm">{t.condition}: <code className="break-all">{view.emailCondition}</code></p>
@@ -125,16 +122,12 @@ export function Task2Flow({ arm }: { arm: "hand" | "fence" | null }) {
 
       {view && show.fence && (
         <>
-          <section className="flex flex-col gap-3" aria-labelledby="maili-h">
-            <h2 id="maili-h" className="t-h3">{t.emailsH}</h2>
+          <Details label={t.emailsH}>
             <div className="[display:grid] items-start gap-4 md:grid-cols-2">
               <Email e={view.emails.prospect} locale={loc} label={`${view.buyers.find((b) => b.role === "prospect")?.firstName ?? ""} · ${sl.checkout.roles.prospect}`} />
               <Email e={view.emails.rebuyer} locale={loc} label={`${view.buyers.find((b) => b.role === "rebuyer")?.firstName ?? ""} · ${sl.checkout.roles.rebuyer}`} />
             </div>
-          </section>
-
-          <section className="flex flex-col gap-3" aria-labelledby="poskusi-h">
-            <h2 id="poskusi-h" className="t-h3">{t.attemptsH}</h2>
+            <p className="mt-2 font-medium">{t.attemptsH}</p>
             <div className="overflow-x-auto border border-border">
               <table className={`${TABLE} min-w-[640px]`}>
                 <thead className="bg-surface"><tr><th>{t.cols.t}</th><th>{t.cols.buyer}</th><th>{t.cols.before}</th><th>{t.cols.fenced}</th><th>{t.cols.hand}</th></tr></thead>
@@ -151,32 +144,22 @@ export function Task2Flow({ arm }: { arm: "hand" | "fence" | null }) {
                 </tbody>
               </table>
             </div>
-          </section>
-
-          {/* the send queue is IDs and statuses only: closed by default */}
-          <section className="flex flex-col gap-3" aria-label={t.outboxH}>
-            <Details label={`${DETAILS_PREFIX}${t.outboxH}`}>
-              <ul className="flex flex-col font-mono text-[12px]">
-                {view.outbox.map((o) => <li key={o.dedupKey} className="flex flex-wrap gap-x-3 border-b border-border py-1.5"><span>{o.kind}</span><span className="break-all text-muted-foreground">{o.dedupKey}</span><span>{o.status} · {o.attempts}</span></li>)}
-              </ul>
-            </Details>
-          </section>
+            <p className="mt-2 font-medium">{t.outboxH}</p>
+            <ul className="flex flex-col font-mono text-[12px]">
+              {view.outbox.map((o) => <li key={o.dedupKey} className="flex flex-wrap gap-x-3 border-b border-border py-1.5"><span>{o.kind}</span><span className="break-all text-muted-foreground">{o.dedupKey}</span><span>{o.status} · {o.attempts}</span></li>)}
+            </ul>
+          </Details>
         </>
       )}
 
       {r && (
         <section className="flex flex-col gap-3" aria-labelledby="porocilo-h">
           <h2 id="porocilo-h" className="t-h3">{t.reportH}: <code>{r.code}</code></h2>
-          <p className="text-muted-foreground">{t.reportLead}</p>
           <dl className="facts max-w-xl tabular-nums">
-            <dt>{t.report.redemptions}</dt><dd className="text-right">{r.redemptions}</dd>
-            <dt>{t.report.newCustomers}</dt><dd className="text-right">{r.newCustomers}</dd>
-            <dt>{t.report.cost}</dt><dd className="text-right">{money(r.discountCostMinor, r.currency, loc)}</dd>
-            <dt>{t.report.blocked}</dt><dd className="text-right">{r.blockedAttempts}</dd>
-            <dt>{t.report.wouldHave}</dt><dd className="text-right">{money(r.blockedWouldHaveCostMinor, r.currency, loc)}</dd>
-            <dt className="text-bad">{t.report.byHand}</dt><dd className="text-right text-bad">{r.byHand.redemptions} · {money(r.byHand.discountCostMinor, r.currency, loc)}</dd>
+            <dt className="text-bad">{t.reportRows.hand}</dt><dd className="text-right text-bad">{t.reportLine(r.byHand.redemptions, money(r.byHand.discountCostMinor, r.currency, loc))}</dd>
+            <dt>{t.reportRows.fenced}</dt><dd className="text-right">{t.reportLine(r.redemptions, money(r.discountCostMinor, r.currency, loc))}</dd>
+            <dt className="text-ok">{t.reportRows.saved}</dt><dd className="text-right text-ok"><b>{money(r.blockedWouldHaveCostMinor, r.currency, loc)}</b></dd>
           </dl>
-          <p className="max-w-[60ch] text-sm"><b>{t.refundedH}:</b> {t.refunded}</p>
         </section>
       )}
 
