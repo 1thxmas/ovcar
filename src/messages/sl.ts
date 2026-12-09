@@ -401,7 +401,7 @@ export const sl = {
         "Izbral sem en problem. Marketing prosi za stvari hitreje, kot jih sistem pod njim zdrži: 25 landerjev do jutri, popust samo za tiste, ki še niso kupili, nova država do petka. Če to narediš na roke, napake nihče ne opazi. Click ID se izgubi na preusmeritvi, na šestih straneh ostane stara cena, italijanska stran pelje na nemški checkout. Nakup potem ne pripada nobenemu oglasu. In budget se skalira na napačnih številkah.",
         "Zato ima vsaka prošnja dve poti, eno ob drugi. Na roke, kot se to običajno dela, in z Ovčarjem. Obe res tečeta in pot na roke res odpove, ob istem preverjanju, ki pri Ovčarju pokaže zeleno. Zelena kljukica, ki je nikoli nisi videl rdeče, mi ne pove ničesar.",
         "Svojega sistema za pripisovanje nisem gradil. Pripisovanje je namenoma preprosto, zadnji plačani klik v 7 dneh. Ves čas je šel v varovalke okrog njega. Meti Ovčar ne pošlje nobenega pravega dogodka, klica na AI pa anonimen obiskovalec ne more sprožiti.",
-        "Demo sem hotel tak, da ga lahko klikaš sam ali ga samo gledaš. »Pokaži mi v 60 s« ga prevozi sam, z miško na zaslonu. Ko se česa dotakneš, se ustavi in naprej klikaš sam.",
+        "Demo sem hotel tak, da ga lahko klikaš sam ali ga samo gledaš. \"Pokaži mi v 60 s\" ga prevozi sam, z miško na zaslonu. Ko se česa dotakneš, se ustavi in naprej klikaš sam.",
         "Na koncu sem rezal besedilo. Prva verzija je preveč razlagala. Zdaj vsak zaslon pove eno stvar, rezultat pa vidiš v številki.",
         "Kodo je pisal Claude Code. Jaz sem izbral problem, napisal nalogo in odločal, kaj gre noter in kaj ven. Spodaj je dnevnik, kako je to teklo, tudi kar je šlo narobe.",
       ],
