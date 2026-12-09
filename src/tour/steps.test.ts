@@ -7,8 +7,11 @@ const driver = readFileSync(path.resolve("src/components/tour/driver.tsx"), "utf
 const fenceStep = TOUR.find((s) => s.doneWhen.kind === "job")!;
 
 describe("tour on shared demo state (QA ship-2 #4, R2-4)", () => {
-  it("never resets Task 1: the driver has no call to the reset endpoint", () => {
-    expect(driver).not.toMatch(/api\/task1\/reset/);
+  it("resets Task 1 once, only when a fresh tour starts (?tour=1), so the visitor sees the before first", () => {
+    expect(driver.match(/api\/task1\/reset/g)?.length).toBe(1);
+    const at = driver.indexOf("api/task1/reset");
+    expect(driver.lastIndexOf('get("tour") === "1"', at)).toBeGreaterThan(-1);
+    expect(driver.slice(at, at + 400)).toMatch(/location\.replace/);
   });
 
   it("treats the fenced step as done when someone already finished the job, so it shows the run instead of clicking", () => {

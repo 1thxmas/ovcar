@@ -15,13 +15,9 @@ export default async function Rentgen({ searchParams }: { searchParams: Promise<
   const q = await searchParams;
   const db = getDb();
   const accounts = rentgenAccounts();
-  // No account named: open on the first one whose value disagrees with the store, so the point is on screen.
-  let overview = await rentgenOverview(db, q.m ?? null);
-  if (!q.m && overview && !overview.campaigns.some((c) => c.mismatch))
-    for (const a of accounts) {
-      const other = a.m === overview.account.m ? null : await rentgenOverview(db, a.m);
-      if (other?.campaigns.some((c) => c.mismatch)) { overview = other; break; }
-    }
+  // No account named: open on the source market (DE). Its Meta count runs above the store's (view-through
+  // and late conversions), the clearest gap; CH's value mismatch is one tap away (owner review).
+  const overview = await rentgenOverview(db, q.m ?? null);
   const current = overview?.account.m ?? q.m ?? null;
   const detail = overview && q.ad && /^\d{1,20}$/.test(q.ad) ? await rentgenAd(db, q.ad) : null;
   return (

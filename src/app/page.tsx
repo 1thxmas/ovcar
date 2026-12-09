@@ -1,6 +1,6 @@
 import type React from "react";
 import { ChannelBar, ChannelMessage } from "@/components/channel/message";
-import { MyClickCard } from "@/components/my-click";
+import { MyClickCard, MyClickNotice } from "@/components/my-click";
 import { TrapSample } from "@/components/channel/trap-sample";
 import { Arrow, SiteFooter, SiteHeader, PRIMARY_HREF } from "@/components/shell";
 import { sl } from "@/messages/sl";
@@ -28,6 +28,7 @@ export default function Home() {
                   <a className="btn btn--primary" href={PRIMARY_HREF}>{sl.hero.primary}<Arrow /></a>
                 </div>
                 <p className="t-small home-hero__framing">{sl.hero.framing}</p>
+                <MyClickNotice />
               </div>
               <div className="hero__window" data-visual>
                 <div className="ly-piece chan ui ui-chan">
@@ -48,7 +49,7 @@ export default function Home() {
             </div>
             <div className="span-7 start-6 chan ui ui-chan">
               <ChannelBar />
-              <ChannelMessage msg={m1} task={1} />
+              {/* message 1 is already on the first screen (owner review: it showed twice) */}
               <ChannelMessage msg={m2} task={2} />
               <ChannelMessage msg={m3} task={3} />
             </div>

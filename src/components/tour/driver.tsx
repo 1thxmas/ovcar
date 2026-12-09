@@ -124,7 +124,7 @@ async function runStep(i: number, ctx: Ctx): Promise<void> {
   setState({ i, status: "running", caption: step.caption === "b" ? "" : t.captions[step.caption] });
   inFlight.current = true;
   try {
-    // never reset Task 1: the state is shared (QA #4). A fenced job someone already finished is shown as is.
+    // Task 1 was reset when the tour started; if another visitor finished it since, show it as is.
     const skip = step.doneWhen.kind === "job" && alreadyDone(step, (await json("/api/task1").catch(() => null))?.status);
     const ready = () => {
       const el = step.target ? sel(step.target) : null;
@@ -202,9 +202,15 @@ export function TourDriver() {
   useEffect(() => {
     const url = new URL(location.href);
     if (url.searchParams.get("tour") === "1") {
+      // A fresh tour starts from "before": reset Task 1, then reload so every island reads the clean state
+      // (owner review: a finished fenced side from an earlier visit showed the "after" first).
       url.searchParams.delete("tour");
-      history.replaceState(null, "", url.pathname + url.search + url.hash);
       save({ i: 0, paused: false });
+      const clean = url.pathname + url.search + url.hash;
+      void fetch("/api/task1/reset", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
+        .catch(() => null)
+        .then(() => location.replace(clean));
+      return;
     }
     const s = load();
     if (!s) return;

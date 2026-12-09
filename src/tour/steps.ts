@@ -34,8 +34,8 @@ export const TOUR: TourStep[] = [
 ];
 
 /**
- * Demo state is shared by every visitor (QA ship-2 #4), so the tour never resets Task 1. When the fenced
- * job is already done, its step shows the finished run: no click (the button is disabled), done at once.
+ * The tour resets Task 1 when it starts (driver). If another visitor finishes the fenced job meanwhile,
+ * its step shows the finished run: no click (the button is disabled), done at once.
  */
 export function alreadyDone(step: TourStep, jobStatus: string | null | undefined): boolean {
   return step.doneWhen.kind === "job" && jobStatus === step.doneWhen.status;

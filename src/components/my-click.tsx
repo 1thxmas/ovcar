@@ -4,14 +4,29 @@ import type { MyClick } from "@/http/my-click";
 import { sl } from "@/messages/sl";
 
 /** "Tvoj klik": the visitor's own click, fetched after load so `/` stays free of database calls. */
-export function MyClickCard() {
+let pending: Promise<MyClick | null> | null = null;
+/** One request per page load, shared by the hero notice and the card. */
+function loadMyClick(): Promise<MyClick | null> {
+  pending ??= (fetch("/api/warm").catch(() => {}), fetch("/api/my-click").then((r) => (r.ok ? r.json() : { click: null })).then((b) => b.click ?? null, () => null));
+  return pending;
+}
+function useMyClick() {
   const [click, setClick] = useState<MyClick | null | undefined>(undefined);
-  useEffect(() => {
-    fetch("/api/warm").catch(() => {});
-    fetch("/api/my-click").then((r) => (r.ok ? r.json() : { click: null })).then((b) => setClick(b.click), () => setClick(null));
-  }, []);
+  useEffect(() => { void loadMyClick().then(setClick); }, []);
+  return click;
+}
+
+/** First-screen line for a visitor who came through the application link: the card itself sits lower. */
+export function MyClickNotice() {
+  const click = useMyClick();
+  if (!click) return null;
+  return <a className="myclick-notice" href="#tvoj-klik">{sl.myClick.notice}</a>;
+}
+
+export function MyClickCard() {
+  const click = useMyClick();
   const t = sl.myClick;
-  if (click === null) return null; // no click from the application link: say nothing rather than explain an absence
+  if (!click) return null; // no click from the application link (or not loaded yet): say nothing rather than explain an absence
   return (
     <aside id="tvoj-klik" className="myclick" aria-live="polite">
       <p className="myclick__h">{t.title}</p>
