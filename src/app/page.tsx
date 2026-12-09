@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <>
       {/* type: software · deal: hero centred, nav nav-centre, close close-word, footer footer-statement,
-          rhythm space, buttons tonal, mark ring, ground sand · moment: line-carries-colour on #pasti */}
+          rhythm space, buttons tonal, mark ring, ground sand · moment removed from #pasti (owner review: it showed an empty band until scrolled) */}
       <SiteHeader />
       <main id="top">
         <section className="hero hero--centred home-hero" data-enter aria-labelledby="hero-h" suppressHydrationWarning>
@@ -56,7 +56,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section ground-inverse" id="pasti" data-moment="line-carries-colour" data-moment-opts='{"from":"base"}' aria-labelledby="pasti-h">
+        <section className="section ground-inverse" id="pasti" aria-labelledby="pasti-h">
           <div className="wrap grid home-split">
             <div className="span-5 section-head">
               <h2 id="pasti-h">{sl.traps.teaserH}</h2>

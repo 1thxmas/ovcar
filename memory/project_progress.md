@@ -54,3 +54,4 @@ source: ship-3
 - 2026-12-09: Luka types straight double quotes " ", never » «. Applied to his /how section; rule added to the luka-voice skill (local synced copy).
 - 2026-12-09: /how "Kaj sem izbral in zakaj" replaced with Luka's own rewrite (typo/comma fixes only), incl. model line (Opus 5.5 medium builder, Fable 5.2 High for planning/spec).
 - 2026-12-09 pre-submit review fixes: tour resets Task 1 on ?tour=1 then reloads (old "never reset" rule overruled by owner); hero shows a "Tvoj klik" notice linking to the card; duplicate Tine message removed from #kanal; Task 1 hand result names overlap ("2 z obema"), price-edit line reworded; Rentgen opens on DE; hero buttons never faded during entrance.
+- 2026-12-09: removed the line-carries-colour scroll moment on home #pasti (blank band until scrolled).
