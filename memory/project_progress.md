@@ -40,3 +40,10 @@ source: ship-3
 - Tour 85.6 s with cursor; tap-to-pause verified; header fits at 1024 and 768. Tasks reset, Italy back to "še ne obstaja".
 - Open blocker: GitHub repo 1thxmas/petstile-demo is private and main is behind the claude branch, so "Koda na GitHubu" and /how source links 404 for outsiders. Tracked files scanned: no secrets or personal data. Owner decides on visibility.
 - buttons.mjs traps-all wait selector is wrong (script bug); use runall.mjs instead.
+
+## 2026-12-09: less text, faster tour
+- Owner: tour waits too long; after each click there is "slop text" (this vs that, long sentences). Simplification means fewer words, not just plainer words.
+- Each button now gives one result line (red by hand, green with Ovčar). Finished step lists fold into "Vsi koraki narejeni." + Koraki; the task 2 e-mails, attempts table and Klaviyo queue sit behind one "Poglej e-maila in poskuse s kodo"; the campaign report is three rows; the Italy failure list is folded; the breed table shows the top 5 + "Ostalih 20 pasem". The duplicate page lead under each request title is gone; how-to is "Klikni 1, nato 2."; trap stories are one line each.
+- Words after clicking every button: request 2 from 522 to 115, request 3 from 312 to 133.
+- Tour: dwell 4.8 s, cursor 480 ms, short captions; live 52 s, button now "Pokaži mi v 60 s".
+- Deployed 70b410c; pause/resume verified; tasks reset. The repo is still private (footer GitHub link 404s for outsiders).
