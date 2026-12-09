@@ -47,3 +47,6 @@ source: ship-3
 - Words after clicking every button: request 2 from 522 to 115, request 3 from 312 to 133.
 - Tour: dwell 4.8 s, cursor 480 ms, short captions; live 52 s, button now "Pokaži mi v 60 s".
 - Deployed 70b410c; pause/resume verified; tasks reset. The repo is still private (footer GitHub link 404s for outsiders).
+
+## 2026-12-09: reflection
+- Owner asked whether the demo reads as "intuitive person who picks good solutions and uses AI to build them". My verdict: the problem choice and the late product calls (guided path, live demo, cutting text) read as judgment; the volume (tests, mutants, D1-D74, build log) and the /how page, which tells the AI's build story rather than the owner's decisions, pull towards "AI made a lot". Suggested reframing /how around the owner's four or five decisions; not done yet.
