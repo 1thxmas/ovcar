@@ -57,3 +57,4 @@ source: ship-3
 - 2026-12-09: removed the line-carries-colour scroll moment on home #pasti (blank band until scrolled).
 - 2026-12-09: main fast-forwarded to bd04582 (default branch main now current). Making the repo public is blocked from this session (proxy refuses settings writes); Luka must flip visibility in GitHub settings.
 - 2026-12-09: repo renamed to 1thxmas/ovcar; DEFAULT_REPO updated.
+- 2026-12-09: repo 1thxmas/ovcar is public (raw README served without auth); main = latest. Ready to submit.
